@@ -22,7 +22,7 @@ Mode 2 of UncertainTree: symbolic execution of consistency preservation with CoC
 | `src/test/.../Mode2WorkerITCase.java` | the worker over HTTP: scenario A cold, then three warm requests; timings per phase |
 | `src/test/.../Cps1SymbolicDiameterITCase.java`, `Cps1ObservedOclITCase.java` | probes: the symbolic diameter reaches the CAD radius through the real CPRs; MultiModelOCL's verdict becomes a constraint |
 | `src/test/.../Scenarios.java`, `PrepareDemoRequest.java`, `SmtEncodingBenchTest.java` | scenario inputs; a scenario folder and worker request for the demo script; benchmark of the bit-vector and integer encodings on recorded queries |
-| `src/test/resources/cps1`, `cps3`, `scenarioB`, `scenarioD` | CPS1 and CPS3 model states (copied from UncertainTreeDev; CPS3 is scenario C: caliper position shift × disc diameter); the annotations of scenarios B (plus centering diameter) and D (plus cylinder radius) |
+| `src/test/resources/cps1` to `cps8`, `cps8s`, `scenarioB`, `scenarioD` | Model states, annotations and OCL constraints of the UncertainTree pre-study scenarios CPS-1 to CPS-8, copied from UncertainTreeDev; the same files are published in the UncertainTree replication package ([Zenodo 21922839](https://doi.org/10.5281/zenodo.21922839), EPL-2.0). CPS3 is scenario C (caliper position shift × disc diameter); `cps8s` is CPS-8 without the real-valued annotation of the caliper x coordinate; `scenarioB` and `scenarioD` add the annotations of scenarios B (centering diameter) and D (cylinder radius) |
 
 ## Build and run
 
