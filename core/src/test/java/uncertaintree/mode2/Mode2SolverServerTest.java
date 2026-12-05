@@ -90,4 +90,29 @@ class Mode2SolverServerTest {
         Object[] a = Mode2SolverServer.check(ctx, s, op(Operator.LT, X, c(Double.NaN)), 10000);
         assertTrue(((String) a[0]).startsWith("ERROR non-finite constant"), (String) a[0]);
     }
+
+    /**
+     * Comparisons with an infinite accumulator (MultiModelOCL's min/max start at +-Infinity) are
+     * folded to their truth value for finite terms (experiment C, CPS-4 and CPS-8).
+     */
+    @Test
+    void comparisonsWithInfinityAreFolded() throws Exception {
+        Solver s = ctx.mkSolver();
+        double inf = Double.POSITIVE_INFINITY;
+        Expression range = op(Operator.AND, op(Operator.GE, X, c(1)), op(Operator.LE, X, c(2)));
+        assertEquals("SATISFIABLE", Mode2SolverServer.check(ctx, s,
+                op(Operator.AND, range, op(Operator.LT, X, c(inf))), 10000)[0]);
+        assertEquals("UNSATISFIABLE", Mode2SolverServer.check(ctx, s,
+                op(Operator.AND, range, op(Operator.GE, X, c(inf))), 10000)[0]);
+        assertEquals("SATISFIABLE", Mode2SolverServer.check(ctx, s,
+                op(Operator.AND, range, op(Operator.LT, c(-inf), X)), 10000)[0], "-inf < x, constant on the left");
+        assertEquals("UNSATISFIABLE", Mode2SolverServer.check(ctx, s,
+                op(Operator.AND, range, op(Operator.EQ, X, c(-inf))), 10000)[0], "x = -inf");
+        assertEquals("SATISFIABLE", Mode2SolverServer.check(ctx, s,
+                op(Operator.AND, range, new za.ac.sun.cs.green.expr.UnaryOperation(Operator.NOT, op(Operator.GT, X, c(inf)))), 10000)[0],
+                "not(x > inf) under a negation");
+        // an infinity that is not compared with a finite term stays an ERROR
+        Object[] a = Mode2SolverServer.check(ctx, s, op(Operator.LT, op(Operator.ADD, X, c(inf)), c(3)), 10000);
+        assertTrue(((String) a[0]).startsWith("ERROR non-finite constant"), (String) a[0]);
+    }
 }

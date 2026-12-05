@@ -88,7 +88,8 @@ public final class Mode2SolverServer {
                         Object[] r = (Object[]) req;
                         try {
                             long q0 = System.nanoTime();
-                            model = bounds(ctx, (Expression) r[1], (String) r[2], r.length > 3 ? (Expression) r[3] : null);
+                            model = bounds(ctx, foldInfinite((Expression) r[1]), (String) r[2],
+                                    r.length > 3 ? foldInfinite((Expression) r[3]) : null);
                             status = model == null ? "UNSATISFIABLE" : "SATISFIABLE";
                             nanos += System.nanoTime() - q0;
                             queries++;
@@ -310,6 +311,7 @@ public final class Mode2SolverServer {
      * parser rejects and the translator would drop silently, leaving a wrong formula).
      */
     static Object[] check(Context ctx, Solver solver, Expression e, int limitMs) throws Exception {
+        e = foldInfinite(e);
         String bad = nonFinite(e);
         if (bad != null) {
             return new Object[] {"ERROR non-finite constant " + bad, null};
@@ -344,6 +346,90 @@ public final class Mode2SolverServer {
         } catch (Exception e) {
             return "unknown reason";
         }
+    }
+
+    private static final Expression ALWAYS = new za.ac.sun.cs.green.expr.BinaryOperation(
+            za.ac.sun.cs.green.expr.Operation.Operator.EQ, new za.ac.sun.cs.green.expr.IntConstant(0),
+            new za.ac.sun.cs.green.expr.IntConstant(0));
+    private static final Expression NEVER = new za.ac.sun.cs.green.expr.BinaryOperation(
+            za.ac.sun.cs.green.expr.Operation.Operator.EQ, new za.ac.sun.cs.green.expr.IntConstant(0),
+            new za.ac.sun.cs.green.expr.IntConstant(1));
+
+    /**
+     * Folds comparisons of a finite term with an infinite real constant to their truth value
+     * (concept 21). MultiModelOCL's min() and max() start their accumulators at -Infinity and
+     * +Infinity, so the first comparison of a tagged value with the accumulator records atoms such
+     * as x &lt; +Infinity (experiment C, CPS-4 and CPS-8). Symbolic terms range over bounded domains
+     * and are finite, so x &lt; +Infinity holds, x &gt;= +Infinity does not, x = +-Infinity does not,
+     * and so on. True and false become 0 = 0 and 0 = 1, which the translator handles. NaN and
+     * infinities elsewhere are left in place, so nonFinite still answers ERROR for them.
+     */
+    static Expression foldInfinite(Expression e) {
+        if (!(e instanceof za.ac.sun.cs.green.expr.Operation op)) {
+            return e;
+        }
+        za.ac.sun.cs.green.expr.Operation.Operator o = op.getOperator();
+        if (op instanceof za.ac.sun.cs.green.expr.BinaryOperation b && op.getImmediate1() == 0 && op.getImmediate2() == 0) {
+            Expression l = b.getOperand(0);
+            Expression r = b.getOperand(1);
+            Double lc = infinite(l);
+            Double rc = infinite(r);
+            boolean cmp = o == za.ac.sun.cs.green.expr.Operation.Operator.LT || o == za.ac.sun.cs.green.expr.Operation.Operator.LE
+                    || o == za.ac.sun.cs.green.expr.Operation.Operator.GT || o == za.ac.sun.cs.green.expr.Operation.Operator.GE
+                    || o == za.ac.sun.cs.green.expr.Operation.Operator.EQ || o == za.ac.sun.cs.green.expr.Operation.Operator.NE;
+            if (cmp && (lc == null) != (rc == null)) {
+                Expression finite = lc == null ? l : r;
+                if (nonFinite(finite) == null) {
+                    double inf = lc == null ? rc : lc;
+                    // normalise to "finite OP inf"; if the constant is on the left, mirror the operator
+                    za.ac.sun.cs.green.expr.Operation.Operator m = lc == null ? o : mirror(o);
+                    boolean v = switch (m) {
+                        case LT, LE -> inf > 0;
+                        case GT, GE -> inf < 0;
+                        case EQ -> false;
+                        case NE -> true;
+                        default -> throw new IllegalStateException(m.toString());
+                    };
+                    return v ? ALWAYS : NEVER;
+                }
+            }
+            Expression nl = foldInfinite(l);
+            Expression nr = foldInfinite(r);
+            return nl == l && nr == r ? e : new za.ac.sun.cs.green.expr.BinaryOperation(o, nl, nr);
+        }
+        if (op instanceof za.ac.sun.cs.green.expr.UnaryOperation u && op.getImmediate1() == 0 && op.getImmediate2() == 0) {
+            Expression x = u.getOperand(0);
+            Expression nx = foldInfinite(x);
+            return nx == x ? e : new za.ac.sun.cs.green.expr.UnaryOperation(o, nx);
+        }
+        if (op instanceof za.ac.sun.cs.green.expr.NaryOperation && op.getImmediate1() == 0 && op.getImmediate2() == 0) {
+            Expression[] xs = new Expression[op.getArity()];
+            boolean changed = false;
+            for (int i = 0; i < xs.length; i++) {
+                Expression x = op.getOperand(i);
+                xs[i] = foldInfinite(x);
+                changed |= xs[i] != x;
+            }
+            return changed ? new za.ac.sun.cs.green.expr.NaryOperation(o, xs) : e;
+        }
+        return e;
+    }
+
+    private static Double infinite(Expression e) {
+        if (e instanceof za.ac.sun.cs.green.expr.RealConstant c && Double.isInfinite(c.getValue())) {
+            return c.getValue();
+        }
+        return null;
+    }
+
+    private static za.ac.sun.cs.green.expr.Operation.Operator mirror(za.ac.sun.cs.green.expr.Operation.Operator o) {
+        return switch (o) {
+            case LT -> za.ac.sun.cs.green.expr.Operation.Operator.GT;
+            case LE -> za.ac.sun.cs.green.expr.Operation.Operator.GE;
+            case GT -> za.ac.sun.cs.green.expr.Operation.Operator.LT;
+            case GE -> za.ac.sun.cs.green.expr.Operation.Operator.LE;
+            default -> o;
+        };
     }
 
     /** The first NaN or infinite real constant in {@code e}, or null. */
