@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uncertainty:UncertaintyAnnotationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uncertainty="http://vitruv.tools/uncertainty/model">
+  <uncertainties id="BrakeDiscDiameterUncertainty">
+    <uncertaintyLocation parameterLocation="diameterInMM">
+      <referencedComponents href="brakesystem.brakesystem#//@BrakeComponents.0"/>
+    </uncertaintyLocation>
+    <effect representation="Discrete">
+      <uncertaintydomain xsi:type="uncertainty:ParameterizedDiscreteRange" min="5" max="2"/>
+    </effect>
+    <pattern patternType="Random"/>
+    <perspective perspective="Objective"/>
+    <source source="RESOURCES"/>
+  </uncertainties>
+  <uncertainties setManually="true" id="BrakePadOEMNumberStringUncertainty">
+    <uncertaintyLocation parameterLocation="OEM_number">
+      <referencedComponents href="brakesystem.brakesystem#//@BrakeComponents.2"/>
+    </uncertaintyLocation>
+    <effect representation="Discrete" stochasticity="NonDeterministic">
+      <uncertaintydomain xsi:type="uncertainty:StringChoiceDomain" additionalInformation="Unsure about the correct OEM number.">
+        <choices>OE 1EA698151 — VW / CUPRA</choices>
+        <choices>OE 1EA698151L — VW / CUPRA</choices>
+      </uncertaintydomain>
+    </effect>
+    <pattern patternType="Transient"/>
+    <perspective/>
+    <source source="HUMAN_IN_THE_LOOP"/>
+  </uncertainties>
+</uncertainty:UncertaintyAnnotationRepository>

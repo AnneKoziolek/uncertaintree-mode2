@@ -60,6 +60,12 @@ class Mode1BaselineTest {
         baseline("C");
     }
 
+    /** CPU time of this JVM (all threads); Mode 1 runs the CPRs and the OCL CLI in-process. */
+    static long processCpuNanos() {
+        var os = java.lang.management.ManagementFactory.getOperatingSystemMXBean();
+        return os instanceof com.sun.management.OperatingSystemMXBean m ? m.getProcessCpuTime() : -1;
+    }
+
     static void baseline(String scenario) throws Exception {
         Path vsumState = Scenarios.prepare(scenario, "mode1");
         VsumUtils util = new VsumUtils();
@@ -88,6 +94,7 @@ class Mode1BaselineTest {
             names.add(OclPipeline.nameOf(texts.get(k), k));
         }
         long t0 = System.nanoTime();
+        long cpu0 = processCpuNanos();
         List<Map<String, Object>> out = new ArrayList<>();
         for (int i = 0; i < states.size(); i++) {
             Scenarios.registerPackages();
@@ -124,6 +131,7 @@ class Mode1BaselineTest {
         doc.put("scenario", scenario);
         doc.put("states", out.size());
         doc.put("millis", (System.nanoTime() - t0) / 1_000_000);
+        doc.put("cpuMillis", (processCpuNanos() - cpu0) / 1_000_000);
         doc.put("rows", out);
         new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT).writeValue(Scenarios.baselineFile(scenario).toFile(), doc);
         System.out.println("[mode1-baseline] scenario " + scenario + ": " + out.size() + " states, "

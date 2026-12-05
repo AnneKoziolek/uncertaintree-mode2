@@ -63,7 +63,11 @@ final class Scenarios {
      * block on the plate CAD model, grouped real-valued x offset, own constraint); all others CPS1.
      */
     static Path caseDir(String scenario) {
-        return "C".equals(base(scenario)) ? CPS3 : CPS1;
+        String b = base(scenario);
+        if (b.startsWith("CPS")) { // pre-study scenarios copied from UncertainTreeDev (experiment C)
+            return Path.of("src/test/resources/" + b.toLowerCase());
+        }
+        return "C".equals(b) ? CPS3 : CPS1;
     }
 
     static Path oclFile(String scenario) {
