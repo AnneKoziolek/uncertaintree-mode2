@@ -17,7 +17,8 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
  * <ul>
  * <li>{@code -Dmode2.ablation=full}: the engine as is (reference row).</li>
  * <li>{@code -Dmode2.ablation=nominalRepresentative}: the first path runs at the nominal value
- * (an EMF touch, concept 3).</li>
+ * (an EMF touch, concept 3): engine option {@code touchNominal}, which needs the core of this branch
+ * (installed into a separate local repository, see experiments/ecmfa2027/B/run.sh).</li>
  * <li>{@code -Dmode2.ablation=blackBoxEvaluator}: run with {@code -Dbranch.prefixes=mir/}, so the
  * OCL evaluator's branches are not recorded (concept 5). The Galette cache must be cleared when the
  * scope changes.</li>
@@ -49,13 +50,10 @@ public class AblationITCase {
                 c.maxPaths = 1;
                 c.extents = false;
             }
+            // The sources are discovered only in analyze(), so the first input cannot be built here
+            // (engine.sources() is still empty); the engine option starts at the nominal values.
+            c.touchNominal = "nominalRepresentative".equals(name);
             Mode2Engine engine = new Mode2Engine(c);
-            if ("nominalRepresentative".equals(name)) {
-                c.firstInput = new LinkedHashMap<>();
-                for (UncertaintySource src : engine.sources()) {
-                    c.firstInput.put(src.label, src.nominalValue());
-                }
-            }
             long t0 = System.nanoTime();
             Mode2Result r = engine.analyze();
             long millis = (System.nanoTime() - t0) / 1_000_000;
