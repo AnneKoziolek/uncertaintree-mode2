@@ -35,3 +35,7 @@ scripts/mvn.sh verify
 `scripts/mvn.sh` runs Maven with JDK 21 (since 2026-11-09; `MODE2_JAVA_HOME`) and the Bell stack's repository (`MODE2_REPO`); the worker scripts use the same JDK.
 
 Clear `target/galette-cache` whenever `branch.prefixes` in the pom changes: Galette's transformation cache does not include it in its key.
+
+## Licence
+
+Eclipse Public License 2.0 (`LICENSE`), as the UncertainTree replication package and VitruviusOCL. The scenario files in `src/test/resources` and the four classes in `src/test/java/uncertaintree/mode2/cps1util` come from UncertainTreeDev (Hagel et al.) and are marked as such; they are published under EPL-2.0 in the UncertainTree replication package ([Zenodo 21922839](https://doi.org/10.5281/zenodo.21922839)). Dependencies keep their own licences: Galette and Knarr BSD-3-Clause, Green LGPL-3.0, Vitruvius EPL-1.0, Z3 MIT.
