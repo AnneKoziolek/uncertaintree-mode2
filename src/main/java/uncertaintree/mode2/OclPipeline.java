@@ -42,7 +42,7 @@ final class OclPipeline {
         this.name = nameOf(text, index);
     }
 
-    /** Declared invariant name, or "inv&lt;index+1&gt;" for an unnamed {@code inv:} (CPS3). */
+    /** Declared invariant name, or "inv&lt;index+1&gt;" for an unnamed {@code inv:}. */
     static String nameOf(String text, int index) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\binv\\s*(\\w*)\\s*:").matcher(text);
         return m.find() && !m.group(1).isEmpty() ? m.group(1) : "inv" + (index + 1);

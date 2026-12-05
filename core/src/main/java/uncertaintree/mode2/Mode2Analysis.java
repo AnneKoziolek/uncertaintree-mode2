@@ -331,7 +331,7 @@ public final class Mode2Analysis {
                 check.attribute = dim.attribute;
                 annotated.add(check);
                 if (type == float.class || type == Float.class || type == double.class || type == Double.class) {
-                    // Real-valued (scenario C): collected per annotation; several elements form one
+                    // Real-valued: collected per annotation; several elements form one
                     // shift variable (Mode 1's grouped dimension with a synchronized offset).
                     EStructuralFeature f = element.eClass().getEStructuralFeature(dim.attribute);
                     double nominal = ((Number) element.eGet(f)).doubleValue();
@@ -883,7 +883,7 @@ public final class Mode2Analysis {
             }
             int lo;
             int hi;
-            // Default: binary search. On a warm solver it beat Z3 Optimize for scenario A
+            // Default: binary search. On a warm solver it beat Z3 Optimize in our measurements
             // (1.3 s vs 2.5 s for all queries; Optimize is slow on the nonlinear path conditions);
             // Optimize needs two calls whatever the width, so it wins for wide domains.
             boolean search = !"optimize".equals(System.getProperty("mode2.bounds"));
@@ -929,11 +929,11 @@ public final class Mode2Analysis {
      */
     private Mode2Result.RealInterval realBounds(Expression pc, UncertaintySource s) throws Exception {
         if (!Exprs.variables(pc).contains(s.label)) {
-            // the variable does not occur (scenario D: a CPR overwrote the attribute): whole domain
+            // the variable does not occur (e.g. a CPR overwrote the attribute): whole domain
             return new Mode2Result.RealInterval(s.minReal, false, s.maxReal, false);
         }
         if (Exprs.nonlinear(pc)) {
-            // Optimize is unreliable or hangs on nonlinear conditions (scenario D, 2026-11-09)
+            // Optimize is unreliable or hangs on nonlinear conditions (observed 2026-11-09)
             double tol = (s.maxReal - s.minReal) * Double.parseDouble(System.getProperty("mode2.bisectTolerance", "1e-5"));
             Mode2Result.RealInterval iv = new Mode2Result.RealInterval(
                     bisect(pc, s, true, tol), false, bisect(pc, s, false, tol), false);
@@ -1011,7 +1011,7 @@ public final class Mode2Analysis {
      */
     private void slices(Mode2Result.Region r, Expression pc, PathRun p) throws Exception {
         // Slice only over integer variables that share a branch constraint with a real variable
-        // (scenario C: the diameter, not the centering diameter, which only has a "!= 0" check);
+        // (an integer variable that only occurs in comparisons without a real variable is not sliced);
         // the exactness check below covers the others over their whole domain.
         Set<String> realLabels = new HashSet<>();
         sources.stream().filter(x -> x.real).forEach(x -> realLabels.add(x.label));

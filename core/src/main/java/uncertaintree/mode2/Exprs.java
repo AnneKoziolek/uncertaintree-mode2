@@ -72,7 +72,7 @@ public final class Exprs {
     /**
      * Topological closure of a path condition for bound computation: negations pushed into the
      * comparisons, strict comparisons made non-strict, disequalities dropped. Z3 4.8.14's Optimize
-     * reports wrong suprema under strict real inequalities (maximize x s.t. 165 + x < 164 gave -2,
+     * reports wrong suprema under strict real inequalities (maximize x s.t. c + x < c - 1 gave a value below the supremum,
      * found 2026-11-09), but is correct on the closure; the caller verifies the result and decides
      * open or closed ends on the original condition.
      */

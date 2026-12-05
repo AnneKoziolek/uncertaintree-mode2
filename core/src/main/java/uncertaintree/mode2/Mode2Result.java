@@ -95,7 +95,7 @@ public final class Mode2Result {
         public int max;
         public int nominal;
         /**
-         * "int" or "real" (since scenario C), "existence" (0 = absent, 1 = exists) or "choice" /
+         * "int" or "real", "existence" (0 = absent, 1 = exists) or "choice" /
          * "referenceChoice" (index into choices). For real sources min, max, nominal are rounded; use the real fields.
          */
         public String type = "int";
@@ -141,8 +141,8 @@ public final class Mode2Result {
 
     /**
      * Exact description of a predicate region that mixes integer and real variables: for one
-     * combination of the integer variables, the interval of each real variable (scenario C:
-     * per diameter value, the shifts that take this path).
+     * combination of the integer variables, the interval of each real variable that takes this
+     * path.
      */
     public static final class Slice {
         public Map<String, Integer> at = new LinkedHashMap<>();

@@ -9,7 +9,7 @@ import java.util.List;
  * exactly as in Mode 1).
  *
  * <p>Integer sources (scenarios A, B): the variable is the value of one attribute of one element.
- * Real sources (scenario C, 2026-11-09): either the value of one float or double attribute, or,
+ * Real sources (since 2026-11-09): either the value of one float or double attribute, or,
  * for an annotation that references several elements (Mode 1's "grouped" dimension with a
  * synchronized offset), a shift {@code δ} applied to all of them: member i gets
  * {@code nominal_i + δ}. Real variables are solved as Z3 reals, so results are exact up to the
@@ -66,7 +66,7 @@ public final class UncertaintySource {
     /** True for a reference choice: the alternatives are element handles. */
     public final boolean reference;
 
-    /** Integer source on one attribute (unchanged since scenario A). */
+    /** Integer source on one attribute. */
     public UncertaintySource(String label, String uncertaintyId, String handle, String attribute, int min, int max,
             int nominal) {
         this.label = label;
