@@ -84,6 +84,12 @@ public final class Mode2Result {
          * deletes elements, so the nominal state is not a structural fixpoint of the CPRs.
          */
         public boolean structureDiffers;
+        /**
+         * True if the nominal point lies outside the annotated domain. Then no region contains it,
+         * the fixpoint check does not apply, and the nominal state is reported only here (verdicts,
+         * consistent), not as a region and without a probability.
+         */
+        public boolean outsideDomain;
     }
 
     public static final class Source {
@@ -272,6 +278,14 @@ public final class Mode2Result {
         public int coverageGaps;
         /** Solver checks that ended UNKNOWN (timeout); treated as unsatisfiable, so a region may be missing. */
         public int solverUnknowns;
+        /** The exploration stopped because it reached the bound on the number of paths (maxPaths). */
+        public boolean pathBoundReached;
+        /**
+         * True if no solver check ended UNKNOWN, no coverage gap occurred and the path bound was not
+         * reached: then the regions cover the domain. A coverage gap is assumed to be a sliver at a
+         * boundary of real values; the exploration does not check this assumption.
+         */
+        public boolean complete;
         /** The solverUnknowns by reason (Z3's reason, "wall-clock", or the ERROR). */
         public Map<String, Integer> solverUnknownReasons = new LinkedHashMap<>();
         public long solverMillis;

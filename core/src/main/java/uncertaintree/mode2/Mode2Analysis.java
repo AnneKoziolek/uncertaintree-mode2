@@ -238,7 +238,7 @@ public final class Mode2Analysis {
                 System.out.println("[mode2] path " + paths.size() + " " + input + ": " + p.millis + " ms, "
                         + p.branches.size() + " branches");
                 Expression predicted = expected.remove(input);
-                if (predicted != null && sat(and(pc(p), not(predicted)))) {
+                if (predicted != null && sat(and(domain(), and(pc(p), not(predicted))))) {
                     result.stats.divergences++;
                 }
                 for (int i = 0; i < p.branches.size(); i++) {
@@ -254,6 +254,7 @@ public final class Mode2Analysis {
                     }
                 }
             }
+            result.stats.pathBoundReached = paths.size() >= config.maxPaths;
             long tr = System.nanoTime();
             for (PathRun p : paths) {
                 long tg = System.nanoTime();
@@ -278,6 +279,8 @@ public final class Mode2Analysis {
             result.stats.concreteExecutions = paths.size();
             result.stats.solverQueries = solver.queries - queries0;
             result.stats.solverUnknowns = solver.unknowns - unknowns0;
+            result.stats.complete = result.stats.solverUnknowns == 0 && result.stats.coverageGaps == 0
+                    && !result.stats.pathBoundReached;
             solver.unknownReasons.forEach((reason, n) -> {
                 int d = n - reasons0.getOrDefault(reason, 0);
                 if (d > 0) {
@@ -1084,7 +1087,8 @@ public final class Mode2Analysis {
     /**
      * Evaluates the nominal state on the unchanged model and compares it with the region that
      * contains the nominal point. Different verdicts mean the nominal state is not a fixpoint of
-     * the CPRs; the nominal point then becomes a region of its own.
+     * the CPRs; the nominal point then becomes a region of its own. A nominal point outside the
+     * annotated domain is only reported in {@link Mode2Result.Nominal#outsideDomain}.
      */
     private void nominalCheck(List<PathRun> paths) throws Exception {
         Map<String, Number> nominal = new LinkedHashMap<>();
@@ -1106,6 +1110,12 @@ public final class Mode2Analysis {
         n.values.putAll(nominal);
         n.verdicts.putAll(verdicts);
         n.consistent = verdicts.values().stream().allMatch(Boolean::booleanValue);
+        if (!sat(and(domain(), point(nominal)))) {
+            // The nominal state is not a realization of the uncertainty: no region, no probability.
+            n.outsideDomain = true;
+            n.fixpointConfirmed = false;
+            return;
+        }
         for (int i = 0; i < paths.size(); i++) {
             if (sat(and(and(domain(), pc(paths.get(i))), point(nominal)))) {
                 n.region = i;

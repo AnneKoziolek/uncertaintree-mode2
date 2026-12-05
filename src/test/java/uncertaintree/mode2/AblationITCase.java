@@ -180,6 +180,10 @@ public class AblationITCase {
             byOtherValues.forEach((k, v) -> other.put(k, v[0] + " states, " + v[1] + " wrong global verdicts"));
             row.put("byNonSourceValues", other);
             row.put("nominalFixpointConfirmed", r.nominal.fixpointConfirmed);
+            row.put("nominalOutsideDomain", r.nominal.outsideDomain);
+            row.put("complete", r.stats.complete);
+            row.put("pathBoundReached", r.stats.pathBoundReached);
+            row.put("coverageGaps", r.stats.coverageGaps);
             row.put("approximateRegions", r.regions.stream().filter(g -> g.approximate).count());
             row.put("divergences", r.stats.divergences);
             row.put("solverQueries", r.stats.solverQueries);
