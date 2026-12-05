@@ -65,6 +65,13 @@ public final class Mode2Analysis {
         /** Optional first input (variable label → value) instead of the default representative; diagnosis. */
         public Map<String, Number> firstInput;
         /**
+         * Ablation only (ECMFA 2027 RQ4b, docs/mode2-concepts.md entry 3); wrong by design. The
+         * first path runs at the nominal value of every source, and a source at its nominal value
+         * is set with its tag anyway (an EMF touch: no change, no propagation) instead of being
+         * left unchanged with an explicit x == nominal constraint.
+         */
+        public boolean touchNominal;
+        /**
          * Points to classify after the exploration (variable label → value; missing labels take the
          * nominal value), e.g. the candidates of a design study: each gets the region whose path
          * condition it satisfies, decided by the solver (exact also for non-box regions).
@@ -191,7 +198,8 @@ public final class Mode2Analysis {
         Map<Map<String, Number>, Expression> expected = new LinkedHashMap<>();
         Set<String> issuedFlips = new HashSet<>();
         Deque<Map<String, Number>> work = new ArrayDeque<>();
-        work.add(config.firstInput != null ? new LinkedHashMap<>(config.firstInput) : initialInput());
+        work.add(config.firstInput != null ? new LinkedHashMap<>(config.firstInput)
+                : config.touchNominal ? nominalInput() : initialInput());
         // A solver process started per analysis runs Green's translation and Z3's Java API
         // cold (about 130 ms per query); the worker passes one process for its lifetime.
         Mode2Solver own = config.solver == null ? new Mode2Solver(config.solverPort) : null;
@@ -439,7 +447,7 @@ public final class Mode2Analysis {
                 EObject element = session.resolve(src.handle);
                 any = element;
                 Number v = input.get(src.label);
-                if (v.doubleValue() == src.nominalReal) {
+                if (v.doubleValue() == src.nominalReal && !config.touchNominal) {
                     // EMF touch: no change, no propagation. Leave the value and record x == nominal.
                     fixed.add(new BinaryOperation(Operator.EQ, var(src), constant(src, v)));
                     continue;
@@ -1039,6 +1047,14 @@ public final class Mode2Analysis {
         }
         Map<String, Number> m = solve(and(outside, preferNonNominal()));
         return m != null ? m : solve(outside);
+    }
+
+    private Map<String, Number> nominalInput() {
+        Map<String, Number> in = new LinkedHashMap<>();
+        for (UncertaintySource s : sources) {
+            in.put(s.label, s.nominalValue());
+        }
+        return in;
     }
 
     private Map<String, Number> initialInput() {
