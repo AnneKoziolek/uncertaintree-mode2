@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="uncertainty" nsURI="http://vitruv.tools/uncertainty/model" nsPrefix="uncertainty">
+   <eClassifiers xsi:type="ecore:EClass" name="UncertaintyAnnotationRepository">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="uncertainties" upperBound="-1"
+        eType="#//Uncertainty" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="history" eType="#//UncertaintyHistory"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="UncertaintyHistory">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="automatedResolution" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="entries" upperBound="-1"
+        eType="#//UncertaintyHistoryEntry" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="UncertaintyHistoryEntry">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="uncertainty" eType="#//Uncertainty"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Uncertainty">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" eType="#//UncertaintyKind"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="reducability" eType="#//ReducabilityLevel"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nature" eType="#//UncertaintyNature"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="uncertaintyLocation" eType="#//UncertaintyLocation"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="setManually" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="id" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="DefaultID"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="effect" eType="#//Effect"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="onDelete" eType="#//OnDeleteMode"
+        defaultValueLiteral="CASCADE"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pattern" eType="#//Pattern"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="perspective" eType="#//UncertaintyPerspective"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="source" eType="#//UncertaintySource"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="UncertaintyKind">
+    <eLiterals name="BeliefUncertainty" value="1"/>
+    <eLiterals name="OccurenceUncertainty" value="2"/>
+    <eLiterals name="Spatiotemporal" value="3"/>
+    <eLiterals name="BehaviorUncertainty" value="4"/>
+    <eLiterals name="MeasurementUncertainty" value="5"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="ReducabilityLevel">
+    <eLiterals name="FullyReducable" value="1"/>
+    <eLiterals name="PartiallyReducible" value="2"/>
+    <eLiterals name="Irreducible" value="3"/>
+    <eLiterals name="Unknown" value="4"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="UncertaintyNature">
+    <eLiterals name="Aleatory" value="1"/>
+    <eLiterals name="Epistemic" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="UncertaintyLocationType">
+    <eLiterals name="Parameter"/>
+    <eLiterals name="Outcome"/>
+    <eLiterals name="Inputs"/>
+    <eLiterals name="Analysis"/>
+    <eLiterals name="Context"/>
+    <eLiterals name="DecisionMaking"/>
+    <eLiterals name="ModelInputUncertainty"/>
+    <eLiterals name="ModelStructureUncertainty"/>
+    <eLiterals name="ModelOutcomeUncertainty"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="UncertaintyLocation">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="referencedComponents" upperBound="-1"
+        eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="location" eType="#//UncertaintyLocationType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="specification" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="parameterLocation" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Effect">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="representation" eType="#//StructuralEffectTypeRepresentation"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="stochasticity" eType="#//StochasticityEffectType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="specification" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="range" eType="#//Range"
+        containment="true">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="documentation" value="Describes the effect of the uncertainty using a range."/>
+      </eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="uncertaintydomain" eType="#//UncertaintyDomain"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="OnDeleteMode">
+    <eLiterals name="NO_ACTION"/>
+    <eLiterals name="CASCADE" value="1"/>
+    <eLiterals name="RESTRICT" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="StructuralEffectTypeRepresentation">
+    <eLiterals name="Continous"/>
+    <eLiterals name="Discrete" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="StochasticityEffectType">
+    <eLiterals name="Probabilistic"/>
+    <eLiterals name="NonDeterministic" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Pattern">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="patternType" eType="#//PatternType"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="UncertaintyPerspective">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="perspective" eType="#//UncertaintyPerspectiveType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="specification" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="UncertaintySource">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="source" eType="#//UncertaintySourceType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="specification" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="PatternType">
+    <eLiterals name="Periodic"/>
+    <eLiterals name="Persistent" value="1"/>
+    <eLiterals name="Sporadic" value="2"/>
+    <eLiterals name="Transient" value="3"/>
+    <eLiterals name="Random" value="4"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="UncertaintyPerspectiveType">
+    <eLiterals name="Subjective"/>
+    <eLiterals name="Objective" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="UncertaintySourceType">
+    <eLiterals name="MODEL"/>
+    <eLiterals name="NOISE_IN_SENSING" value="1"/>
+    <eLiterals name="RESOURCES" value="3"/>
+    <eLiterals name="GOAL_OBJECTIVES" value="4"/>
+    <eLiterals name="ENVIRONMENT" value="5"/>
+    <eLiterals name="HUMAN_IN_THE_LOOP" value="6"/>
+    <eLiterals name="MANAGED_SYSTEM_UNCERTAINTY" value="7"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Range" abstract="true" eSuperTypes="#//UncertaintyDomain">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value=""/>
+    </eAnnotations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ParameterizedRange" eSuperTypes="#//Range">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value="A ParameterizedRange is used to express ranges in the form of [x - 5; x + 2], where x refers to the parameter that can have the range specified.&#xD;&#xA;The parameter is identified through the UncertaintyLocation.parameterLocation."/>
+    </eAnnotations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="FixedRange" eSuperTypes="#//Range"/>
+  <eClassifiers xsi:type="ecore:EClass" name="FixedDiscreteRange" eSuperTypes="#//FixedRange">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value="Use this if UncertaintyLocation.parameterLocation is an Integer to express fixed ranges like [325, 332]."/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="min" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="max" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="FixedContinuousRange" eSuperTypes="#//FixedRange">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="min" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EFloat"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="max" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EFloat"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="stepSize" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EFloat"
+        defaultValueLiteral="1.0" unsettable="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ParameterizedDiscreteRange" eSuperTypes="#//ParameterizedRange">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value="Use this if UncertaintyLocation.parameterLocation is an Integer to express ranges like [x - 5, x + 2].&#xD;&#xA;5 refers here to the min parameter.&#xD;&#xA;2 refers here to the max parameter."/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="min" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="max" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="documentation" value=""/>
+      </eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ParameterizedContinuousRange" eSuperTypes="#//ParameterizedRange">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value="Use this if UncertaintyLocation.parameterLocation is an Float to express ranges like [x - 4.8, x + 2.2].&#xD;&#xA;4.8 refers here to the min parameter.&#xD;&#xA;2.2 refers here to the max parameter."/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="min" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EFloat"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="max" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EFloat"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="stepSize" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EFloat"
+        defaultValueLiteral="1.0" unsettable="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="UncertaintyDomain" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="additionalInformation"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BooleanChoiceDomain" eSuperTypes="#//UncertaintyDomain">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="allowTrue" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="allowFalse" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="StringChoiceDomain" eSuperTypes="#//UncertaintyDomain">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="choices" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ReferenceChoiceDomain" eSuperTypes="#//UncertaintyDomain">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="choices" upperBound="-1"
+        eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ExistenceDomain" eSuperTypes="#//UncertaintyDomain">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="allowExists" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        defaultValueLiteral="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="allowAbsent" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        defaultValueLiteral="false"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ContainmentStateDomain" eSuperTypes="#//UncertaintyDomain">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="containmentstate" upperBound="-1"
+        eType="#//ContainmentState" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ContainmentState">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="containedObjects" upperBound="-1"
+        eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+  </eClassifiers>
+</ecore:EPackage>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+
+<plugin>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated brakesystem -->
+      <package
+            uri="http://vitruv.tools/brakesystem/model"
+            class="brakesystem.BrakesystemPackage"
+            genModel="src/main/ecore/brakesystem.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated simuLink -->
+      <package
+            uri="http://vitruv.tools/methodologisttemplate/simulink"
+            class="simulink.SimuLinkPackage"
+            genModel="src/main/ecore/simuLink.genmodel"/>
+   </extension>
+   
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated autoSAR -->
+      <package
+            uri="http://vitruv.tools/methodologisttemplate/autosar"
+            class="autosar.AutoSARPackage"
+            genModel="src/main/ecore/autoSAR.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated cad -->
+      <package
+            uri="http://vitruv.tools/cad/model"
+            class="cad.CadPackage"
+            genModel="src/main/ecore/cad.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated uncertainty -->
+      <package
+            uri="http://vitruv.tools/uncertainty/model"
+            class="uncertainty.UncertaintyPackage"
+            genModel="src/main/ecore/uncertainty.genmodel"/>
+   </extension>
+
+</plugin>
