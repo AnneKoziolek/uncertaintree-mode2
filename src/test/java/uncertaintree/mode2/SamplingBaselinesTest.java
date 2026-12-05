@@ -14,7 +14,6 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import tools.vitruv.framework.views.View;
 import tools.vitruv.framework.vsum.VirtualModel;
 import uncertainty.UncertaintyAnnotationRepository;
-import uncertaintree.ocl.CliOclEvaluator;
 import uncertaintree.ocl.OclEvaluationResult;
 import uncertaintree.stateextraction.DefaultEObjectStateSpaceExplorer;
 import uncertaintree.stateextraction.EObjectState;
@@ -84,7 +83,7 @@ class SamplingBaselinesTest {
         final Path vsumState;
         final VsumStateExecutor<VitruvTestViewDefinition> executor;
         final VitruvTestViewDefinition def;
-        final CliOclEvaluator ocl;
+        final VitruvOclFileEvaluator ocl;
         final List<Path> ecores;
         final VSUMState template;
         int evaluations;
@@ -105,7 +104,7 @@ class SamplingBaselinesTest {
                     new DefaultUncertainEObjectSelector(), new IdAttributeHandleStrategy()).exploreStates(repo, roots).get(0);
             Path results = Path.of("target", "sampling-ocl-" + scenario).toAbsolutePath();
             Files.createDirectories(results);
-            ocl = new CliOclEvaluator(Scenarios.oclFile(scenario), results);
+            ocl = new VitruvOclFileEvaluator(Scenarios.oclFile(scenario));
             executor = new VsumStateExecutor<>(new CopyingVitruvViewProvider(util, new IdBasedVsumObjectResolver()));
             def = new VitruvTestViewDefinition(vsumState, Scenarios.cps(), Scenarios.ROOT_TYPES);
             ecores = List.of(Mode1BaselineTest.ECORE_DIR.resolve("cad.ecore"),

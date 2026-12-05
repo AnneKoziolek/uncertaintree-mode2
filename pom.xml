@@ -4,7 +4,10 @@
   UncertainTree brake case on Bell's Knarr/Galette (knarr-integration).
 
   Build only against the isolated repository:
-    scripts/mvn.sh verify   (JDK 21 and -Dmaven.repo.local=/workspace/.m2-bell)
+    scripts/mvn.sh verify   (JDK 21 and -Dmaven.repo.local=/workspace/.m2-v4 on this branch)
+  Branch vitruv4-migration: Vitruvius 4.0.2 and VitruvOCL instead of 3.1.2 and MultiModelOCL;
+  the brake case and UncertainTree's core are built from the copy in brakecase-v4/
+  (docs/vitruv4-migration.md).
   Integration tests (*ITCase) run inside Knarr's Galette-instrumented JDK
   (/workspace/knarr-bell/knarr/target/galette/java) with the Galette agent.
 -->
@@ -16,7 +19,7 @@
     <parent>
         <groupId>tools.vitruv</groupId>
         <artifactId>parent</artifactId>
-        <version>3.2.2</version>
+        <version>4.0.2</version>
         <relativePath/>
     </parent>
 
@@ -30,12 +33,14 @@
         <galette.version>1.1.0-SNAPSHOT</galette.version>
         <knarr.version>0.0.3-SNAPSHOT</knarr.version>
         <ut.version>0.1.0-SNAPSHOT</ut.version>
-        <vitruv.version>3.1.2</vitruv.version>
+        <vitruv.version>4.0.2</vitruv.version>
+        <brakecase.version>0.1.0-SNAPSHOT</brakecase.version>
+        <!-- VitruvOCL main 1020d24 (2026-11-06), built against Vitruvius 4.0.2 into .m2-v4 (docs/vitruv4-migration.md) -->
+        <vitruvocl.version>0.1.0-SNAPSHOT</vitruvocl.version>
         <!-- Reuse Knarr's instrumented JDK (built by galette-maven-plugin 1.1.0 from the
              same galette-bell build as the agent below). -->
         <galette.java>/workspace/knarr-bell/knarr/target/galette/java</galette.java>
         <galette.agentJar>${edu.neu.ccs.prl.galette:galette-agent:jar}</galette.agentJar>
-        <multimodelocl.jar>/workspace/UncertainTreeDev/BrakeCaseStudy/Maven_Project/lib/multimodelocl.jar</multimodelocl.jar>
         <!-- Report branch decisions only from the Reactions-generated CPRs (mir/) and the
              OCL evaluator; Galette emits no branch hooks elsewhere and JDK branches are
              switched off (galette-bell TagPropagator branch modes). Empty = everything. -->
@@ -50,12 +55,12 @@
         <!-- Diagnosis: Knarr prints a stack trace for every float/double-to-integer truncation of an expression containing this text; empty = off -->
         <knarr.traceConvert></knarr.traceConvert>
         <!-- uncertaintree/mode2/realization/: the engine's branches on structural decision variables (existence, choices; docs/mode2-concepts.md entry 13) -->
-        <branch.prefixes>mir/,tools/vitruv/multimodelocl/,uncertaintree/mode2/realization/</branch.prefixes>
+        <branch.prefixes>mir/,tools/vitruv/dsls/vitruvocl/,uncertaintree/mode2/realization/</branch.prefixes>
         <checkstyle.skip>true</checkstyle.skip>
         <spotless.check.skip>true</spotless.check.skip>
     </properties>
 
-    <!-- Versions as in UncertainTreeDev BrakeCaseStudy/Maven_Project/pom.xml (Vitruv 3.1.2) -->
+    <!-- Vitruvius 4.0.2; EMF as Vitruvius 4.0.2 uses it -->
     <dependencyManagement>
         <dependencies>
             <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.change.atomic</artifactId><version>${vitruv.version}</version></dependency>
@@ -66,8 +71,8 @@
             <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.dsls.reactions.runtime</artifactId><version>${vitruv.version}</version></dependency>
             <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.framework.views</artifactId><version>${vitruv.version}</version></dependency>
             <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.framework.vsum</artifactId><version>${vitruv.version}</version></dependency>
-            <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.common</artifactId><version>2.41.0</version></dependency>
-            <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.ecore</artifactId><version>2.38.0</version></dependency>
+            <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.common</artifactId><version>2.46.0</version></dependency>
+            <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.ecore</artifactId><version>2.43.0</version></dependency>
             <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter-api</artifactId><version>5.13.1</version></dependency>
             <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter-engine</artifactId><version>5.13.1</version></dependency>
         </dependencies>
@@ -94,45 +99,33 @@
             <version>${project.version}</version>
         </dependency>
 
-        <!-- UncertainTree brake case study (master @ 7b067a6, installed into .m2-bell) -->
+        <!-- UncertainTree brake case study and core on Vitruvius 4 (brakecase-v4/, copied from
+             UncertainTreeDev master @ 7b067a6; scripts/mvn.sh installs it) -->
         <dependency>
-            <groupId>tools.vitruv</groupId>
-            <artifactId>tools.vitruv.methodologisttemplate.vsum</artifactId>
-            <version>${ut.version}</version>
+            <groupId>uncertaintree.mode2.brakecase</groupId>
+            <artifactId>brakecase-consistency</artifactId>
+            <version>${brakecase.version}</version>
         </dependency>
         <dependency>
-            <groupId>tools.vitruv</groupId>
-            <artifactId>tools.vitruv.methodologisttemplate.consistency</artifactId>
-            <version>${ut.version}</version>
+            <groupId>uncertaintree.mode2.brakecase</groupId>
+            <artifactId>brakecase-model</artifactId>
+            <version>${brakecase.version}</version>
         </dependency>
         <dependency>
-            <groupId>tools.vitruv</groupId>
-            <artifactId>tools.vitruv.methodologisttemplate.model</artifactId>
-            <version>${ut.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>tools.vitruv.shared</groupId>
+            <groupId>uncertaintree.mode2.brakecase</groupId>
             <artifactId>uncertaintree-core</artifactId>
-            <version>${ut.version}</version>
+            <version>${brakecase.version}</version>
         </dependency>
+        <!-- VitruvOCL (tools.vitruv.dsls.vitruvocl), the OCL evaluator of Vitruvius 4 -->
         <dependency>
-            <groupId>tools.vitruv.shared</groupId>
-            <artifactId>uncertaintree-ocl</artifactId>
-            <version>${ut.version}</version>
+            <groupId>tools.vitruv</groupId>
+            <artifactId>tools.vitruv.vitruvocl.language</artifactId>
+            <version>${vitruvocl.version}</version>
         </dependency>
-        <!-- uncertaintree-ocl's installed pom is invalid (relative systemPath), so its
-             transitive dependencies are dropped; declare them here. -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>2.17.2</version>
-        </dependency>
-        <dependency>
-            <groupId>tools.vitruv.multimodelocl</groupId>
-            <artifactId>multimodelocl-language</artifactId>
-            <version>1.0.2-SNAPSHOT</version>
-            <scope>system</scope>
-            <systemPath>${multimodelocl.jar}</systemPath>
         </dependency>
         <dependency>
             <groupId>tools.vitruv</groupId>

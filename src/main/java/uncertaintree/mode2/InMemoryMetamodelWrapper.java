@@ -9,16 +9,17 @@ import java.util.Set;
 import org.eclipse.emf.common.util.TreeIterator;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EClassifier;
+import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.resource.Resource;
-import tools.vitruv.multimodelocl.pipeline.MetamodelWrapperInterface;
+import tools.vitruv.dsls.vitruvocl.pipeline.MetamodelWrapperInterface;
 
 /**
- * MultiModelOCL view of live, in-memory model roots (Mode 2, observed evaluation).
+ * VitruvOCL view of live, in-memory model roots (Mode 2, observed evaluation).
  *
- * <p>MultiModelOCL's own {@code MetamodelWrapper} loads XMI files and {@code .ecore}
- * metamodels as dynamic packages. For Mode 2 the evaluator must instead see the
+ * <p>VitruvOCL's own {@code MetamodelWrapper} loads XMI files and {@code .ecore}
+ * metamodels as dynamic packages; its {@code VsumWrapper} reads a whole VSUM. For Mode 2 the evaluator must instead see the
  * objects of the checked-out VSUM after propagation, whose attribute values carry
  * Galette tags (lost on XMI serialization), typed by the generated EPackages.
  */
@@ -98,5 +99,34 @@ public final class InMemoryMetamodelWrapper implements MetamodelWrapperInterface
     @Override
     public EObject getContextObjectByIndex(int index) {
         return index >= 0 && index < roots.size() ? roots.get(index) : null;
+    }
+
+    @Override
+    public EEnum resolveEEnum(String enumName) {
+        for (EPackage p : packages.values()) {
+            for (EClassifier c : p.getEClassifiers()) {
+                if (c instanceof EEnum e && e.getName().equals(enumName)) {
+                    return e;
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public String getSourceFileForInstance(EObject instance) {
+        Resource r = instance.eResource();
+        return r == null || r.getURI() == null ? null : r.getURI().lastSegment();
+    }
+
+    /** No correspondences: the UncertainTree constraints do not navigate them (VitruvOCL's {@code VsumWrapper} would). */
+    @Override
+    public Set<EObject> getCorrespondingObjects(EObject source) {
+        return Set.of();
+    }
+
+    @Override
+    public boolean correspondenceHasTag(EObject obj1, EObject obj2, String tag) {
+        return false;
     }
 }

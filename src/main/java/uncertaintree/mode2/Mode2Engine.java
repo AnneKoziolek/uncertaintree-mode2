@@ -14,7 +14,6 @@ import org.eclipse.emf.ecore.resource.Resource;
 import tools.vitruv.change.propagation.ChangePropagationSpecification;
 import tools.vitruv.framework.views.View;
 import tools.vitruv.framework.vsum.VirtualModel;
-import tools.vitruv.multimodelocl.evaluator.Value;
 import uncertainty.Uncertainty;
 import uncertainty.UncertaintyAnnotationRepository;
 import uncertaintree.stateextraction.PossibleValue;
@@ -30,9 +29,9 @@ import uncertaintree.vsum.execution.VsumViewSession;
 /**
  * Mode 2 on UncertainTree's inputs, exactly Mode 1's: the nominal VSUM folder, the change
  * propagation specifications, the view root types (including {@code UncertaintyAnnotationRepository})
- * and the OCL constraints (MultiModelOCL, unchanged). Nothing about the case study is coded here.
+ * and the OCL constraints (VitruvOCL since the Vitruvius-4 migration; MultiModelOCL on main). Nothing about the case study is coded here.
  * The analysis itself is {@link Mode2Analysis}; this class is its UncertainTree backend
- * (Vitruvius 3.1.2): uncertainty annotations resolved by UncertainTree's
+ * (Vitruvius 4.0.2, VitruvOCL; branch vitruv4-migration): uncertainty annotations resolved by UncertainTree's
  * {@code UncertaintyDimensionResolver}, isolated checkouts as Mode 1 makes them, Mode 1's handles.
  */
 public final class Mode2Engine implements Mode2Backend {
@@ -237,21 +236,5 @@ public final class Mode2Engine implements Mode2Backend {
             i = j < 0 ? -1 : j + 1;
         }
         return blocks;
-    }
-
-    static boolean verdict(Value v) {
-        Object o = v == null ? null : v.getValue();
-        if (o instanceof Boolean) {
-            return (Boolean) o;
-        }
-        if (o instanceof List) {
-            for (Object e : (List<?>) o) {
-                if (!Boolean.TRUE.equals(e) && !"true".equals(String.valueOf(e))) {
-                    return false;
-                }
-            }
-            return true;
-        }
-        return "true".equals(String.valueOf(o));
     }
 }
