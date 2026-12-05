@@ -39,6 +39,7 @@ public class AblationITCase {
         List<String> scenarios = List.of(System.getProperty("mode2.ablation.scenarios", "A,C").split(","));
         List<Map<String, Object>> rows = new java.util.ArrayList<>();
         for (String s : scenarios) {
+            Map<Integer, Mode2Result.PointRegion> classified = new java.util.HashMap<>();
             Mode2Engine.Config c = new Mode2Engine.Config();
             c.scenario = s + "-" + name;
             c.vsumState = Scenarios.prepare(s, "ablation-" + name);
@@ -57,6 +58,37 @@ public class AblationITCase {
             long t0 = System.nanoTime();
             Mode2Result r = engine.analyze();
             long millis = (System.nanoTime() - t0) / 1_000_000;
+            Map<String, Object> baselineDoc = JSON.readValue(Scenarios.baselineFile(s).toFile(), Map.class);
+            List<Map<String, Object>> m1rows = (List<Map<String, Object>>) baselineDoc.get("rows");
+            if (Boolean.getBoolean("mode2.ablation.classify")) {
+                // Second pass with Mode 1's points to classify by the solver (regions that are
+                // predicates without slices cannot be decided from their reported extent).
+                // Source labels are deterministic, so the first pass supplies them.
+                Mode2Engine.Config c2 = new Mode2Engine.Config();
+                c2.scenario = c.scenario; c2.vsumState = Scenarios.prepare(s, "ablation-" + name + "-classify");
+                c2.cps = c.cps; c2.rootTypes = c.rootTypes; c2.oclFile = c.oclFile; c2.solverPort = c.solverPort;
+                c2.maxPaths = c.maxPaths; c2.extents = c.extents; c2.touchNominal = c.touchNominal;
+                for (Map<String, Object> row : m1rows) {
+                    Map<String, Object> values = (Map<String, Object>) row.get("values");
+                    Map<String, Number> point = new LinkedHashMap<>();
+                    for (UncertaintySource src : engine.sources()) {
+                        Double v = src.valueIn(values);
+                        point.put(src.label, v == null ? src.nominalValue() : src.real ? (Number) v : (Number) (int) Math.round(v));
+                    }
+                    c2.points.add(point);
+                }
+                Mode2Engine engine2 = new Mode2Engine(c2);
+                Mode2Result r2 = engine2.analyze();
+                if (r2.regions.size() == r.regions.size()) {
+                    for (int i = 0; i < r2.points.size(); i++) {
+                        classified.put(i, r2.points.get(i));
+                    }
+                    r = r2;
+                } else {
+                    System.out.println("[ablation] classification pass found " + r2.regions.size() + " regions, first pass "
+                            + r.regions.size() + "; not used");
+                }
+            }
             JSON.writeValue(Path.of("target", "mode2-result-" + s + "-ablation-" + name + ".json").toFile(), r);
 
             Map<String, Object> baseline = JSON.readValue(Scenarios.baselineFile(s).toFile(), Map.class);
@@ -70,7 +102,9 @@ public class AblationITCase {
                 sourceKeys.add(src.handle + "#" + src.attribute);
                 src.members.forEach(m -> sourceKeys.add(m.handle + "#" + m.attribute));
             }
+            int rowIndex = -1;
             for (Map<String, Object> row : m1) {
+                rowIndex++;
                 Map<String, Object> values = (Map<String, Object>) row.get("values");
                 Map<String, Object> other = new java.util.TreeMap<>();
                 values.forEach((k, v) -> {
@@ -88,7 +122,11 @@ public class AblationITCase {
                     Double v = src.valueIn(values);
                     point.put(src.label, v == null ? src.nominalValue() : src.real ? (Number) v : (Number) (int) Math.round(v));
                 }
-                List<Mode2Result.Region> covering = r.regions.stream()
+                final Mode2Result rr = r;
+                Mode2Result.PointRegion pr = classified.get(rowIndex);
+                List<Mode2Result.Region> covering = pr != null
+                        ? (pr.region >= 0 && !pr.undecided ? List.of(rr.regions.get(pr.region)) : List.of())
+                        : r.regions.stream()
                         .filter(g -> Boolean.TRUE.equals(g.contains(point))).toList();
                 if (covering.isEmpty()) {
                     noRegion++;
