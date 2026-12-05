@@ -94,7 +94,10 @@ public final class Mode2Result {
         public int min;
         public int max;
         public int nominal;
-        /** "int" or "real" (since scenario C). For real sources min, max, nominal are rounded; use the real fields. */
+        /**
+         * "int" or "real" (since scenario C), "existence" (0 = absent, 1 = exists) or "choice" /
+         * "referenceChoice" (index into choices). For real sources min, max, nominal are rounded; use the real fields.
+         */
         public String type = "int";
         public Double minReal;
         public Double maxReal;
@@ -103,6 +106,8 @@ public final class Mode2Result {
         public boolean offset;
         /** "handle#attribute" of every attribute the variable sets. */
         public List<String> members = new ArrayList<>();
+        /** Alternatives of a choice source (type "choice" or "referenceChoice"); value i is index i. */
+        public List<String> choices = new ArrayList<>();
     }
 
     /** Interval of a real variable; an open end excludes its bound (strict inequality in the path condition). */

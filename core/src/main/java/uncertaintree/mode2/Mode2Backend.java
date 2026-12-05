@@ -29,13 +29,30 @@ public interface Mode2Backend {
         /** The values the annotation allows; the analysis uses their minimum and maximum. */
         public final List<Number> possibleValues;
 
+        /**
+         * Structural annotations (docs/mode2-concepts.md, entry 13): "existence" (the element may be
+         * absent; {@code choices} are the allowed decisions, Boolean), "choice" (the attribute or
+         * single-valued reference takes one of {@code choices}: Boolean, String, or for a reference
+         * the handle of the element) or null for a value dimension.
+         */
+        public final String structural;
+        /** Alternatives of a structural annotation, in the annotation's order; empty otherwise. */
+        public final List<Object> choices;
+
         public Annotation(String uncertainty, EObject element, String attribute, Class<?> type,
                 List<Number> possibleValues) {
+            this(uncertainty, element, attribute, type, possibleValues, null, List.of());
+        }
+
+        public Annotation(String uncertainty, EObject element, String attribute, Class<?> type,
+                List<Number> possibleValues, String structural, List<Object> choices) {
             this.uncertainty = uncertainty;
             this.element = element;
             this.attribute = attribute;
             this.type = type;
             this.possibleValues = possibleValues;
+            this.structural = structural;
+            this.choices = choices;
         }
     }
 
