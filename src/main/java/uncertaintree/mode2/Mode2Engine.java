@@ -104,7 +104,11 @@ public final class Mode2Engine implements Mode2Backend {
                 }
                 List<Number> values = new ArrayList<>();
                 for (PossibleValue v : dim.getPossibleValues()) {
-                    values.add((Number) v.getValue());
+                    // String, Boolean and existence choices have no numeric values; the analysis
+                    // keeps them nominal by their type (result.unsupported).
+                    if (v.getValue() instanceof Number n) {
+                        values.add(n);
+                    }
                 }
                 if (anchor == null) {
                     try {
