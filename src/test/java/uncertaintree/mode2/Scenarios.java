@@ -70,6 +70,20 @@ final class Scenarios {
         return "C".equals(b) ? CPS3 : CPS1;
     }
 
+    /**
+     * View root types of a scenario: {@link #ROOT_TYPES}, plus the Simulink model when the
+     * scenario's annotations reference it (CPS6, CPS8), as UncertainTreeDev's tests of these do.
+     */
+    static List<Class<?>> rootTypes(String scenario) throws java.io.IOException {
+        Path annotations = caseDir(scenario).resolve("original_model_state/uncertainties.uncertainty");
+        if (Files.exists(annotations) && Files.readString(annotations).contains(".simulink#")) {
+            List<Class<?>> types = new java.util.ArrayList<>(ROOT_TYPES);
+            types.add(simulink.SimulinkModel.class);
+            return types;
+        }
+        return ROOT_TYPES;
+    }
+
     static Path oclFile(String scenario) {
         return caseDir(scenario).resolve("overlapping.ocl").toAbsolutePath();
     }

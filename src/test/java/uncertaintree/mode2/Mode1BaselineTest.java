@@ -66,25 +66,44 @@ class Mode1BaselineTest {
         return os instanceof com.sun.management.OperatingSystemMXBean m ? m.getProcessCpuTime() : -1;
     }
 
+    private static final IdAttributeHandleStrategy ID_HANDLES = new IdAttributeHandleStrategy();
+
+    /**
+     * Mode 1's handle: the id-based one (as Mode 2 uses), or the EMF URI for an element without an
+     * id (the Simulink parameter of CPS6/CPS8, for which UncertainTreeDev uses EMFUriHandleStrategy).
+     * IdBasedVsumObjectResolver resolves both forms.
+     */
+    static String handle(org.eclipse.emf.ecore.EObject o) {
+        try {
+            return ID_HANDLES.createHandle(o);
+        } catch (IllegalArgumentException e) {
+            return org.eclipse.emf.ecore.util.EcoreUtil.getURI(o).toString();
+        }
+    }
+
     static void baseline(String scenario) throws Exception {
         Path vsumState = Scenarios.prepare(scenario, "mode1");
         VsumUtils util = new VsumUtils();
         VirtualModel vsum = util.createDefaultVirtualModel(vsumState, Scenarios.cps());
-        View view = util.getDefaultView(vsum, Scenarios.ROOT_TYPES);
+        List<Class<?>> rootTypes = Scenarios.rootTypes(scenario);
+        View view = util.getDefaultView(vsum, rootTypes);
         UncertaintyAnnotationRepository repo =
                 view.getRootObjects(UncertaintyAnnotationRepository.class).iterator().next();
         List<org.eclipse.emf.ecore.EObject> roots = new ArrayList<>();
         roots.addAll(view.getRootObjects(brakesystem.Brakesystem.class));
         roots.addAll(view.getRootObjects(cad.CAD_Model.class));
+        if (rootTypes.contains(simulink.SimulinkModel.class)) { // CPS6, CPS8 (UncertainTreeDev passes it too)
+            roots.addAll(view.getRootObjects(simulink.SimulinkModel.class));
+        }
         List<VSUMState> states = new VSUMStateExplorer(new DefaultEObjectStateSpaceExplorer(),
-                new DefaultUncertainEObjectSelector(), new IdAttributeHandleStrategy()).exploreStates(repo, roots);
+                new DefaultUncertainEObjectSelector(), Mode1BaselineTest::handle).exploreStates(repo, roots);
 
         Path results = Path.of("target", "mode1-results-" + scenario).toAbsolutePath();
         Files.createDirectories(results);
         CliOclEvaluator ocl = new CliOclEvaluator(Scenarios.oclFile(scenario), results);
         VsumStateExecutor<VitruvTestViewDefinition> executor =
                 new VsumStateExecutor<>(new CopyingVitruvViewProvider(util, new IdBasedVsumObjectResolver()));
-        VitruvTestViewDefinition def = new VitruvTestViewDefinition(vsumState, Scenarios.cps(), Scenarios.ROOT_TYPES);
+        VitruvTestViewDefinition def = new VitruvTestViewDefinition(vsumState, Scenarios.cps(), rootTypes);
         List<Path> ecores = List.of(ECORE_DIR.resolve("cad.ecore"), ECORE_DIR.resolve("brakesystem.ecore"));
 
         // Same names as Mode 2 (declared name, or inv<position> for an unnamed invariant).
@@ -103,10 +122,13 @@ class Mode1BaselineTest {
             OclEvaluationResult r = executor.applyCommitAndEvaluate(def, state, (session, applied) ->
                     ocl.evaluate(applied, ecores, session.getConcreteModelFiles(), idx, new String[] {".cad", ".brakesystem"}));
             Map<String, Object> values = new LinkedHashMap<>();
+            Map<String, Object> structure = new LinkedHashMap<>(); // existence decisions (not in values)
             for (EObjectStateChoice c : state.getChoices()) {
                 for (Map.Entry<String, Object> e : c.getEObjectState().getAttributeValues().entrySet()) {
                     if (!UncertaintyDimensionResolver.isExistenceActionAttributeName(e.getKey())) {
                         values.put(c.getObjectHandle() + "#" + e.getKey(), e.getValue());
+                    } else {
+                        structure.put(c.getObjectHandle() + "#" + e.getKey(), String.valueOf(e.getValue()));
                     }
                 }
             }
@@ -123,6 +145,9 @@ class Mode1BaselineTest {
             }
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("values", values);
+            if (!structure.isEmpty()) {
+                row.put("structure", structure);
+            }
             row.put("consistent", r.isGloballyConsistent());
             row.put("constraints", constraints);
             out.add(row);

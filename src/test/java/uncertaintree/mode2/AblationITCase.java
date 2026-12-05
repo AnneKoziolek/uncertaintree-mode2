@@ -42,7 +42,7 @@ public class AblationITCase {
             c.scenario = s + "-" + name;
             c.vsumState = Scenarios.prepare(s, "ablation-" + name);
             c.cps = Scenarios.cps();
-            c.rootTypes = Scenarios.ROOT_TYPES;
+            c.rootTypes = Scenarios.rootTypes(s);
             c.oclFile = Scenarios.oclFile(s);
             c.solverPort = Integer.getInteger("mode2.solverPort", 9411) + 40 + s.charAt(s.length() - 1) % 32;
             if ("unscoped".equals(name)) {
@@ -80,6 +80,9 @@ public class AblationITCase {
                         other.put(k, v);
                     }
                 });
+                if (row.get("structure") instanceof Map<?, ?> st) { // existence decisions (CPS5, CPS8)
+                    st.forEach((k, v) -> other.put(String.valueOf(k), v));
+                }
                 int[] cnt = byOtherValues.computeIfAbsent(other.toString(), k -> new int[2]);
                 cnt[0]++;
                 Map<String, Number> point = new LinkedHashMap<>();
