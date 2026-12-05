@@ -49,7 +49,8 @@
         <mode2.g3></mode2.g3>
         <!-- Diagnosis: Knarr prints a stack trace for every float/double-to-integer truncation of an expression containing this text; empty = off -->
         <knarr.traceConvert></knarr.traceConvert>
-        <branch.prefixes>mir/,tools/vitruv/multimodelocl/</branch.prefixes>
+        <!-- uncertaintree/mode2/realization/: the engine's branches on structural decision variables (existence, choices; docs/mode2-concepts.md entry 13) -->
+        <branch.prefixes>mir/,tools/vitruv/multimodelocl/,uncertaintree/mode2/realization/</branch.prefixes>
         <checkstyle.skip>true</checkstyle.skip>
         <spotless.check.skip>true</spotless.check.skip>
     </properties>

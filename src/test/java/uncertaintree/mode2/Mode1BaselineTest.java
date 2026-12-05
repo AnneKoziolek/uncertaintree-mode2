@@ -17,7 +17,6 @@ import uncertaintree.ocl.CliOclEvaluator;
 import uncertaintree.ocl.OclConstraintResult;
 import uncertaintree.ocl.OclEvaluationResult;
 import uncertaintree.stateextraction.DefaultEObjectStateSpaceExplorer;
-import uncertaintree.stateextraction.UncertaintyDimensionResolver;
 import uncertaintree.utils.VsumUtils;
 import uncertaintree.vsum.DefaultUncertainEObjectSelector;
 import uncertaintree.vsum.EObjectStateChoice;
@@ -122,14 +121,11 @@ class Mode1BaselineTest {
             OclEvaluationResult r = executor.applyCommitAndEvaluate(def, state, (session, applied) ->
                     ocl.evaluate(applied, ecores, session.getConcreteModelFiles(), idx, new String[] {".cad", ".brakesystem"}));
             Map<String, Object> values = new LinkedHashMap<>();
-            Map<String, Object> structure = new LinkedHashMap<>(); // existence decisions (not in values)
+            // Every decision of the state, including existence decisions (Boolean, key
+            // handle#<existence action attribute name>), so Mode 2's structural sources can be compared.
             for (EObjectStateChoice c : state.getChoices()) {
                 for (Map.Entry<String, Object> e : c.getEObjectState().getAttributeValues().entrySet()) {
-                    if (!UncertaintyDimensionResolver.isExistenceActionAttributeName(e.getKey())) {
-                        values.put(c.getObjectHandle() + "#" + e.getKey(), e.getValue());
-                    } else {
-                        structure.put(c.getObjectHandle() + "#" + e.getKey(), String.valueOf(e.getValue()));
-                    }
+                    values.put(c.getObjectHandle() + "#" + e.getKey(), e.getValue());
                 }
             }
             // The CLI evaluator names every constraint "unknown"; its results come in the order of
@@ -145,9 +141,6 @@ class Mode1BaselineTest {
             }
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("values", values);
-            if (!structure.isEmpty()) {
-                row.put("structure", structure);
-            }
             row.put("consistent", r.isGloballyConsistent());
             row.put("constraints", constraints);
             out.add(row);

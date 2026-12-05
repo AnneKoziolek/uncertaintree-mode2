@@ -38,7 +38,7 @@ import za.ac.sun.cs.green.expr.UnaryOperation;
  * to a symbolic value with the annotation's domain, commit (the framework propagates through
  * the real CPRs), evaluate the OCL constraints on the live model. Branches of the CPRs and of
  * the evaluator form the path condition (requires the Galette branch scope, e.g.
- * {@code -Dgalette.symbolic.branchPrefixes=mir/,tools/vitruv/multimodelocl/}).
+ * {@code -Dgalette.symbolic.branchPrefixes=mir/,tools/vitruv/multimodelocl/,uncertaintree/mode2/realization/}; the last package holds the branches on structural decision variables).
  *
  * <p>Exploration: DART-style flips; Z3 in a separate plain JVM ({@link Mode2SolverServer}).
  * Representatives differ from the nominal value wherever the domain allows it: setting
@@ -239,10 +239,7 @@ public final class Mode2Analysis {
                         continue;
                     }
                     Expression flip = and(conj(p.branches, i), not(p.branches.get(i)));
-                    Map<String, Number> next = solve(and(and(domain(), flip), preferNonNominal()));
-                    if (next == null) {
-                        next = solve(and(domain(), flip));
-                    }
+                    Map<String, Number> next = solvePreferringNonNominal(and(domain(), flip));
                     if (next != null && !covered(paths, next) && !work.contains(next)) {
                         work.add(next);
                         expected.put(next, flip);
@@ -311,6 +308,10 @@ public final class Mode2Analysis {
             for (Mode2Backend.Annotation dim : group.getValue()) {
                 EObject element = dim.element;
                 String what = uncertaintyId + " on " + safeHandle(element);
+                if (dim.structural != null) {
+                    structuralSource(dim, what, labels);
+                    continue;
+                }
                 if (dim.attribute == null) {
                     result.unsupported.add(what + ": not an attribute dimension (kept nominal)");
                     continue;
@@ -405,6 +406,127 @@ public final class Mode2Analysis {
         }
     }
 
+    /**
+     * An existence decision or a choice as an integer decision variable (docs/mode2-concepts.md,
+     * entry 13): existence p in {0, 1} with nominal 1 (the element is in the nominal model), a
+     * choice c in [0, k) with the index of the nominal value as nominal. Realized in
+     * {@link #realizeStructure} by branching on the tagged variable.
+     */
+    private void structuralSource(Mode2Backend.Annotation dim, String what, Set<String> labels) {
+        EObject element = dim.element;
+        boolean existence = "existence".equals(dim.structural);
+        int nominal;
+        boolean reference = false;
+        List<Object> choices = new ArrayList<>();
+        if (existence) {
+            // the domain {absent, exists}; an annotation that allows only one of them has no alternative
+            if (!dim.choices.contains(Boolean.TRUE) || !dim.choices.contains(Boolean.FALSE)) {
+                result.unsupported.add(what + ": existence domain " + dim.choices + " without alternative (kept nominal)");
+                return;
+            }
+            nominal = 1;
+        } else {
+            EStructuralFeature f = element.eClass().getEStructuralFeature(dim.attribute);
+            if (f == null || f.isMany()) {
+                result.unsupported.add(what + ": choice on " + dim.attribute + " is not a single-valued feature (kept nominal)");
+                return;
+            }
+            reference = f instanceof org.eclipse.emf.ecore.EReference;
+            choices.addAll(dim.choices);
+            Object current = element.eGet(f);
+            String currentKey = reference
+                    ? (current == null ? null : safeHandle((EObject) current))
+                    : String.valueOf(current);
+            nominal = -1;
+            for (int i = 0; i < choices.size(); i++) {
+                String c = String.valueOf(choices.get(i));
+                if (c.equals(currentKey) || (reference && current != null && c.equals(
+                        org.eclipse.emf.ecore.util.EcoreUtil.getURI((EObject) current).toString()))) {
+                    nominal = i;
+                }
+            }
+            if (nominal < 0) {
+                result.unsupported.add(what + ": nominal value " + currentKey + " of " + dim.attribute
+                        + " is none of the choices " + choices + " (kept nominal)");
+                return;
+            }
+        }
+        Mode2Result.AnnotationCheck check = new Mode2Result.AnnotationCheck();
+        check.uncertainty = dim.uncertainty;
+        check.element = safeHandle(element);
+        check.attribute = dim.attribute;
+        String label = uniqueLabel(dim.uncertainty + (existence ? "_exists" : "_" + dim.attribute), labels);
+        UncertaintySource src = new UncertaintySource(label, dim.uncertainty, backend.handle(element), dim.attribute,
+                dim.structural, choices, nominal, reference);
+        sources.add(src);
+        check.symbolic = true;
+        annotated.add(check);
+        annotatedSource.add(src);
+        Mode2Result.Source rs = new Mode2Result.Source();
+        rs.variable = label;
+        rs.uncertainty = dim.uncertainty;
+        rs.element = src.handle;
+        rs.attribute = src.attribute;
+        rs.type = existence ? "existence" : reference ? "referenceChoice" : "choice";
+        rs.min = src.min;
+        rs.max = src.max;
+        rs.nominal = nominal;
+        for (Object c : choices) {
+            rs.choices.add(String.valueOf(c));
+        }
+        rs.members.add(src.handle + "#" + src.attribute);
+        result.sources.add(rs);
+    }
+
+    /**
+     * Realizes the structural sources of one path on the fresh copy, before the value sources:
+     * existence decisions first (a deleted element takes its value sources with it), then choices.
+     * A decision at its nominal value is left unchanged and recorded as {@code x == nominal}
+     * (representative rule, entry 3); otherwise the tagged variable goes through
+     * {@link uncertaintree.mode2.realization.StructuralDecisions}, whose branch becomes the path
+     * condition atom, and the element is deleted (as Mode 1's VsumStateExecutor does) or the
+     * chosen alternative is set.
+     */
+    private void realizeStructure(Mode2Backend.Session session, Map<String, Number> input, List<Expression> fixed) {
+        for (boolean existencePass : new boolean[] {true, false}) {
+            for (UncertaintySource src : sources) {
+                if (!src.structural() || "existence".equals(src.kind) != existencePass) {
+                    continue;
+                }
+                int v = input.get(src.label).intValue();
+                EObject element = resolveAlive(session, src.handle);
+                if (element == null) {
+                    continue; // inside a deleted element: the decision does not matter on this path
+                }
+                if (v == src.nominal) {
+                    fixed.add(new BinaryOperation(Operator.EQ, var(src), new IntConstant(v)));
+                    continue;
+                }
+                int tagged = Symbolicator.symbolicInRange(src.label, v, src.min, src.max);
+                if (existencePass) {
+                    if (!uncertaintree.mode2.realization.StructuralDecisions.exists(tagged)) {
+                        org.eclipse.emf.ecore.util.EcoreUtil.delete(element, true);
+                    }
+                    continue;
+                }
+                int i = uncertaintree.mode2.realization.StructuralDecisions.choose(tagged, src.choices.size());
+                EStructuralFeature f = element.eClass().getEStructuralFeature(src.attribute);
+                Object choice = src.choices.get(i);
+                element.eSet(f, src.reference ? session.resolve(String.valueOf(choice)) : choice);
+            }
+        }
+    }
+
+    /** The element with this handle in the session, or null if it was deleted on this path. */
+    private static EObject resolveAlive(Mode2Backend.Session session, String handle) {
+        try {
+            EObject o = session.resolve(handle);
+            return o == null || o.eResource() == null ? null : o;
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     private String safeHandle(EObject o) {
         try {
             return backend.handle(o);
@@ -435,8 +557,16 @@ public final class Mode2Analysis {
             SymbolicListener.setListener(new PathConstraintListener());
             List<Expression> fixed = new ArrayList<>();
             EObject any = null;
+            realizeStructure(session, input, fixed);
             for (UncertaintySource src : sources) {
-                EObject element = session.resolve(src.handle);
+                if (src.structural()) {
+                    any = any != null ? any : resolveAlive(session, src.handle);
+                    continue;
+                }
+                EObject element = resolveAlive(session, src.handle);
+                if (element == null) {
+                    continue; // deleted by an existence decision: the value leaves the path condition
+                }
                 any = element;
                 Number v = input.get(src.label);
                 if (v.doubleValue() == src.nominalReal) {
@@ -451,7 +581,10 @@ public final class Mode2Analysis {
                 }
                 // Real source: every member gets its value with the tag "nominal_i + δ" (shift) or "x".
                 for (UncertaintySource.Member m : src.members) {
-                    EObject target = session.resolve(m.handle);
+                    EObject target = resolveAlive(session, m.handle);
+                    if (target == null) {
+                        continue; // member deleted by an existence decision
+                    }
                     EStructuralFeature f = target.eClass().getEStructuralFeature(m.attribute);
                     double value = src.memberValue(m, v.doubleValue());
                     Tag tag = Tag.of(memberExpression(src, m));
@@ -537,6 +670,9 @@ public final class Mode2Analysis {
         for (int i = 0; i < annotated.size(); i++) {
             Mode2Result.AnnotationCheck c = annotated.get(i);
             UncertaintySource own = annotatedSource.get(i);
+            if (own != null && own.structural()) {
+                continue; // a decision, not a value: its effect shows in the structural comparison
+            }
             if (own != null && p.input.get(own.label).doubleValue() == own.nominalReal) {
                 continue; // not realized on this path (left at its nominal value, untagged)
             }
@@ -1037,8 +1173,32 @@ public final class Mode2Analysis {
         for (PathRun p : paths) {
             outside = and(outside, not(pc(p)));
         }
-        Map<String, Number> m = solve(and(outside, preferNonNominal()));
-        return m != null ? m : solve(outside);
+        return solvePreferringNonNominal(outside);
+    }
+
+    /**
+     * A solution of q whose variables differ from their nominal values wherever q allows it
+     * (representative rule, entry 3). First all variables at once; if q pins one of them to its
+     * nominal value (a structural decision fixed at "exists" by the flipped path's prefix, or a
+     * value recorded as {@code x == nominal}), the others are still kept away from theirs,
+     * greedily one by one. Before the structural sources this fell back to any solution, which
+     * re-ran the unchanged nominal model as a path of its own (CPS-5, 2026-12-05).
+     */
+    private Map<String, Number> solvePreferringNonNominal(Expression q) throws Exception {
+        Map<String, Number> m = solve(and(q, preferNonNominal()));
+        if (m != null) {
+            return m;
+        }
+        Expression acc = q;
+        for (UncertaintySource s : sources) {
+            if (s.hasAlternatives()) {
+                Expression t = and(acc, new BinaryOperation(Operator.NE, var(s), constant(s, s.nominalValue())));
+                if (sat(t)) {
+                    acc = t;
+                }
+            }
+        }
+        return solve(acc);
     }
 
     private Map<String, Number> initialInput() {

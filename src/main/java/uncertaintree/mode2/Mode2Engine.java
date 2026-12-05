@@ -60,8 +60,12 @@ public final class Mode2Engine implements Mode2Backend {
     private final Mode2Analysis analysis;
     private List<OclPipeline> invariants;
     private Map<String, EPackage> packages;
-    /** Handle of an annotated element, to reach a checkout's resource set after a commit. */
-    private String anchor;
+    /**
+     * Handles of annotated elements, to reach a checkout's resource set after a commit: those of
+     * value dimensions first, then those of structural ones (which a path may delete).
+     */
+    private final List<String> anchors = new ArrayList<>();
+    private int valueAnchors;
 
     public Mode2Engine(Config config) {
         this.config = config;
@@ -81,6 +85,8 @@ public final class Mode2Engine implements Mode2Backend {
     @Override
     public List<Annotation> annotations() throws Exception {
         invariants = new ArrayList<>();
+        anchors.clear();
+        valueAnchors = 0;
         List<String> texts = invariants(config.oclFile);
         for (int k = 0; k < texts.size(); k++) {
             invariants.add(new OclPipeline(texts.get(k), k));
@@ -103,24 +109,47 @@ public final class Mode2Engine implements Mode2Backend {
                     continue;
                 }
                 List<Number> values = new ArrayList<>();
+                List<Object> choices = new ArrayList<>();
                 for (PossibleValue v : dim.getPossibleValues()) {
-                    // String, Boolean and existence choices have no numeric values; the analysis
-                    // keeps them nominal by their type (result.unsupported).
                     if (v.getValue() instanceof Number n) {
                         values.add(n);
+                    } else {
+                        choices.add(v.getValue());
                     }
                 }
-                if (anchor == null) {
-                    try {
-                        anchor = handles.createHandle(element);
-                    } catch (RuntimeException e) {
-                        // no handle: try the next annotated element
-                    }
+                // Structural annotations (docs/mode2-concepts.md, entry 13): existence decisions and
+                // choices among references, strings or Booleans become decision variables.
+                String structural = null;
+                if (UncertaintyDimensionResolver.isExistenceActionAttributeName(dim.getAttributeName())) {
+                    structural = "existence";
+                } else if (domainOf(u) instanceof uncertainty.ReferenceChoiceDomain
+                        || domainOf(u) instanceof uncertainty.StringChoiceDomain
+                        || domainOf(u) instanceof uncertainty.BooleanChoiceDomain) {
+                    structural = "choice";
                 }
-                list.add(new Annotation(u.getId(), element, dim.getAttributeName(), dim.getJavaType(), values));
+                try { // value dimensions first: an existence target may be deleted on a path
+                    String h = handles.createHandle(element);
+                    if (structural == null) {
+                        anchors.add(valueAnchors++, h);
+                    } else {
+                        anchors.add(h);
+                    }
+                } catch (RuntimeException e) {
+                    // no handle: try the next annotated element
+                }
+                list.add(new Annotation(u.getId(), element, dim.getAttributeName(), dim.getJavaType(), values,
+                        structural, choices));
             }
         }
         return list;
+    }
+
+    /** The annotation's domain as UncertainTree's resolver reads it (range, else uncertainty domain). */
+    private static Object domainOf(Uncertainty u) {
+        if (u.getEffect() == null) {
+            return null;
+        }
+        return u.getEffect().getRange() != null ? u.getEffect().getRange() : u.getEffect().getUncertaintydomain();
     }
 
     @Override
@@ -140,7 +169,18 @@ public final class Mode2Engine implements Mode2Backend {
 
             @Override
             public Collection<Resource> resources() {
-                return anchor == null ? List.of() : session.resolve(anchor).eResource().getResourceSet().getResources();
+                for (String a : anchors) {
+                    EObject o;
+                    try {
+                        o = session.resolve(a);
+                    } catch (RuntimeException e) {
+                        continue; // deleted on this path
+                    }
+                    if (o != null && o.eResource() != null) {
+                        return o.eResource().getResourceSet().getResources();
+                    }
+                }
+                return List.of();
             }
 
             @Override

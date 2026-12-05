@@ -54,6 +54,18 @@ public final class UncertaintySource {
     public final double nominalReal;
     public final List<Member> members = new ArrayList<>();
 
+    /**
+     * "value" (int or real attribute), "existence" (decision p in {0, 1}, 1 = the element exists)
+     * or "choice" (index c in [0, k) into {@link #choices}: Boolean, String or, for a reference
+     * choice, the handle of the referenced element). Structural sources are integer variables
+     * that the engine realizes by branching on them (docs/mode2-concepts.md, entry 13).
+     */
+    public final String kind;
+    /** The alternatives of a choice source, in the annotation's order; empty otherwise. */
+    public final List<Object> choices = new ArrayList<>();
+    /** True for a reference choice: the alternatives are element handles. */
+    public final boolean reference;
+
     /** Integer source on one attribute (unchanged since scenario A). */
     public UncertaintySource(String label, String uncertaintyId, String handle, String attribute, int min, int max,
             int nominal) {
@@ -69,7 +81,40 @@ public final class UncertaintySource {
         this.minReal = min;
         this.maxReal = max;
         this.nominalReal = nominal;
+        this.kind = "value";
+        this.reference = false;
         members.add(new Member(handle, attribute, nominal));
+    }
+
+    /**
+     * Structural source: an existence decision ({@code choices} empty, domain {0, 1}, nominal 1 if
+     * the element exists in the nominal model) or a choice among {@code choices} (domain
+     * [0, k), nominal = index of the nominal value). {@code attribute} is the annotated feature,
+     * or the backend's name of the existence action for an existence decision.
+     */
+    public UncertaintySource(String label, String uncertaintyId, String handle, String attribute, String kind,
+            List<?> choices, int nominal, boolean reference) {
+        this.label = label;
+        this.uncertaintyId = uncertaintyId;
+        this.handle = handle;
+        this.attribute = attribute;
+        this.kind = kind;
+        this.reference = reference;
+        this.choices.addAll(choices);
+        this.min = 0;
+        this.max = "existence".equals(kind) ? 1 : choices.size() - 1;
+        this.nominal = nominal;
+        this.real = false;
+        this.offset = false;
+        this.minReal = min;
+        this.maxReal = max;
+        this.nominalReal = nominal;
+        members.add(new Member(handle, attribute, nominal));
+    }
+
+    /** True for an existence decision or a choice (realized by branching, not by a tagged value). */
+    public boolean structural() {
+        return !"value".equals(kind);
     }
 
     /** Real source: the value of one attribute ({@code offset == false}) or a shift of all members. */
@@ -87,6 +132,8 @@ public final class UncertaintySource {
         this.min = (int) Math.floor(min);
         this.max = (int) Math.ceil(max);
         this.nominal = (int) Math.round(nominalReal);
+        this.kind = "value";
+        this.reference = false;
         this.members.addAll(members);
     }
 
@@ -113,12 +160,27 @@ public final class UncertaintySource {
         if (v == null) {
             return null;
         }
+        if ("existence".equals(kind)) {
+            return Boolean.parseBoolean(String.valueOf(v)) ? 1.0 : 0.0;
+        }
+        if ("choice".equals(kind)) {
+            for (int i = 0; i < choices.size(); i++) {
+                if (String.valueOf(choices.get(i)).equals(String.valueOf(v))) {
+                    return (double) i;
+                }
+            }
+            throw new IllegalArgumentException(label + ": " + v + " is none of " + choices);
+        }
         double x = ((Number) v).doubleValue();
         return offset ? x - members.get(0).nominal : x;
     }
 
     @Override
     public String toString() {
+        if (structural()) {
+            return label + " = " + kind + " of " + handle + ("choice".equals(kind) ? "." + attribute + " among " + choices : "")
+                    + ", nominal " + nominal;
+        }
         return real
                 ? label + " = " + (offset ? "shift of " + members.size() + " attributes" : handle + "." + attribute)
                         + " in [" + minReal + ", " + maxReal + "], nominal " + nominalReal

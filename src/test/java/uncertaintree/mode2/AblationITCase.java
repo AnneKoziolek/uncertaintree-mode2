@@ -24,7 +24,8 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
  * <li>{@code -Dmode2.ablation=unscoped}: run with an empty {@code -Dbranch.prefixes=}, branches of
  * every class recorded (concept 7); one path only, size of the path condition and time.</li>
  * </ul>
- * Scenarios from {@code -Dmode2.ablation.scenarios} (default A,C). Writes target/ablation-&lt;name&gt;.json.
+ * Scenarios from {@code -Dmode2.ablation.scenarios} (default A,C); {@code -Dmode2.maxPaths} overrides the
+ * engine's path limit. Writes target/ablation-&lt;name&gt;.json.
  */
 @EnabledIfSystemProperty(named = "mode2.ablation", matches = ".+")
 public class AblationITCase {
@@ -45,6 +46,9 @@ public class AblationITCase {
             c.rootTypes = Scenarios.rootTypes(s);
             c.oclFile = Scenarios.oclFile(s);
             c.solverPort = Integer.getInteger("mode2.solverPort", 9411) + 40 + s.charAt(s.length() - 1) % 32;
+            if (Integer.getInteger("mode2.maxPaths") != null) {
+                c.maxPaths = Integer.getInteger("mode2.maxPaths");
+            }
             if ("unscoped".equals(name)) {
                 c.maxPaths = 1;
                 c.extents = false;
@@ -64,6 +68,9 @@ public class AblationITCase {
             Map<String, Object> baseline = JSON.readValue(Scenarios.baselineFile(s).toFile(), Map.class);
             List<Map<String, Object>> m1 = (List<Map<String, Object>>) baseline.get("rows");
             int noRegion = 0, severalRegions = 0, wrongGlobal = 0, wrongConstraint = 0, constraintChecks = 0;
+            Map<String, int[]> perConstraint = new java.util.TreeMap<>(); // checks, wrong
+            // Mode-1 dimensions that are Mode-2 sources (values and, since the structural sources,
+            // existence decisions and choices) map to the point; the rest stays nominal.
             // Mode-1 dimensions that are no Mode-2 source (string, Boolean, existence: kept nominal):
             // wrong verdicts per combination of their values (applicability, experiment C).
             Map<String, int[]> byOtherValues = new java.util.TreeMap<>();
@@ -80,9 +87,6 @@ public class AblationITCase {
                         other.put(k, v);
                     }
                 });
-                if (row.get("structure") instanceof Map<?, ?> st) { // existence decisions (CPS5, CPS8)
-                    st.forEach((k, v) -> other.put(String.valueOf(k), v));
-                }
                 int[] cnt = byOtherValues.computeIfAbsent(other.toString(), k -> new int[2]);
                 cnt[0]++;
                 Map<String, Number> point = new LinkedHashMap<>();
@@ -108,8 +112,11 @@ public class AblationITCase {
                     Boolean v = g.verdicts.get(e.getKey());
                     if (v != null) {
                         constraintChecks++;
+                        int[] pc = perConstraint.computeIfAbsent(e.getKey(), k -> new int[2]);
+                        pc[0]++;
                         if (!v.equals(e.getValue())) {
                             wrongConstraint++;
+                            pc[1]++;
                         }
                     }
                 }
@@ -127,6 +134,10 @@ public class AblationITCase {
             row.put("wrongGlobalVerdicts", wrongGlobal);
             row.put("wrongConstraintVerdicts", wrongConstraint);
             row.put("constraintChecks", constraintChecks);
+            Map<String, String> byConstraint = new LinkedHashMap<>();
+            perConstraint.forEach((k, v) -> byConstraint.put(k, v[0] + " checks, " + v[1] + " wrong"));
+            row.put("byConstraint", byConstraint);
+            row.put("sources", engine.sources().stream().map(UncertaintySource::toString).toList());
             row.put("maxPathConditionSize", pcMax);
             row.put("unsupported", r.unsupported);
             Map<String, String> other = new LinkedHashMap<>();
