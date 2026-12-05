@@ -1,0 +1,3159 @@
+{
+  "scenario" : "CPS4-full",
+  "sources" : [ {
+    "variable" : "BrakeDiscDiameterUncertainty_diameterInMM",
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "min" : 325,
+    "max" : 337,
+    "nominal" : 330,
+    "type" : "int",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc#diameterInMM" ],
+    "choices" : [ ]
+  }, {
+    "variable" : "BrakeCaliperBridgeElementContinousPositionUncertainty_x",
+    "uncertainty" : "BrakeCaliperBridgeElementContinousPositionUncertainty",
+    "element" : "http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_box_origin_coordinate",
+    "attribute" : "x",
+    "min" : 160,
+    "max" : 170,
+    "nominal" : 165,
+    "type" : "real",
+    "minReal" : 160.0,
+    "maxReal" : 170.0,
+    "nominalReal" : 165.0,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_box_origin_coordinate#x" ],
+    "choices" : [ ]
+  } ],
+  "unsupported" : [ ],
+  "regions" : [ {
+    "extentType" : "predicate",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 325, 335 ]
+    },
+    "realIntervals" : {
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : {
+        "lo" : 160.0,
+        "hi" : 160.0000762939453,
+        "loOpen" : false,
+        "hiOpen" : false,
+        "approximate" : true,
+        "rounded" : false
+      }
+    },
+    "slices" : [ ],
+    "pathCondition" : [ "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", ">=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(*(-(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x), -(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)), 0.0), *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : false,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : null,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "predicate",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 325, 335 ]
+    },
+    "realIntervals" : {
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : {
+        "lo" : 160.0,
+        "hi" : 167.5000762939453,
+        "loOpen" : false,
+        "hiOpen" : false,
+        "approximate" : true,
+        "rounded" : false
+      }
+    },
+    "slices" : [ ],
+    "pathCondition" : [ "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(*(-(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x), -(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)), 0.0), *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : null,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "predicate",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 336, 337 ]
+    },
+    "realIntervals" : {
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : {
+        "lo" : 160.0,
+        "hi" : 160.0000762939453,
+        "loOpen" : false,
+        "hiOpen" : false,
+        "approximate" : true,
+        "rounded" : false
+      }
+    },
+    "slices" : [ ],
+    "pathCondition" : [ "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", ">=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(*(-(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x), -(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)), 0.0), *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "!(<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0))" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : false,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : false
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : null,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "predicate",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 325, 335 ]
+    },
+    "realIntervals" : {
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : {
+        "lo" : 162.5,
+        "hi" : 170.0,
+        "loOpen" : false,
+        "hiOpen" : false,
+        "approximate" : true,
+        "rounded" : false
+      }
+    },
+    "slices" : [ ],
+    "pathCondition" : [ "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!(<=(+(*(-(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x), -(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)), 0.0), *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(10625.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : null,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "predicate",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 336, 337 ]
+    },
+    "realIntervals" : {
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : {
+        "lo" : 160.0,
+        "hi" : 168.50006103515625,
+        "loOpen" : false,
+        "hiOpen" : false,
+        "approximate" : true,
+        "rounded" : false
+      }
+    },
+    "slices" : [ ],
+    "pathCondition" : [ "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(*(-(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x), -(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)), 0.0), *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "!(<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0))" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : false
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : null,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "predicate",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 336, 337 ]
+    },
+    "realIntervals" : {
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : {
+        "lo" : 167.9999542236328,
+        "hi" : 170.0,
+        "loOpen" : false,
+        "hiOpen" : false,
+        "approximate" : true,
+        "rounded" : false
+      }
+    },
+    "slices" : [ ],
+    "pathCondition" : [ "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(160.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(100.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 95.0)", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0)))", "!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), 0.0)))", "!(!=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), +(+(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), 0.0), 0.0)))", "!(>=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, Infinity))", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", ">=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x)", "!(<=(BrakeCaliperBridgeElementContinousPositionUncertainty_x, -Infinity))", "!(<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0), BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "<=(+(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 0.0), +(BrakeCaliperBridgeElementContinousPositionUncertainty_x, 10.0))", "!(>=(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x))", "!(<=(+(*(-(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x), -(0.0, BrakeCaliperBridgeElementContinousPositionUncertainty_x)), 0.0), *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(10625.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "!(<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0))" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : false
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0029907226
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : null,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  } ],
+  "nominal" : {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "fixpointConfirmed" : true,
+    "region" : 1,
+    "structureDiffers" : true,
+    "outsideDomain" : false
+  },
+  "probabilityModel" : "uniform over each source's integer domain, sources independent",
+  "elementsVaryingBetweenRegions" : [ ],
+  "annotationChecks" : [ {
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "symbolic" : true,
+    "status" : "rewritten",
+    "dependsOn" : [ "BrakeDiscDiameterUncertainty_diameterInMM" ],
+    "expression" : "R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))",
+    "identityOnDomain" : true,
+    "paths" : {
+      "rewritten" : 6
+    }
+  }, {
+    "uncertainty" : "BrakeCaliperBridgeElementContinousPositionUncertainty",
+    "element" : "http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_box_origin_coordinate",
+    "attribute" : "x",
+    "symbolic" : true,
+    "status" : "independent",
+    "dependsOn" : [ "BrakeCaliperBridgeElementContinousPositionUncertainty_x" ],
+    "expression" : null,
+    "identityOnDomain" : null,
+    "paths" : {
+      "independent" : 6
+    }
+  } ],
+  "verdictClasses" : [ {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : false,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "regions" : [ 0 ],
+    "probability" : null
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "regions" : [ 1 ],
+    "probability" : null
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : false,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : false
+    },
+    "consistent" : false,
+    "regions" : [ 2 ],
+    "probability" : null
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "consistent" : true,
+    "regions" : [ 3 ],
+    "probability" : null
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : false
+    },
+    "consistent" : false,
+    "regions" : [ 4 ],
+    "probability" : null
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : false
+    },
+    "consistent" : false,
+    "regions" : [ 5 ],
+    "probability" : null
+  } ],
+  "points" : [ {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 1,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 0,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 5,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 5,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 5,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 5,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 2,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 165.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 166.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 167.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 168.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.0
+    },
+    "region" : 5,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 169.5
+    },
+    "region" : 5,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 170.0
+    },
+    "region" : 5,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 164.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 163.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 162.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 161.0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.5
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeCaliperBridgeElementContinousPositionUncertainty_x" : 160.0
+    },
+    "region" : 2,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  } ],
+  "stats" : {
+    "concreteExecutions" : 6,
+    "divergences" : 0,
+    "solverQueries" : 3596,
+    "coverageGaps" : 0,
+    "solverUnknowns" : 0,
+    "pathBoundReached" : false,
+    "complete" : true,
+    "solverUnknownReasons" : { },
+    "solverMillis" : 32511,
+    "totalMillis" : 37596,
+    "pathMillis" : [ 561, 420, 423, 461, 406, 418 ],
+    "phaseMillis" : {
+      "discoverSources" : 121,
+      "solverStart" : 482,
+      "path.checkout" : 601,
+      "path.setAndCommit" : 881,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 78,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 210,
+      "path.ocl.BoxnoIntersectWithBoxDifferentNamespace" : 293,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 68,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 52,
+      "path.ocl.CylinderNoIntersectWithBoxDifferentNamespace" : 127,
+      "ocl.ventilated.symbolsAndTypes" : 0,
+      "ocl.ventilated.evaluate" : 0,
+      "path.ocl.ventilated" : 6,
+      "path.tagScan" : 35,
+      "path.total" : 2689,
+      "regions" : 22719,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 8,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 29,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 7,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 3,
+      "ocl.nominal.ventilated.symbolsAndTypes" : 0,
+      "ocl.nominal.ventilated.evaluate" : 0,
+      "nominalCheck" : 160,
+      "classify" : 5595,
+      "solver.write" : 12468,
+      "solver.readReply" : 494,
+      "analyze.total" : 37596
+    }
+  }
+}

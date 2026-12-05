@@ -1,0 +1,267 @@
+{
+  "scenario" : "D",
+  "sources" : [ {
+    "variable" : "BrakeDiscDiameterUncertainty_diameterInMM",
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "min" : 325,
+    "max" : 337,
+    "nominal" : 330,
+    "type" : "int",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc#diameterInMM" ],
+    "choices" : [ ]
+  }, {
+    "variable" : "BrakeDiscCylinderRadiusUncertainty_radius",
+    "uncertainty" : "BrakeDiscCylinderRadiusUncertainty",
+    "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+    "attribute" : "radius",
+    "min" : 164,
+    "max" : 166,
+    "nominal" : 165,
+    "type" : "real",
+    "minReal" : 164.0,
+    "maxReal" : 166.0,
+    "nominalReal" : 165.0,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder#radius" ],
+    "choices" : [ ]
+  } ],
+  "unsupported" : [ ],
+  "regions" : [ {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 325, 329 ]
+    },
+    "realIntervals" : {
+      "BrakeDiscCylinderRadiusUncertainty_radius" : {
+        "lo" : 164.0,
+        "hi" : 166.0,
+        "loOpen" : false,
+        "hiOpen" : false,
+        "approximate" : true,
+        "rounded" : false
+      }
+    },
+    "slices" : [ ],
+    "pathCondition" : [ "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(10625.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "BrakeDiscCylinderRadiusUncertainty_radius" : 164.0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.38461538461538464,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 335 ]
+    },
+    "realIntervals" : {
+      "BrakeDiscCylinderRadiusUncertainty_radius" : {
+        "lo" : 164.0,
+        "hi" : 166.0,
+        "loOpen" : false,
+        "hiOpen" : false,
+        "approximate" : true,
+        "rounded" : false
+      }
+    },
+    "slices" : [ ],
+    "pathCondition" : [ "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "BrakeDiscCylinderRadiusUncertainty_radius" : 166.0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.46153846153846156,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 336, 337 ]
+    },
+    "realIntervals" : {
+      "BrakeDiscCylinderRadiusUncertainty_radius" : {
+        "lo" : 164.0,
+        "hi" : 166.0,
+        "loOpen" : false,
+        "hiOpen" : false,
+        "approximate" : true,
+        "rounded" : false
+      }
+    },
+    "slices" : [ ],
+    "pathCondition" : [ "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "!(<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0))" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : false
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "BrakeDiscCylinderRadiusUncertainty_radius" : 164.0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.15384615384615385,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  } ],
+  "nominal" : {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "BrakeDiscCylinderRadiusUncertainty_radius" : 165.0
+    },
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "fixpointConfirmed" : true,
+    "region" : 1,
+    "structureDiffers" : true,
+    "outsideDomain" : false
+  },
+  "probabilityModel" : "uniform over each source's integer domain, sources independent",
+  "elementsVaryingBetweenRegions" : [ ],
+  "annotationChecks" : [ {
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "symbolic" : true,
+    "status" : "rewritten",
+    "dependsOn" : [ "BrakeDiscDiameterUncertainty_diameterInMM" ],
+    "expression" : "R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))",
+    "identityOnDomain" : true,
+    "paths" : {
+      "rewritten" : 3
+    }
+  }, {
+    "uncertainty" : "BrakeDiscCylinderRadiusUncertainty",
+    "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+    "attribute" : "radius",
+    "symbolic" : true,
+    "status" : "derived",
+    "dependsOn" : [ "BrakeDiscDiameterUncertainty_diameterInMM" ],
+    "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)",
+    "identityOnDomain" : null,
+    "paths" : {
+      "derived" : 3
+    }
+  } ],
+  "verdictClasses" : [ {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "consistent" : true,
+    "regions" : [ 0 ],
+    "probability" : 0.38461538461538464
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "regions" : [ 1 ],
+    "probability" : 0.46153846153846156
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : false
+    },
+    "consistent" : false,
+    "regions" : [ 2 ],
+    "probability" : 0.15384615384615385
+  } ],
+  "points" : [ ],
+  "stats" : {
+    "concreteExecutions" : 3,
+    "divergences" : 0,
+    "solverQueries" : 173,
+    "coverageGaps" : 0,
+    "solverUnknowns" : 0,
+    "pathBoundReached" : false,
+    "complete" : true,
+    "solverUnknownReasons" : { },
+    "solverMillis" : 6066,
+    "totalMillis" : 196195,
+    "pathMillis" : [ 184147, 711, 581 ],
+    "phaseMillis" : {
+      "discoverSources" : 3074,
+      "solverStart" : 591,
+      "path.checkout" : 623,
+      "path.setAndCommit" : 48760,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.parse" : 94000,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 22572,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 16849,
+      "path.ocl.BoxnoIntersectWithBoxDifferentNamespace" : 133575,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.parse" : 831,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 51,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 216,
+      "path.ocl.CylinderNoIntersectWithBoxDifferentNamespace" : 1102,
+      "ocl.ventilated.parse" : 18,
+      "ocl.ventilated.symbolsAndTypes" : 1,
+      "ocl.ventilated.evaluate" : 108,
+      "path.ocl.ventilated" : 131,
+      "path.tagScan" : 113,
+      "path.total" : 185439,
+      "regions" : 5157,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 14,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 49,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 9,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 5,
+      "ocl.nominal.ventilated.symbolsAndTypes" : 0,
+      "ocl.nominal.ventilated.evaluate" : 0,
+      "nominalCheck" : 224,
+      "classify" : 0,
+      "solver.write" : 502,
+      "solver.readReply" : 155,
+      "analyze.total" : 196195
+    }
+  }
+}
