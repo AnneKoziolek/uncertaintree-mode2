@@ -45,6 +45,35 @@ public final class Exprs {
         return sb.append(')').toString();
     }
 
+    /**
+     * The whole expression in the prefix form of {@link #brief} without a depth limit, e.g.
+     * {@code <=(9025.0, *(/(BV2R(x), 2.0), ...))}, for independent checks of a path condition.
+     * Iterative, because deep path conditions overflow a recursive printer.
+     */
+    public static String prefix(Expression e) {
+        StringBuilder sb = new StringBuilder();
+        java.util.ArrayDeque<Object> todo = new java.util.ArrayDeque<>();
+        todo.push(e);
+        while (!todo.isEmpty()) {
+            Object x = todo.pop();
+            if (x instanceof String text) {
+                sb.append(text);
+            } else if (x instanceof Operation o) {
+                sb.append(o.getOperator().toString()).append('(');
+                todo.push(")");
+                for (int i = o.getArity() - 1; i >= 0; i--) {
+                    todo.push(o.getOperand(i));
+                    if (i > 0) {
+                        todo.push(", ");
+                    }
+                }
+            } else {
+                sb.append(String.valueOf(x));
+            }
+        }
+        return sb.toString();
+    }
+
     /** Names of the variables in e (iterative: deep trees overflow a recursive visitor). */
     public static java.util.Set<String> variables(Expression e) {
         java.util.Set<String> names = new java.util.TreeSet<>();
