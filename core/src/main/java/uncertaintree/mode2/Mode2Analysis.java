@@ -326,7 +326,11 @@ public final class Mode2Analysis {
             result.stats.concreteExecutions = paths.size();
             result.stats.solverQueries = solver.queries - queries0;
             result.stats.solverUnknowns = solver.unknowns - unknowns0;
-            result.stats.complete = result.stats.solverUnknowns == 0 && result.stats.coverageGaps == 0
+            // Complete iff the final coverage query proved that no realization of the domain lies
+            // outside the explored regions. A flip that ended UNKNOWN can only hide a path whose
+            // realizations this query would then find, so UNKNOWN flips do not make the result
+            // incomplete; they are reported per role (solverRoles, unknownRecords).
+            result.stats.complete = "UNSAT".equals(result.stats.coverage) && result.stats.coverageGaps == 0
                     && !result.stats.pathBoundReached;
             solver.unknownReasons.forEach((reason, n) -> {
                 int d = n - reasons0.getOrDefault(reason, 0);

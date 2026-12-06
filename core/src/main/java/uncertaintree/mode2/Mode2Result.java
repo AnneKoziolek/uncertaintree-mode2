@@ -283,14 +283,17 @@ public final class Mode2Result {
         public int solverQueries;
         /** The solver found a point outside every region that, rounded to decimals, lies inside one; exploration stopped there (a boundary sliver stays uncovered). */
         public int coverageGaps;
-        /** Solver checks that ended UNKNOWN (timeout); treated as unsatisfiable, so a region may be missing. */
+        /** Solver checks that ended UNKNOWN or ERROR (no claim is made from them); by role in solverRoles. */
         public int solverUnknowns;
         /** The exploration stopped because it reached the bound on the number of paths (maxPaths). */
         public boolean pathBoundReached;
         /**
-         * True if no solver check ended UNKNOWN, no coverage gap occurred and the path bound was not
-         * reached: then the regions cover the domain. A coverage gap is assumed to be a sliver at a
-         * boundary of real values; the exploration does not check this assumption.
+         * True if the final coverage query was proved unsatisfiable (no realization of the domain
+         * outside the explored regions, {@link #coverage} = UNSAT), no coverage gap occurred and the
+         * path bound was not reached: then the regions cover the domain. Solver checks that ended
+         * UNKNOWN elsewhere (flips, bounds) do not affect this; see {@link #solverRoles}. A coverage
+         * gap is assumed to be a sliver at a boundary of real values; the exploration does not check
+         * this assumption.
          */
         public boolean complete;
         /** The solverUnknowns by reason (Z3's reason, "wall-clock", or the ERROR). */
