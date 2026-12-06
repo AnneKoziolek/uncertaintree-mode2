@@ -115,4 +115,22 @@ class Mode2SolverServerTest {
         Object[] a = Mode2SolverServer.check(ctx, s, op(Operator.LT, op(Operator.ADD, X, c(inf)), c(3)), 10000);
         assertTrue(((String) a[0]).startsWith("ERROR non-finite constant"), (String) a[0]);
     }
+
+    /**
+     * A flipped branch of the second environment (experiment H, 2026-12-06): a CPR converts the
+     * disc radius in metres to an integer diameter in millimetres, and a later conversion of that
+     * integer to a real and back is the identity. With the conversion results as bit-vectors
+     * (int2bv, bv2int around to_int) Z3 4.8.14 ended UNKNOWN at the 30 s limit; with the results
+     * as mathematical integers (Green's bounded-integer mode) the flip is proved unsatisfiable.
+     */
+    @Test
+    void conversionRoundTripOfARealIsDecided() throws Exception {
+        Expression flip;
+        try (java.io.ObjectInputStream in = new java.io.ObjectInputStream(
+                Mode2SolverServerTest.class.getResourceAsStream("/unknown/round-trip-disc-radius.ser"))) {
+            flip = (Expression) in.readObject();
+        }
+        Solver s = ctx.mkSolver();
+        assertEquals("UNSATISFIABLE", Mode2SolverServer.check(ctx, s, flip, 10000)[0]);
+    }
 }
