@@ -26,7 +26,17 @@ public class Mode2EngineITCase {
 
     @Test
     void scenarioA() throws Exception {
-        run("A");
+        Mode2Result r = run("A");
+        // every solver query has a role, and the roles add up to the total
+        long byRole = r.stats.solverRoles.values().stream().mapToLong(m -> m.get("queries")).sum();
+        Assertions.assertEquals(r.stats.solverQueries, byRole, r.stats.solverRoles.toString());
+        for (String role : List.of("flip.nonNominal", "coverage.nonNominal", "coverage.plain", "covered", "region.box",
+                "bound.intSearch", "nominal", "dependency")) {
+            Assertions.assertTrue(r.stats.solverRoles.containsKey(role), role + " missing in " + r.stats.solverRoles.keySet());
+        }
+        Assertions.assertFalse(r.stats.solverRoles.containsKey("other"), "a query without role: " + r.stats.solverRoles);
+        Assertions.assertEquals("UNSAT", r.stats.coverage, "the final coverage query proves that the regions cover the domain");
+        Assertions.assertTrue(r.stats.unknownRecords.isEmpty(), r.stats.unknownRecords.toString());
     }
 
     @Test
