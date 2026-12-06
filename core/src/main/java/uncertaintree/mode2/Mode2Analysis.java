@@ -55,7 +55,8 @@ public final class Mode2Analysis {
         public int solverPort = 9411;
         /** Solver process shared across analyses (the worker's); null = start one for this analysis. */
         public Mode2Solver solver;
-        public int maxPaths = 40;
+        /** Bound on the number of concrete executions; the same default for every caller (tool and evaluation). */
+        public int maxPaths = DEFAULT_MAX_PATHS;
         /**
          * Changes that come in on the uncertain model (e.g. from a demonstrator). Applied after
          * the realization of the uncertain values and propagated in the same commit, so every
@@ -65,12 +66,11 @@ public final class Mode2Analysis {
         /** Optional first input (variable label → value) instead of the default representative; diagnosis. */
         public Map<String, Number> firstInput;
         /**
-         * Ablation only (ECMFA 2027 RQ4b, docs/mode2-concepts.md entry 3); wrong by design. The
-         * first path runs at the nominal value of every source, and a source at its nominal value
-         * is set with its tag anyway (an EMF touch: no change, no propagation) instead of being
-         * left unchanged with an explicit x == nominal constraint.
+         * How representatives are chosen and written (docs/mode2-concepts.md, entry 3). The tool
+         * always uses {@link RepresentativePolicy#RULE}; the field is an extension point for
+         * evaluating the rule against alternatives.
          */
-        public boolean touchNominal;
+        public RepresentativePolicy representatives = RepresentativePolicy.RULE;
         /**
          * Points to classify after the exploration (variable label → value; missing labels take the
          * nominal value), e.g. the candidates of a design study: each gets the region whose path
@@ -84,6 +84,35 @@ public final class Mode2Analysis {
          * bounds can take hours (demonstrator, 2026-11-11).
          */
         public boolean extents = true;
+    }
+
+    /** Default bound on the number of concrete executions (two real sources on the brake demonstrator need 41). */
+    public static final int DEFAULT_MAX_PATHS = 60;
+
+    /**
+     * Choice and writing of representatives. {@link #RULE} is the representative rule: the first
+     * path starts away from the nominal value, and a source whose representative equals its
+     * nominal value is left unchanged (setting it would be an EMF touch without a change
+     * notification) and recorded as {@code x == nominal}.
+     */
+    public interface RepresentativePolicy {
+        /** The first input of the exploration, given the nominal input and the default input away from it. */
+        Map<String, Number> firstInput(Map<String, Number> nominal, Map<String, Number> awayFromNominal);
+
+        /** Whether a source at its nominal value is written with its tag (true) or left unchanged (false). */
+        boolean writeNominalValues();
+
+        RepresentativePolicy RULE = new RepresentativePolicy() {
+            @Override
+            public Map<String, Number> firstInput(Map<String, Number> nominal, Map<String, Number> awayFromNominal) {
+                return awayFromNominal;
+            }
+
+            @Override
+            public boolean writeNominalValues() {
+                return false;
+            }
+        };
     }
 
     /** An attribute assignment on an element, identified by the backend's handle. */
@@ -199,7 +228,7 @@ public final class Mode2Analysis {
         Set<String> issuedFlips = new HashSet<>();
         Deque<Map<String, Number>> work = new ArrayDeque<>();
         work.add(config.firstInput != null ? new LinkedHashMap<>(config.firstInput)
-                : config.touchNominal ? nominalInput() : initialInput());
+                : config.representatives.firstInput(nominalInput(), initialInput()));
         // A solver process started per analysis runs Green's translation and Z3's Java API
         // cold (about 130 ms per query); the worker passes one process for its lifetime.
         Mode2Solver own = config.solver == null ? new Mode2Solver(config.solverPort) : null;
@@ -580,7 +609,7 @@ public final class Mode2Analysis {
                 }
                 any = element;
                 Number v = input.get(src.label);
-                if (v.doubleValue() == src.nominalReal && !config.touchNominal) {
+                if (v.doubleValue() == src.nominalReal && !config.representatives.writeNominalValues()) {
                     // EMF touch: no change, no propagation. Leave the value and record x == nominal.
                     fixed.add(new BinaryOperation(Operator.EQ, var(src), constant(src, v)));
                     continue;

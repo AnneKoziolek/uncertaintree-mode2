@@ -151,30 +151,6 @@ public final class UncertaintySource {
         return offset ? m.nominal + v : v;
     }
 
-    /**
-     * The variable's value in a model state given as "handle#attribute" → value (Mode 1's rows);
-     * null if the first member is not in the map (then it is at its nominal value).
-     */
-    public Double valueIn(java.util.Map<String, Object> values) {
-        Object v = values.get(handle + "#" + attribute);
-        if (v == null) {
-            return null;
-        }
-        if ("existence".equals(kind)) {
-            return Boolean.parseBoolean(String.valueOf(v)) ? 1.0 : 0.0;
-        }
-        if ("choice".equals(kind)) {
-            for (int i = 0; i < choices.size(); i++) {
-                if (String.valueOf(choices.get(i)).equals(String.valueOf(v))) {
-                    return (double) i;
-                }
-            }
-            throw new IllegalArgumentException(label + ": " + v + " is none of " + choices);
-        }
-        double x = ((Number) v).doubleValue();
-        return offset ? x - members.get(0).nominal : x;
-    }
-
     @Override
     public String toString() {
         if (structural()) {

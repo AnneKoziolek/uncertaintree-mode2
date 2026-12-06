@@ -48,7 +48,8 @@ public final class Mode2Worker {
         /** Fully qualified class names of the generated EPackage interfaces to register (eNS_URI, eINSTANCE). */
         public List<String> packages = new ArrayList<>();
         public int solverPort = 9420;
-        public int maxPaths = 40;
+        /** Null: the engine's default ({@link Mode2Analysis#DEFAULT_MAX_PATHS}), the same for every caller. */
+        public Integer maxPaths;
         /** Changes coming in on the uncertain model, applied after the realization (optional). */
         public List<Mode2Engine.AttributeChange> incomingChanges = new ArrayList<>();
     }
@@ -130,7 +131,9 @@ public final class Mode2Worker {
             solverPort = req.solverPort;
         }
         c.solver = solver;
-        c.maxPaths = req.maxPaths;
+        if (req.maxPaths != null) {
+            c.maxPaths = req.maxPaths;
+        }
         c.incomingChanges = new ArrayList<>(req.incomingChanges);
         try {
             Mode2Result r = new Mode2Engine(c).analyze();

@@ -17,8 +17,8 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
  * <ul>
  * <li>{@code -Dmode2.ablation=full}: the engine as is (reference row).</li>
  * <li>{@code -Dmode2.ablation=nominalRepresentative}: the first path runs at the nominal value
- * (an EMF touch, concept 3): engine option {@code touchNominal}, which needs the core of this branch
- * (installed into a separate local repository, see experiments/ecmfa2027/B/run.sh).</li>
+ * (an EMF touch, concept 3): harness policy {@link NominalRepresentativeAblation} (the engine option touchNominal until
+ * 2026-12-06; experiment B ran on core b995bd1, see experiments/ecmfa2027/B/run.sh).</li>
  * <li>{@code -Dmode2.ablation=blackBoxEvaluator}: run with {@code -Dbranch.prefixes=mir/}, so the
  * OCL evaluator's branches are not recorded (concept 5). The Galette cache must be cleared when the
  * scope changes.</li>
@@ -56,8 +56,10 @@ public class AblationITCase {
                 c.extents = false;
             }
             // The sources are discovered only in analyze(), so the first input cannot be built here
-            // (engine.sources() is still empty); the engine option starts at the nominal values.
-            c.touchNominal = "nominalRepresentative".equals(name);
+            // (engine.sources() is still empty); the policy starts at the nominal values.
+            if ("nominalRepresentative".equals(name)) {
+                c.representatives = new NominalRepresentativeAblation();
+            }
             Mode2Engine engine = new Mode2Engine(c);
             long t0 = System.nanoTime();
             Mode2Result r = engine.analyze();
@@ -71,15 +73,10 @@ public class AblationITCase {
                 Mode2Engine.Config c2 = new Mode2Engine.Config();
                 c2.scenario = c.scenario; c2.vsumState = Scenarios.prepare(s, "ablation-" + name + "-classify");
                 c2.cps = c.cps; c2.rootTypes = c.rootTypes; c2.oclFile = c.oclFile; c2.solverPort = c.solverPort;
-                c2.maxPaths = c.maxPaths; c2.extents = c.extents; c2.touchNominal = c.touchNominal;
+                c2.maxPaths = c.maxPaths; c2.extents = c.extents; c2.representatives = c.representatives;
                 for (Map<String, Object> row : m1rows) {
                     Map<String, Object> values = (Map<String, Object>) row.get("values");
-                    Map<String, Number> point = new LinkedHashMap<>();
-                    for (UncertaintySource src : engine.sources()) {
-                        Double v = src.valueIn(values);
-                        point.put(src.label, v == null ? src.nominalValue() : src.real ? (Number) v : (Number) (int) Math.round(v));
-                    }
-                    c2.points.add(point);
+                    c2.points.add(Mode1Rows.point(engine.sources(), values));
                 }
                 Mode2Engine engine2 = new Mode2Engine(c2);
                 Mode2Result r2 = engine2.analyze();
@@ -121,11 +118,7 @@ public class AblationITCase {
                 });
                 int[] cnt = byOtherValues.computeIfAbsent(other.toString(), k -> new int[2]);
                 cnt[0]++;
-                Map<String, Number> point = new LinkedHashMap<>();
-                for (UncertaintySource src : engine.sources()) {
-                    Double v = src.valueIn(values);
-                    point.put(src.label, v == null ? src.nominalValue() : src.real ? (Number) v : (Number) (int) Math.round(v));
-                }
+                Map<String, Number> point = Mode1Rows.point(engine.sources(), values);
                 final Mode2Result rr = r;
                 Mode2Result.PointRegion pr = classified.get(rowIndex);
                 List<Mode2Result.Region> covering = pr != null

@@ -201,11 +201,7 @@ public class Mode2EngineITCase {
         int checks = 0;
         for (Map<String, Object> row : rows) {
             Map<String, Object> values = (Map<String, Object>) row.get("values");
-            Map<String, Number> point = new java.util.LinkedHashMap<>();
-            for (UncertaintySource s : engine.sources()) {
-                Double v = s.valueIn(values);
-                point.put(s.label, v == null ? s.nominalValue() : s.real ? (Number) v : (Number) (int) Math.round(v));
-            }
+            Map<String, Number> point = Mode1Rows.point(engine.sources(), values);
             List<Mode2Result.Region> covering = r.regions.stream().filter(g -> Boolean.TRUE.equals(g.contains(point))).toList();
             Assertions.assertEquals(1, covering.size(), "exactly one region for " + point);
             Mode2Result.Region g = covering.get(0);
