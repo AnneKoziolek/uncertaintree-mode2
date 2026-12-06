@@ -1201,11 +1201,24 @@ public final class Mode2Analysis {
      * value recorded as {@code x == nominal}), the others are still kept away from theirs,
      * greedily one by one. Before the structural sources this fell back to any solution, which
      * re-ran the unchanged nominal model as a path of its own (CPS-5, 2026-12-05).
+     * <p>
+     * The greedy step is skipped when q itself is proved unsatisfiable, the common case for a
+     * flipped branch that its prefix already decides: there it only repeated UNSAT queries
+     * (2 instead of k+2 queries per such flip, experiment H, 2026-12-06). UNKNOWN and ERROR prove
+     * nothing, so they still take the greedy step as before; the returned input is the same in
+     * every case.
      */
     private Map<String, Number> solvePreferringNonNominal(Expression q) throws Exception {
-        Map<String, Number> m = solve(and(q, preferNonNominal()));
-        if (m != null) {
-            return m;
+        Expression prefer = preferNonNominal();
+        if (prefer == null) {
+            return solve(q);
+        }
+        Mode2Solver.Result first = solver.check(and(q, prefer));
+        if (first.sat()) {
+            return input(first);
+        }
+        if (first.unsat() && unsat(q)) {
+            return null;
         }
         Expression acc = q;
         for (UncertaintySource s : sources) {
@@ -1241,9 +1254,11 @@ public final class Mode2Analysis {
 
     private Map<String, Number> solve(Expression q) throws Exception {
         Mode2Solver.Result r = solver.check(q);
-        if (!r.sat()) {
-            return null;
-        }
+        return r.sat() ? input(r) : null;
+    }
+
+    /** The input that a SAT answer's model assigns; sources missing from the model keep their nominal value. */
+    private Map<String, Number> input(Mode2Solver.Result r) {
         Map<String, Number> in = new LinkedHashMap<>();
         for (UncertaintySource s : sources) {
             String v = r.model.get(s.label);
