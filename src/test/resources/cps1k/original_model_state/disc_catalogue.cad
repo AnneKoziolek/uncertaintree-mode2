@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cad:CAD_Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cad="http://vitruv.tools/cad/model" id="disc_catalogue" name="Brake disc catalogue">
+  <namespaces id="catalogue_disc_20mm" name="Brake disc, 20 mm thick" description="Available brake disc for diameters 250 to 299 mm (illustrative).">
+    <parameters xsi:type="cad:NumericParameter" id="catalogue_disc_20mm_min" name="Minimum Diameter" value="250.0"/>
+    <parameters xsi:type="cad:NumericParameter" id="catalogue_disc_20mm_max" name="Maximum Diameter" value="299.0"/>
+    <parameters xsi:type="cad:NumericParameter" id="catalogue_disc_20mm_thickness" name="Thickness" value="20.0"/>
+  </namespaces>
+  <namespaces id="catalogue_disc_23mm" name="Brake disc, 23 mm thick" description="Available brake disc for diameters 300 to 339 mm (illustrative).">
+    <parameters xsi:type="cad:NumericParameter" id="catalogue_disc_23mm_min" name="Minimum Diameter" value="300.0"/>
+    <parameters xsi:type="cad:NumericParameter" id="catalogue_disc_23mm_max" name="Maximum Diameter" value="339.0"/>
+    <parameters xsi:type="cad:NumericParameter" id="catalogue_disc_23mm_thickness" name="Thickness" value="23.0"/>
+  </namespaces>
+  <namespaces id="catalogue_disc_28mm" name="Brake disc, 28 mm thick" description="Available brake disc for diameters 340 to 400 mm (illustrative).">
+    <parameters xsi:type="cad:NumericParameter" id="catalogue_disc_28mm_min" name="Minimum Diameter" value="340.0"/>
+    <parameters xsi:type="cad:NumericParameter" id="catalogue_disc_28mm_max" name="Maximum Diameter" value="400.0"/>
+    <parameters xsi:type="cad:NumericParameter" id="catalogue_disc_28mm_thickness" name="Thickness" value="28.0"/>
+  </namespaces>
+</cad:CAD_Model>

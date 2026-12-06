@@ -50,6 +50,10 @@ final class Scenarios {
             return List.of(new Cad2brakesystemChangePropagationSpecification(),
                     new mir.reactions.brakesystem2cadThickness.Brakesystem2cadThicknessChangePropagationSpecification());
         }
+        if ("CPS1K".equals(base(scenario))) { // the same classes looked up in a catalogue model (step 2)
+            return List.of(new Cad2brakesystemChangePropagationSpecification(),
+                    new mir.reactions.brakesystem2cadCatalogue.Brakesystem2cadCatalogueChangePropagationSpecification());
+        }
         return cps();
     }
 

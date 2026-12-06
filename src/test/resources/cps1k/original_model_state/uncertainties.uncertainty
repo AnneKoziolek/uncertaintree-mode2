@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Scenario CPS1K "thickness class from a catalogue" (ECMFA 2027, experiment I, step 2): as CPS1T
+     (disc diameter 295..350 mm, nominal 330), but the rule brakesystem2cadCatalogue looks the
+     thickness up in the catalogue model disc_catalogue.cad (250..299 mm: 20 mm, 300..339 mm: 23 mm,
+     340..400 mm: 28 mm; illustrative values). Same invariants as CPS1T. -->
+<uncertainty:UncertaintyAnnotationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uncertainty="http://vitruv.tools/uncertainty/model">
+  <uncertainties id="BrakeDiscDiameterUncertainty">
+    <uncertaintyLocation parameterLocation="diameterInMM">
+      <referencedComponents href="brakesystem.brakesystem#//@BrakeComponents.0"/>
+    </uncertaintyLocation>
+    <effect representation="Discrete">
+      <uncertaintydomain xsi:type="uncertainty:ParameterizedDiscreteRange" min="35" max="20"/>
+    </effect>
+    <pattern patternType="Random"/>
+    <perspective perspective="Objective"/>
+    <source source="RESOURCES"/>
+  </uncertainties>
+</uncertainty:UncertaintyAnnotationRepository>
