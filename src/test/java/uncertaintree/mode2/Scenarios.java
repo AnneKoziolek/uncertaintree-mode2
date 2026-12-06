@@ -37,6 +37,22 @@ final class Scenarios {
                 new Brakesystem2cadChangePropagationSpecification());
     }
 
+    /**
+     * CPRs of a scenario: {@link #cps()}, plus for CPS1T ("thickness class", experiment I) the rule
+     * brakesystem2cadThickness, which selects the disc thickness from the diameter by literal
+     * thresholds (a CPR guard on the uncertain value). The rule is a separate reactions segment in
+     * a worktree of UncertainTreeDev (branch ecmfa-guarded-cpr) that imports all reactions of
+     * brakesystem2cad, so it replaces brakesystem2cad here (Vitruvius accepts one specification per
+     * metamodel pair) and the other scenarios run the brake case's rules unchanged.
+     */
+    static List<ChangePropagationSpecification> cps(String scenario) {
+        if ("CPS1T".equals(base(scenario))) {
+            return List.of(new Cad2brakesystemChangePropagationSpecification(),
+                    new mir.reactions.brakesystem2cadThickness.Brakesystem2cadThicknessChangePropagationSpecification());
+        }
+        return cps();
+    }
+
     static void registerPackages() {
         Resource.Factory.Registry.INSTANCE.getExtensionToFactoryMap().put("*", new XMIResourceFactoryImpl());
         var pkgReg = EPackage.Registry.INSTANCE;

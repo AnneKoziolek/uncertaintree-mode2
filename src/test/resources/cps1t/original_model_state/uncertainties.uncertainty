@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Scenario CPS1T "thickness class" (ECMFA 2027, experiment I): CPS1's model state and its
+     disc-diameter annotation, widened to 295..350 mm (nominal 330, offsets 35 below and 20 above)
+     so that the thickness-class thresholds of the rule brakesystem2cadThickness (300, 340) and
+     the ventilation boundary (336) lie inside the domain. The rule selects 20 mm below 300, 23 mm up to 339 and
+     28 mm from 340 (illustrative values). overlapping.ocl adds thicknessAboveMinimum (disc
+     thickness >= its minimum thickness, 21 mm) and caliperFitsDiscThickness (disc thickness <=
+     the caliper's, 23 mm); no rule changes these two reference values. -->
+<uncertainty:UncertaintyAnnotationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uncertainty="http://vitruv.tools/uncertainty/model">
+  <uncertainties id="BrakeDiscDiameterUncertainty">
+    <uncertaintyLocation parameterLocation="diameterInMM">
+      <referencedComponents href="brakesystem.brakesystem#//@BrakeComponents.0"/>
+    </uncertaintyLocation>
+    <effect representation="Discrete">
+      <uncertaintydomain xsi:type="uncertainty:ParameterizedDiscreteRange" min="35" max="20"/>
+    </effect>
+    <pattern patternType="Random"/>
+    <perspective perspective="Objective"/>
+    <source source="RESOURCES"/>
+  </uncertainties>
+</uncertainty:UncertaintyAnnotationRepository>

@@ -83,7 +83,7 @@ class Mode1BaselineTest {
     static void baseline(String scenario) throws Exception {
         Path vsumState = Scenarios.prepare(scenario, "mode1");
         VsumUtils util = new VsumUtils();
-        VirtualModel vsum = util.createDefaultVirtualModel(vsumState, Scenarios.cps());
+        VirtualModel vsum = util.createDefaultVirtualModel(vsumState, Scenarios.cps(scenario));
         List<Class<?>> rootTypes = Scenarios.rootTypes(scenario);
         View view = util.getDefaultView(vsum, rootTypes);
         UncertaintyAnnotationRepository repo =
@@ -102,7 +102,7 @@ class Mode1BaselineTest {
         CliOclEvaluator ocl = new CliOclEvaluator(Scenarios.oclFile(scenario), results);
         VsumStateExecutor<VitruvTestViewDefinition> executor =
                 new VsumStateExecutor<>(new CopyingVitruvViewProvider(util, new IdBasedVsumObjectResolver()));
-        VitruvTestViewDefinition def = new VitruvTestViewDefinition(vsumState, Scenarios.cps(), rootTypes);
+        VitruvTestViewDefinition def = new VitruvTestViewDefinition(vsumState, Scenarios.cps(scenario), rootTypes);
         List<Path> ecores = List.of(ECORE_DIR.resolve("cad.ecore"), ECORE_DIR.resolve("brakesystem.ecore"));
 
         // Same names as Mode 2 (declared name, or inv<position> for an unnamed invariant).

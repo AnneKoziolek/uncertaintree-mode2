@@ -44,7 +44,7 @@ public class AblationITCase {
             Mode2Engine.Config c = new Mode2Engine.Config();
             c.scenario = s + "-" + name;
             c.vsumState = Scenarios.prepare(s, "ablation-" + name);
-            c.cps = Scenarios.cps();
+            c.cps = Scenarios.cps(s);
             c.rootTypes = Scenarios.rootTypes(s);
             c.oclFile = Scenarios.oclFile(s);
             c.solverPort = Integer.getInteger("mode2.solverPort", 9411) + 40 + s.charAt(s.length() - 1) % 32;
