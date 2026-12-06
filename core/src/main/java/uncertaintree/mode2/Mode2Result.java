@@ -295,6 +295,12 @@ public final class Mode2Result {
         public boolean complete;
         /** The solverUnknowns by reason (Z3's reason, "wall-clock", or the ERROR). */
         public Map<String, Integer> solverUnknownReasons = new LinkedHashMap<>();
+        /** Per role of a query (flip, coverage, covered, divergence, region, bound, ...): queries, unknowns, millis. The unknowns here include undecided bound checks, which solverUnknowns does not count. */
+        public Map<String, Map<String, Long>> solverRoles = new LinkedHashMap<>();
+        /** Answer of the final coverage query "a realization outside all explored regions": UNSAT (proved: the regions cover the domain), UNKNOWN, SAT (a gap), or NOT ASKED (path bound). */
+        public String coverage = "NOT ASKED";
+        /** One record per UNKNOWN or ERROR answer: role, reason, millis, context, conjuncts, dump file. */
+        public List<Map<String, Object>> unknownRecords = new ArrayList<>();
         public long solverMillis;
         public long totalMillis;
         public List<Long> pathMillis = new ArrayList<>();

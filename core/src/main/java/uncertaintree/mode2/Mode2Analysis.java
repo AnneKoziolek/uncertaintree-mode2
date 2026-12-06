@@ -239,6 +239,9 @@ public final class Mode2Analysis {
         long nanos0 = s.nanos;
         long write0 = s.writeNanos;
         long reply0 = s.replyNanos;
+        Map<String, long[]> roles0 = new LinkedHashMap<>();
+        s.roles.forEach((k, v) -> roles0.put(k, new long[] {v.queries, v.unknowns, v.nanos}));
+        int records0 = s.unknownRecords.size();
         try {
             phase("solverStart", ts);
             solver = s;
@@ -246,8 +249,10 @@ public final class Mode2Analysis {
                 if (work.isEmpty()) {
                     Map<String, Number> uncovered = uncoveredPoint(paths);
                     if (uncovered == null) {
+                        result.stats.coverage = lastProvedUnsat ? "UNSAT" : "UNKNOWN";
                         break;
                     }
+                    result.stats.coverage = "SAT";
                     if (covered(paths, uncovered)) {
                         // The solver's point outside every region, with its reals as truncated
                         // decimals, lies inside an explored region: what is left uncovered is a
@@ -267,6 +272,8 @@ public final class Mode2Analysis {
                 System.out.println("[mode2] path " + paths.size() + " " + input + ": " + p.millis + " ms, "
                         + p.branches.size() + " branches");
                 Expression predicted = expected.remove(input);
+                solver.role = "divergence";
+                solver.context = "path=" + paths.size();
                 if (predicted != null && sat(and(domain(), and(pc(p), not(predicted))))) {
                     result.stats.divergences++;
                 }
@@ -276,6 +283,8 @@ public final class Mode2Analysis {
                         continue;
                     }
                     Expression flip = and(conj(p.branches, i), not(p.branches.get(i)));
+                    rolePrefix = "flip";
+                    solver.context = "path=" + paths.size() + " flip=" + i + "/" + p.branches.size();
                     Map<String, Number> next = solvePreferringNonNominal(and(domain(), flip));
                     if (next != null && !covered(paths, next) && !work.contains(next)) {
                         work.add(next);
@@ -284,9 +293,13 @@ public final class Mode2Analysis {
                 }
             }
             result.stats.pathBoundReached = paths.size() >= config.maxPaths;
+            if (!work.isEmpty()) {
+                result.stats.coverage = "NOT ASKED"; // stopped at the path bound with inputs left
+            }
             long tr = System.nanoTime();
             for (PathRun p : paths) {
                 long tg = System.nanoTime();
+                solver.context = "region=" + (result.regions.size() + 1);
                 result.regions.add(region(p));
                 System.out.println("[mode2] region " + result.regions.size() + " of " + paths.size() + ": "
                         + (System.nanoTime() - tg) / 1_000_000 + " ms");
@@ -294,16 +307,21 @@ public final class Mode2Analysis {
             }
             phase("regions", tr);
             long tn = System.nanoTime();
+            solver.role = "nominal";
+            solver.context = "";
             nominalCheck(paths);
             phase("nominalCheck", tn);
             for (int i = 0; i < paths.size(); i++) {
                 diffStructure(result.regions.get(i), paths.get(i).structure);
             }
             varyingStructure(paths);
+            solver.role = "dependency";
             summarizeAnnotations(paths);
             verdictClasses();
             long tp = System.nanoTime();
+            solver.role = "classify";
             classify(paths);
+            solver.role = "other";
             phase("classify", tp);
             result.stats.concreteExecutions = paths.size();
             result.stats.solverQueries = solver.queries - queries0;
@@ -316,6 +334,17 @@ public final class Mode2Analysis {
                     result.stats.solverUnknownReasons.put(reason, d);
                 }
             });
+            solver.roles.forEach((k, v) -> {
+                long[] before = roles0.getOrDefault(k, new long[3]);
+                if (v.queries - before[0] > 0) {
+                    Map<String, Long> m = new LinkedHashMap<>();
+                    m.put("queries", v.queries - before[0]);
+                    m.put("unknowns", v.unknowns - before[1]);
+                    m.put("millis", (v.nanos - before[2]) / 1_000_000);
+                    result.stats.solverRoles.put(k, m);
+                }
+            });
+            result.stats.unknownRecords.addAll(solver.unknownRecords.subList(records0, solver.unknownRecords.size()));
             result.stats.solverMillis = (solver.nanos - nanos0) / 1_000_000;
             result.stats.phaseMillis.put("solver.write", (solver.writeNanos - write0) / 1_000_000);
             result.stats.phaseMillis.put("solver.readReply", (solver.replyNanos - reply0) / 1_000_000);
@@ -888,6 +917,7 @@ public final class Mode2Analysis {
     }
 
     private Mode2Result.Region regionChecked(PathRun p) throws Exception {
+        solver.role = "region.box";
         Mode2Result.Region r = new Mode2Result.Region();
         r.representative.putAll(p.input);
         r.verdicts.putAll(p.verdicts);
@@ -920,7 +950,9 @@ public final class Mode2Analysis {
             // (1.3 s vs 2.5 s for all queries; Optimize is slow on the nonlinear path conditions);
             // Optimize needs two calls whatever the width, so it wins for wide domains.
             boolean search = !"optimize".equals(System.getProperty("mode2.bounds"));
+            solver.role = "bound.intOptimize";
             Mode2Solver.Result b = search ? null : solver.bounds(pc, s.label);
+            solver.role = "bound.intSearch";
             if (b != null && b.sat()) {
                 lo = Integer.parseInt(b.model.get("min"));
                 hi = Integer.parseInt(b.model.get("max"));
@@ -935,6 +967,7 @@ public final class Mode2Analysis {
             r.intervals.put(s.label, new int[] {lo, hi});
             box = and(box, and(ge(s, lo), le(s, hi)));
         }
+        solver.role = "region.box";
         boolean pcInBox = box == null || unsat(and(pc, not(box)));
         boolean boxInPc = box == null || unsat(and(and(domain(), box), not(pc)));
         r.extentType = pcInBox && boxInPc ? "box" : "predicate";
@@ -946,6 +979,7 @@ public final class Mode2Analysis {
             }
             r.probability = share;
         } else if (!r.realIntervals.isEmpty() && !r.intervals.isEmpty()) {
+            solver.role = "region.slice";
             slices(r, pc, p);
         }
         if (p.overflows > 0) {
@@ -977,6 +1011,7 @@ public final class Mode2Analysis {
         // verify on the original condition and decide each end's openness there.
         // Tightness and openness are decided by the solver with Z3's exact optimum: the decimal
         // (e.g. 0.3333333333 for 1/3) lies inside the interval (concept 21).
+        solver.role = "bound.realOptimize";
         Mode2Solver.Result b = solver.bounds(Exprs.closure(pc), s.label, pc);
         if (b != null && b.sat() && b.model.get("min") != null && b.model.get("max") != null) {
             String minText = b.model.get("min");
@@ -1010,6 +1045,7 @@ public final class Mode2Analysis {
      */
     private double bisect(Expression pc, UncertaintySource s, boolean lower, double tol) throws Exception {
         int limit = Integer.getInteger("mode2.bisectTimeoutMs", 2000);
+        solver.role = "bound.bisect";
         double a = s.minReal;
         double b = s.maxReal;
         while (b - a > tol) {
@@ -1207,12 +1243,18 @@ public final class Mode2Analysis {
 
     private boolean covered(List<PathRun> paths, Map<String, Number> input) throws Exception {
         Expression point = point(input);
-        for (PathRun p : paths) {
-            if (sat(and(and(domain(), pc(p)), point))) {
-                return true;
+        String role = solver.role;
+        solver.role = "covered";
+        try {
+            for (PathRun p : paths) {
+                if (sat(and(and(domain(), pc(p)), point))) {
+                    return true;
+                }
             }
+            return false;
+        } finally {
+            solver.role = role;
         }
-        return false;
     }
 
     /** A domain point outside all explored regions, or null if the regions cover the domain. */
@@ -1221,6 +1263,8 @@ public final class Mode2Analysis {
         for (PathRun p : paths) {
             outside = and(outside, not(pc(p)));
         }
+        rolePrefix = "coverage";
+        solver.context = "paths=" + paths.size();
         return solvePreferringNonNominal(outside);
     }
 
@@ -1239,18 +1283,26 @@ public final class Mode2Analysis {
      * every case.
      */
     private Map<String, Number> solvePreferringNonNominal(Expression q) throws Exception {
+        lastProvedUnsat = false;
         Expression prefer = preferNonNominal();
         if (prefer == null) {
-            return solve(q);
+            solver.role = rolePrefix + ".plain";
+            Mode2Solver.Result r = solver.check(q);
+            lastProvedUnsat = r.unsat();
+            return r.sat() ? input(r) : null;
         }
+        solver.role = rolePrefix + ".nonNominal";
         Mode2Solver.Result first = solver.check(and(q, prefer));
         if (first.sat()) {
             return input(first);
         }
+        solver.role = rolePrefix + ".plain";
         if (first.unsat() && unsat(q)) {
+            lastProvedUnsat = true;
             return null;
         }
         Expression acc = q;
+        solver.role = rolePrefix + ".greedy";
         for (UncertaintySource s : sources) {
             if (s.hasAlternatives()) {
                 Expression t = and(acc, new BinaryOperation(Operator.NE, var(s), constant(s, s.nominalValue())));
@@ -1259,8 +1311,16 @@ public final class Mode2Analysis {
                 }
             }
         }
-        return solve(acc);
+        solver.role = rolePrefix + ".final";
+        Mode2Solver.Result last = solver.check(acc);
+        lastProvedUnsat = acc == q && last.unsat();
+        return last.sat() ? input(last) : null;
     }
+
+    /** Role prefix of the queries of {@link #solvePreferringNonNominal}: "flip" or "coverage". */
+    private String rolePrefix = "flip";
+    /** Whether the last call of {@link #solvePreferringNonNominal} proved its query unsatisfiable (null alone also follows from UNKNOWN). */
+    private boolean lastProvedUnsat;
 
     private Map<String, Number> nominalInput() {
         Map<String, Number> in = new LinkedHashMap<>();

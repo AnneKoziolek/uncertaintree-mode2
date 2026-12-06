@@ -169,6 +169,29 @@ public final class Mode2SolverServer {
         return t;
     });
 
+    private static int dumpedUnknown;
+
+    /**
+     * Diagnosis: with -Dmode2.dumpUnknown=&lt;dir&gt;, a check that ended UNKNOWN is written there as
+     * SMT-LIB 2 (the solver's assertions as Z3 prints them), for replay outside the engine. Returns
+     * the file name, or null. Costs nothing for decided checks.
+     */
+    static String dumpUnknown(String kind, String reason, long millis, String smt) {
+        String dir = System.getProperty("mode2.dumpUnknown");
+        if (dir == null || dir.isBlank()) {
+            return null;
+        }
+        try {
+            java.nio.file.Files.createDirectories(java.nio.file.Path.of(dir));
+            String name = String.format("u%04d-%s-%dms.smt2", ++dumpedUnknown, kind, millis);
+            java.nio.file.Files.writeString(java.nio.file.Path.of(dir, name),
+                    "; " + kind + ", " + reason + ", " + millis + " ms\n" + smt + "\n(check-sat)\n");
+            return name;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     /** Checks stopped by the wall-clock limit (Z3 did not honour its own timeout). */
     static int hardStops;
     /** Whether the last call of within ended by the wall-clock limit (one Z3 thread, so no race). */
@@ -235,7 +258,8 @@ public final class Mode2SolverServer {
                 return null;
             }
             if (st != Status.SATISFIABLE) {
-                throw new IllegalStateException("optimizer: " + st);
+                String file = dumpUnknown(min ? "minimize" : "maximize", String.valueOf(st), 0, opt.toString());
+                throw new IllegalStateException("optimizer: " + st + (file == null ? "" : " dump=" + file));
             }
             Expr value = h.getValue();
             optimum[min ? 0 : 1] = value;
@@ -260,6 +284,7 @@ public final class Mode2SolverServer {
         boolean numerals = optimum[0] instanceof RatNum || optimum[0] instanceof IntNum;
         numerals &= optimum[1] instanceof RatNum || optimum[1] instanceof IntNum;
         if (!numerals) {
+            result.put("endsReason", "optimum is no numeral");
             result.put("tight", "unknown");
             result.put("minOpen", "unknown");
             result.put("maxOpen", "unknown");
@@ -292,7 +317,12 @@ public final class Mode2SolverServer {
         s.push();
         try {
             s.add(extra);
-            return within(ctx, s::check, limit);
+            long c0 = System.nanoTime();
+            Status st = within(ctx, s::check, limit);
+            if (st == Status.UNKNOWN) {
+                dumpUnknown("end", reason(s), (System.nanoTime() - c0) / 1_000_000, s.toString());
+            }
+            return st;
         } finally {
             s.pop();
         }
@@ -322,9 +352,16 @@ public final class Mode2SolverServer {
         try {
             solver.add((BoolExpr) t.getTranslation());
             lastHardStop = false;
+            long c0 = System.nanoTime();
             Status st = within(ctx, solver::check, limitMs);
             if (st == Status.UNKNOWN) {
-                return new Object[] {"UNKNOWN " + (lastHardStop ? "wall-clock" : reason(solver)), null};
+                String why = lastHardStop ? "wall-clock" : reason(solver);
+                HashMap<String, String> info = new HashMap<>();
+                String file = dumpUnknown("check", why, (System.nanoTime() - c0) / 1_000_000, solver.toString());
+                if (file != null) {
+                    info.put("dump", file);
+                }
+                return new Object[] {"UNKNOWN " + why, info};
             }
             HashMap<String, String> model = null;
             if (st == Status.SATISFIABLE) {

@@ -57,6 +57,10 @@ public final class Mode2Solver implements AutoCloseable {
         if (dump != null && !dump.isBlank()) {
             cmd.add("-Dmode2.dumpSlowQueries=" + System.getProperty("mode2.dumpSlowQueries"));
         }
+        String dumpUnknown = System.getProperty("mode2.dumpUnknown");
+        if (dumpUnknown != null && !dumpUnknown.isBlank()) {
+            cmd.add("-Dmode2.dumpUnknown=" + dumpUnknown);
+        }
         cmd.add("-Dmode2.checkTimeoutMs=" + Integer.getInteger("mode2.checkTimeoutMs", 30000));
         cmd.addAll(java.util.List.of("-cp", System.getProperty("java.class.path"),
                 Mode2SolverServer.class.getName(), String.valueOf(port)));
@@ -96,6 +100,78 @@ public final class Mode2Solver implements AutoCloseable {
     public int unknowns;
     /** Those checks by reason ("UNKNOWN timeout", "UNKNOWN wall-clock", "ERROR non-finite constant NaN", ...). */
     public final Map<String, Integer> unknownReasons = new java.util.TreeMap<>();
+
+    /**
+     * What the next queries are asked for (branch flip, coverage, bound, ...): set by the engine,
+     * counted per role in {@link #roles}. Diagnosis only; no query depends on it.
+     */
+    public String role = "other";
+    /** Where in the exploration the next queries are asked (path and flip index); only printed for UNKNOWN answers. */
+    public String context = "";
+
+    /** Queries, UNKNOWN or ERROR answers and time of one role. */
+    public static final class RoleStats {
+        public int queries;
+        public int unknowns;
+        public long nanos;
+    }
+
+    public final Map<String, RoleStats> roles = new java.util.TreeMap<>();
+    /** One record per UNKNOWN or ERROR answer: role, reason, ms, context, conjuncts, dump file (written by the solver process). */
+    public final java.util.List<Map<String, Object>> unknownRecords = new java.util.ArrayList<>();
+
+    private void record(Object request, Result r, long nanos) {
+        RoleStats rs = roles.get(role);
+        if (rs == null) {
+            rs = new RoleStats();
+            roles.put(role, rs);
+        }
+        rs.queries++;
+        rs.nanos += nanos;
+        boolean undecided = r.status != null && !r.sat() && !r.unsat();
+        String ends = null;
+        if (r.sat() && r.model != null && ("unknown".equals(r.model.get("tight"))
+                || "unknown".equals(r.model.get("minOpen")) || "unknown".equals(r.model.get("maxOpen")))) {
+            // the server-side checks of a bound (tightness, openness of each end) that ended UNKNOWN
+            ends = "bound checks undecided: tight=" + r.model.get("tight") + " minOpen=" + r.model.get("minOpen")
+                    + " maxOpen=" + r.model.get("maxOpen")
+                    + (r.model.get("endsReason") == null ? "" : " (" + r.model.get("endsReason") + ")");
+        }
+        if (!undecided && ends == null) {
+            return;
+        }
+        rs.unknowns++;
+        Map<String, Object> rec = new java.util.LinkedHashMap<>();
+        rec.put("role", role);
+        rec.put("reason", undecided ? r.status : ends);
+        rec.put("millis", nanos / 1_000_000);
+        rec.put("context", context);
+        rec.put("conjuncts", conjuncts(request));
+        rec.put("dump", r.model == null ? null : r.model.get("dump"));
+        unknownRecords.add(rec);
+        System.out.println("[mode2] UNKNOWN " + rec);
+    }
+
+    /** Number of top-level conjuncts of the request's (first) constraint. */
+    private static int conjuncts(Object request) {
+        Object e = request instanceof Object[] ? ((Object[]) request)[1] : request;
+        int n = 0;
+        java.util.ArrayDeque<Object> stack = new java.util.ArrayDeque<>();
+        stack.push(e);
+        while (!stack.isEmpty()) {
+            Object x = stack.pop();
+            if (x instanceof za.ac.sun.cs.green.expr.Operation
+                    && ((za.ac.sun.cs.green.expr.Operation) x).getOperator() == za.ac.sun.cs.green.expr.Operation.Operator.AND) {
+                za.ac.sun.cs.green.expr.Operation o = (za.ac.sun.cs.green.expr.Operation) x;
+                for (int i = 0; i < o.getArity(); i++) {
+                    stack.push(o.getOperand(i));
+                }
+            } else {
+                n++;
+            }
+        }
+        return n;
+    }
 
     private Result count(Result r) {
         if (r.status != null && !r.sat() && !r.unsat()) {
@@ -156,7 +232,9 @@ public final class Mode2Solver implements AutoCloseable {
             long r = System.nanoTime();
             Map<String, String> model = (Map<String, String>) in.readObject();
             replyNanos += System.nanoTime() - r;
-            return new Result(status, model);
+            Result result = new Result(status, model);
+            record(e, result, System.nanoTime() - t);
+            return result;
         } finally {
             setSerializationPropagation(prev);
             queries++;
