@@ -172,6 +172,8 @@ public final class Mode2Result {
         public List<Slice> slices = new ArrayList<>();
         /** The path condition (depth-limited rendering). */
         public List<String> pathCondition = new ArrayList<>();
+        /** The same conjuncts unabbreviated (pathCondition cuts nested terms at depth 10 for display), for independent checks. */
+        public List<String> pathConditionFull = new ArrayList<>();
         public boolean consistent;
         public Map<String, Boolean> verdicts = new LinkedHashMap<>();
         /** Model attributes whose value depends on uncertain variables, with their expression. */

@@ -894,6 +894,7 @@ public final class Mode2Analysis {
         r.consistent = p.verdicts.values().stream().allMatch(Boolean::booleanValue);
         for (Expression b : p.branches) {
             r.pathCondition.add(Exprs.brief(b, 10));
+            r.pathConditionFull.add(String.valueOf(b));
         }
         r.affected.addAll(p.affected);
         if (!config.extents) {
