@@ -15,6 +15,11 @@ public final class Mode2Result {
     public List<Source> sources = new ArrayList<>();
     /** Uncertainties that Mode 2 does not treat symbolically (kept at their nominal value). */
     public List<String> unsupported = new ArrayList<>();
+    /**
+     * Constraints the backend could not evaluate (compile or evaluation error), with the message. Such a
+     * constraint counts as violated in the verdicts; this list tells the engineer that the verdict is an error.
+     */
+    public List<String> evaluationErrors = new ArrayList<>();
     public List<Region> regions = new ArrayList<>();
     public Nominal nominal = new Nominal();
     /**
