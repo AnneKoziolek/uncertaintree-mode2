@@ -360,6 +360,13 @@ public final class Mode2SolverServer {
                 String file = dumpUnknown("check", why, (System.nanoTime() - c0) / 1_000_000, solver.toString());
                 if (file != null) {
                     info.put("dump", file);
+                    // the request itself, for replay through a changed translation
+                    try (ObjectOutputStream f = new ObjectOutputStream(java.nio.file.Files.newOutputStream(
+                            java.nio.file.Path.of(System.getProperty("mode2.dumpUnknown"), file.replace(".smt2", ".ser"))))) {
+                        f.writeObject(e);
+                    } catch (Exception ignored) {
+                        // diagnosis only
+                    }
                 }
                 return new Object[] {"UNKNOWN " + why, info};
             }
