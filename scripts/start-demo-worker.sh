@@ -2,7 +2,7 @@
 # One command for the demo: prepares a CPS1 scenario, starts the warm Mode-2 worker and
 # warms it up with that scenario (about 60 s), so the first real request is warm (about 6 s).
 #
-# Usage: scripts/start-demo-worker.sh [scenario A|B|C] [port]   (C: caliper position x disc diameter, CPS3)
+# Usage: scripts/start-demo-worker.sh [scenario CPS1|CPS1C|CPS3] [port]   (CPS3: caliper position x disc diameter)
 # Afterwards, from another shell:
 #   curl -s http://127.0.0.1:<port>/health
 #   curl -s -H 'Content-Type: application/json' --data @target/demo-request-<scenario>.json \
@@ -15,7 +15,7 @@ set -euo pipefail
 export JAVA_HOME="${MODE2_JAVA_HOME:-/opt/microsoft-jdk-21.0.10}"   # Mode-2 JDK (21 since 2026-11-09)
 export PATH="$JAVA_HOME/bin:$PATH"
 cd "$(dirname "$0")/.."
-SCENARIO="${1:-A}"
+SCENARIO="${1:-CPS1}"
 PORT="${2:-8099}"
 REPO="${MODE2_REPO:-/workspace/.m2-bell}"
 REQUEST="target/demo-request-$SCENARIO.json"

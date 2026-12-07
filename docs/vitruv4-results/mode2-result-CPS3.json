@@ -1,5 +1,5 @@
 {
-  "scenario" : "C",
+  "scenario" : "CPS3",
   "sources" : [ {
     "variable" : "BrakeDiscDiameterDiameterUncertainty_diameterInMM",
     "uncertainty" : "BrakeDiscDiameterDiameterUncertainty",

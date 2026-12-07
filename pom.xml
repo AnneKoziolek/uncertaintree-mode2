@@ -50,7 +50,7 @@
         <mode2.dumpQueries></mode2.dumpQueries>
         <!-- Region bounds: "search" (binary search with plain checks; faster on a warm solver for narrow domains, measured 2026-11-08) or "optimize" (Z3 Optimize, two calls; for wide domains) -->
         <mode2.bounds>search</mode2.bounds>
-        <!-- G3 width scenarios (comma-separated, e.g. W-A-50-50,W-B-10-10-5-5); empty = G3 tests skipped -->
+        <!-- G3 width scenarios (comma-separated, e.g. W-CPS1-50-50,W-CPS1C-10-10-5-5); empty = G3 tests skipped -->
         <mode2.g3></mode2.g3>
         <!-- Diagnosis: Knarr prints a stack trace for every float/double-to-integer truncation of an expression containing this text; empty = off -->
         <knarr.traceConvert></knarr.traceConvert>

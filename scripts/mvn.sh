@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Maven for this repository with the Mode-2 JDK (21 since 2026-11-09) and the separate Maven
 # repository of this branch (vitruv4-migration: /workspace/.m2-v4, a copy of the Bell stack's .m2-bell
-# plus Vitruvius 4.0.2 and VitruvOCL), e.g.  scripts/mvn.sh verify   or   scripts/mvn.sh -Dit.test=Mode2EngineITCase#scenarioC verify
+# plus Vitruvius 4.0.2 and VitruvOCL), e.g.  scripts/mvn.sh verify   or   scripts/mvn.sh -Dit.test=Mode2EngineITCase#scenarioCps3 verify
 # MODE2_JAVA_HOME and MODE2_REPO override the defaults.
 set -euo pipefail
 cd "$(dirname "$0")/.."

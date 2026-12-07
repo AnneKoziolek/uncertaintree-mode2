@@ -8,7 +8,7 @@ import java.util.List;
  * from the uncertainty annotation (resolved by UncertainTree's {@code UncertaintyDimensionResolver},
  * exactly as in Mode 1).
  *
- * <p>Integer sources (scenarios A, B): the variable is the value of one attribute of one element.
+ * <p>Integer sources (scenarios CPS-1, CPS-1C): the variable is the value of one attribute of one element.
  * Real sources (since 2026-11-09): either the value of one float or double attribute, or,
  * for an annotation that references several elements (Mode 1's "grouped" dimension with a
  * synchronized offset), a shift {@code δ} applied to all of them: member i gets

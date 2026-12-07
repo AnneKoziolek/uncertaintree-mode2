@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * Prepares the nominal VSUM folder of a scenario ("A", "B" on CPS1, "C" on CPS3) under target/ and writes a
+ * Prepares the nominal VSUM folder of a scenario ("CPS1", "CPS1C" on CPS1's models, "CPS3") under target/ and writes a
  * worker request for it, so that {@code scripts/start-demo-worker.sh} can start the worker with a
  * warm-up and a request file ready to POST. Runs in a plain JVM (no instrumentation needed).
  *
@@ -18,7 +18,7 @@ public final class PrepareDemoRequest {
     private PrepareDemoRequest() {}
 
     public static void main(String[] args) throws Exception {
-        String scenario = args.length > 0 ? args[0] : "A";
+        String scenario = args.length > 0 ? args[0] : "CPS1";
         Path out = Path.of(args.length > 1 ? args[1] : "target/demo-request-" + scenario + ".json").toAbsolutePath();
         int solverPort = args.length > 2 ? Integer.parseInt(args[2]) : 9420;
         Scenarios.registerPackages();

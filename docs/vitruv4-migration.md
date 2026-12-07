@@ -67,7 +67,7 @@ cd /workspace/uncertaintree-mode2-v4 && scripts/mvn.sh verify
 
 ### Validation against `main`
 
-References: `main` a2e7b93, regression results of `experiments/ecmfa2027/C/nominal-fix` (scenarios A to D, copied from `main`'s `target/` right after that run), CPS-2, CPS-8, CPS-8S from `C/nominal-fix/results`, CPS-4 to CPS-7 from `C/combined/results`, Mode-1 baselines from `A/quiet/results` and `C/combined/results`. The branch's results are in `docs/vitruv4-results/` (`run.sh` reproduces the CPS runs, solver port 9600).
+References: `main` a2e7b93, regression results of `experiments/ecmfa2027/C/nominal-fix` (scenarios CPS-1, CPS-1C, CPS-3 and CPS-1R, then named A to D, copied from `main`'s `target/` right after that run), CPS-2, CPS-8, CPS-8S from `C/nominal-fix/results`, CPS-4 to CPS-7 from `C/combined/results`, Mode-1 baselines from `A/quiet/results` and `C/combined/results`. The branch's results are in `docs/vitruv4-results/` (`run.sh` reproduces the CPS runs, solver port 9600).
 
 | Check | Result |
 |---|---|
@@ -79,7 +79,7 @@ References: `main` a2e7b93, regression results of `experiments/ecmfa2027/C/nomin
 
 ### Differences and their explanation
 
-1. **CPS-3 constraint (scenario C): a VitruvOCL scoping bug.** VitruvOCL fails with "Variable not bound: radius" on the original text: a `let` that follows a `let` bound to a `select` result, used inside an iterator over a navigation of that result. Minimal case: `let c = cad::Namespace.allInstances().select(b|true) in let r:Real = 1.0 in c.parameters.forAll(p | r > 0.0)` fails; the same with `c.forAll(...)` or with the `r` let first passes. MultiModelOCL evaluates it. Since a compile error counts as "violated", Mode 1 found all 1008 states of C inconsistent (`main`: 456 consistent). Workaround: the `radius` let moved first, which is semantically equivalent; afterwards all verdicts equal. ⬜ To be reported to the VitruvOCL maintainers with the minimal case.
+1. **CPS-3 constraint: a VitruvOCL scoping bug.** VitruvOCL fails with "Variable not bound: radius" on the original text: a `let` that follows a `let` bound to a `select` result, used inside an iterator over a navigation of that result. Minimal case: `let c = cad::Namespace.allInstances().select(b|true) in let r:Real = 1.0 in c.parameters.forAll(p | r > 0.0)` fails; the same with `c.forAll(...)` or with the `r` let first passes. MultiModelOCL evaluates it. Since a compile error counts as "violated", Mode 1 found all 1008 states of C inconsistent (`main`: 456 consistent). Workaround: the `radius` let moved first, which is semantically equivalent; afterwards all verdicts equal. ⬜ To be reported to the VitruvOCL maintainers with the minimal case.
 2. **Path conditions of CPS-4 and CPS-8 differ in text, not in meaning.** Their Box constraint builds `Set{...}` of real coordinates and takes `min()`/`max()`. With the caliper x as a real source, VitruvOCL's set insertion and min/max compare the elements in another order and direction than MultiModelOCL (e.g. `!=(+(x, 10.0), +(x, 0.0))` instead of `!=(x, +(x, 10.0))`, and additional `>=(+(x, 0.0), x)`). Every such atom is an identity over `x` (true or false for all `x`), so regions, extents and verdicts are equal. CPS-8S (without the caliper x) and all other scenarios have textually identical path conditions.
 3. **No other difference** in executions, regions, extents, verdicts, probabilities or nominal checks. Run times are of the same order (not compared; machine shared with another run).
 
