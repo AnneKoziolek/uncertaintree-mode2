@@ -37,6 +37,27 @@ public final class Mode2Result {
     public List<String> elementsVaryingBetweenRegions = new ArrayList<>();
     /** Per annotated attribute (symbolic or not): what the rules did with it on the explored paths. */
     public List<AnnotationCheck> annotationChecks = new ArrayList<>();
+    /** Derived annotations (option derivedAnnotations; docs/derived-uncertainty.md). */
+    public List<DerivedAnnotation> derived = new ArrayList<>();
+
+    /** An attribute whose value depends on symbolic inputs, with its expression per region. */
+    public static final class DerivedAnnotation {
+        public String element;
+        public String attribute;
+        /** The symbolic inputs its expressions mention. */
+        public java.util.Set<String> sources = new java.util.TreeSet<>();
+        /** One piece per region in which the attribute carries an expression. */
+        public List<DerivedPiece> pieces = new ArrayList<>();
+    }
+
+    public static final class DerivedPiece {
+        /** 1-based index into regions; the region's pathConditionData holds its condition. */
+        public int region;
+        /** The whole expression in prefix form, for reading. */
+        public String expression;
+        /** The expression as read-back data (Exprs.write), or null if too deep to serialize. */
+        public String expressionData;
+    }
     /**
      * Regions with identical verdicts, merged for display: paths often differ by branches that
      * change no verdict (a rounding guard, a part the invariants exempt), so several regions can
@@ -174,6 +195,8 @@ public final class Mode2Result {
         public List<String> pathCondition = new ArrayList<>();
         /** The same conjuncts unabbreviated (pathCondition cuts nested terms at depth 10 for display), for independent checks. */
         public List<String> pathConditionFull = new ArrayList<>();
+        /** The branch decisions of the path condition as read-back data (Exprs.write), only with derived annotations. */
+        public List<String> pathConditionData = new ArrayList<>();
         public boolean consistent;
         public Map<String, Boolean> verdicts = new LinkedHashMap<>();
         /** Model attributes whose value depends on uncertain variables, with their expression. */

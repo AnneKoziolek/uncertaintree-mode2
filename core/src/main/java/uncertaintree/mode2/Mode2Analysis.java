@@ -84,6 +84,12 @@ public final class Mode2Analysis {
          * bounds can take hours (demonstrator, 2026-11-11).
          */
         public boolean extents = true;
+        /**
+         * Whether the result lists derived annotations: for every attribute that some path left
+         * with a symbolic value, its whole expression per region, with the region's path
+         * condition, both also as read-back data (docs/derived-uncertainty.md).
+         */
+        public boolean derivedAnnotations = false;
     }
 
     /** Default bound on the number of concrete executions (two real sources on the brake demonstrator need 41). */
@@ -147,6 +153,8 @@ public final class Mode2Analysis {
         final List<Expression> branches = new ArrayList<>();
         final Map<String, Boolean> verdicts = new LinkedHashMap<>();
         final List<Mode2Result.Affected> affected = new ArrayList<>();
+        /** Whole expressions of the affected attributes (element#attribute), for derived annotations. */
+        final Map<String, Expression> derived = new LinkedHashMap<>();
         /** Per annotated attribute (index into annotated): status and expression after propagation. */
         final Map<Integer, String[]> annotationStates = new LinkedHashMap<>();
         /** Expressions behind "rewritten" states, for the identity check. */
@@ -317,6 +325,9 @@ public final class Mode2Analysis {
             varyingStructure(paths);
             solver.role = "dependency";
             summarizeAnnotations(paths);
+            if (config.derivedAnnotations) {
+                derivedAnnotations(paths);
+            }
             verdictClasses();
             long tp = System.nanoTime();
             solver.role = "classify";
@@ -676,7 +687,7 @@ public final class Mode2Analysis {
             p.branches.addAll(fixed);
             p.branches.addAll(PathUtils.getCurPC().branchConstraints);
             long tt = System.nanoTime();
-            p.affected.addAll(affected(resources));
+            p.affected.addAll(affected(resources, p.derived));
             checkAnnotations(p, session);
             p.structure = structure(resources);
             phase("path.tagScan", tt);
@@ -692,7 +703,7 @@ public final class Mode2Analysis {
     }
 
     /** Attributes whose current value carries a symbolic expression (dependence on an uncertain variable). */
-    private List<Mode2Result.Affected> affected(Collection<Resource> resources) {
+    private List<Mode2Result.Affected> affected(Collection<Resource> resources, Map<String, Expression> whole) {
         List<Mode2Result.Affected> list = new ArrayList<>();
         Set<String> sourceKeys = new HashSet<>();
         for (UncertaintySource s : sources) {
@@ -730,6 +741,7 @@ public final class Mode2Analysis {
                     af.attribute = a.getName();
                     af.expression = Exprs.brief(e, 8);
                     list.add(af);
+                    whole.put(element + "#" + a.getName(), e);
                 }
             }
         }
@@ -810,6 +822,49 @@ public final class Mode2Analysis {
                 c.identityOnDomain = identity;
             }
             result.annotationChecks.add(c);
+        }
+    }
+
+    /**
+     * Derived annotations: one per attribute with a symbolic value on some path, with one piece
+     * per such path (= region, same index). The region's branch decisions are stored one by one
+     * (each shallow; their conjunction can be too deep for recursive serialization).
+     */
+    private void derivedAnnotations(List<PathRun> paths) {
+        Map<String, Mode2Result.DerivedAnnotation> byKey = new LinkedHashMap<>();
+        for (int i = 0; i < paths.size(); i++) {
+            PathRun p = paths.get(i);
+            Mode2Result.Region r = result.regions.get(i);
+            if (!p.derived.isEmpty() && r.pathConditionData.isEmpty()) {
+                for (Expression b : p.branches) {
+                    r.pathConditionData.add(writeOrNull(b));
+                }
+            }
+            for (Map.Entry<String, Expression> e : p.derived.entrySet()) {
+                Mode2Result.DerivedAnnotation d = byKey.computeIfAbsent(e.getKey(), k -> {
+                    Mode2Result.DerivedAnnotation n = new Mode2Result.DerivedAnnotation();
+                    int h = k.lastIndexOf('#');
+                    n.element = k.substring(0, h);
+                    n.attribute = k.substring(h + 1);
+                    return n;
+                });
+                Mode2Result.DerivedPiece piece = new Mode2Result.DerivedPiece();
+                piece.region = i + 1;
+                piece.expression = Exprs.prefix(e.getValue());
+                piece.expressionData = writeOrNull(e.getValue());
+                d.sources.addAll(Exprs.variables(e.getValue()));
+                d.pieces.add(piece);
+            }
+        }
+        result.derived.addAll(byKey.values());
+    }
+
+    /** Serialized form, or null if the expression is too deep for Java serialization. */
+    private static String writeOrNull(Expression e) {
+        try {
+            return Exprs.write(e);
+        } catch (StackOverflowError deep) {
+            return null;
         }
     }
 
