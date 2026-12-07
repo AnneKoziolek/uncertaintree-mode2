@@ -171,4 +171,32 @@ public final class Exprs {
         }
         return false;
     }
+
+    /**
+     * Serializes e with Green's Externalizable form, as base64, so that a stored expression can
+     * be read back in a later JVM ({@link #read}). Java serialization is recursive: very deep
+     * expressions (path conditions of thousands of branches) overflow the stack. Expressions of
+     * derived values are shallow.
+     */
+    public static String write(Expression e) {
+        java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+        try (java.io.ObjectOutputStream out = new java.io.ObjectOutputStream(bytes)) {
+            out.writeObject(e);
+        } catch (java.io.IOException ex) {
+            throw new java.io.UncheckedIOException(ex);
+        }
+        return java.util.Base64.getEncoder().encodeToString(bytes.toByteArray());
+    }
+
+    /** Reads an expression written by {@link #write}. */
+    public static Expression read(String base64) {
+        byte[] bytes = java.util.Base64.getDecoder().decode(base64);
+        try (java.io.ObjectInputStream in = new java.io.ObjectInputStream(new java.io.ByteArrayInputStream(bytes))) {
+            return (Expression) in.readObject();
+        } catch (java.io.IOException ex) {
+            throw new java.io.UncheckedIOException(ex);
+        } catch (ClassNotFoundException ex) {
+            throw new IllegalArgumentException("not a Green expression", ex);
+        }
+    }
 }
