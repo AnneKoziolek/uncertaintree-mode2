@@ -232,6 +232,92 @@ public final class Mode2Analysis {
         return sources;
     }
 
+    /**
+     * Incremental analysis of the incoming changes on a snapshot with a stored analysis
+     * (docs/derived-uncertainty.md): every stored region's representative is executed again with
+     * the incoming changes. If each takes its stored path, the stored regions (path conditions,
+     * extents, coverage) still partition the domain, and only the verdicts are new: no solver
+     * query is needed. The current state is executed in place (tags from the stored derived
+     * annotations, no realization change). Otherwise {@code revalidation.reused} is false and
+     * the caller runs {@link #analyze()}. Reuse without execution would be unsound: an incoming
+     * change can alter the verdict of a region whose path condition it leaves unchanged.
+     */
+    public Mode2Result revalidate(Mode2Result stored) throws Exception {
+        long t0 = System.nanoTime();
+        result.scenario = config.scenario;
+        discoverSources();
+        if (config.derivedFrom == null) {
+            config.derivedFrom = stored;
+        }
+        Mode2Result.Revalidation v = new Mode2Result.Revalidation();
+        result.revalidation = v;
+        if (stored.nominal.region < 0 || !stored.nominal.fixpointConfirmed || !stored.stats.complete) {
+            v.reason = "the stored analysis is incomplete or its nominal state is not a fixpoint";
+            return result;
+        }
+        for (int i = 0; i < stored.regions.size(); i++) {
+            Mode2Result.Region old = stored.regions.get(i);
+            Map<String, Number> input = new LinkedHashMap<>();
+            for (UncertaintySource s : sources) {
+                Number n = old.representative.get(s.label);
+                if (n == null) {
+                    v.reason = "stored region " + (i + 1) + " has no representative for " + s.label;
+                    return result;
+                }
+                input.put(s.label, s.real ? (Number) n.doubleValue() : (Number) n.intValue());
+            }
+            if (inPlace(input)) {
+                v.reason = "the representative of stored region " + (i + 1) + " is the current state";
+                return result;
+            }
+            PathRun p = runPath(input);
+            v.executions++;
+            List<String> pc = new ArrayList<>();
+            for (Expression b : p.branches) {
+                pc.add(Exprs.prefix(b));
+            }
+            System.out.println("[mode2] revalidate region " + (i + 1) + " " + input + ": " + p.millis + " ms, "
+                    + p.branches.size() + " branches, " + (pc.equals(old.pathConditionFull) ? "same path" : "other path"));
+            if (!pc.equals(old.pathConditionFull)) {
+                v.changedRegion = i + 1;
+                v.reason = "the representative of stored region " + (i + 1) + " takes another path";
+                v.millis = (System.nanoTime() - t0) / 1_000_000;
+                result.regions.clear();
+                return result;
+            }
+            Mode2Result.Region r = new Mode2Result.Region();
+            for (java.lang.reflect.Field f : Mode2Result.Region.class.getFields()) {
+                f.set(r, f.get(old)); // the stored region; verdicts and affected values are replaced below
+            }
+            r.verdicts = new LinkedHashMap<>(p.verdicts);
+            r.consistent = p.verdicts.values().stream().allMatch(Boolean::booleanValue);
+            r.affected = new ArrayList<>(p.affected);
+            if (!r.verdicts.equals(old.verdicts)) {
+                v.regionsWithNewVerdicts.add(i + 1);
+            }
+            result.regions.add(r);
+        }
+        // The current state, in place: tags from the stored derived annotations, only the incoming changes committed.
+        PathRun current = runPath(nominalInput());
+        v.executions++;
+        Mode2Result.Nominal n = result.nominal;
+        n.values.putAll(nominalInput());
+        n.verdicts.putAll(current.verdicts);
+        n.consistent = current.verdicts.values().stream().allMatch(Boolean::booleanValue);
+        n.region = stored.nominal.region;
+        n.fixpointConfirmed = result.regions.get(n.region).verdicts.equals(current.verdicts);
+        v.reused = n.fixpointConfirmed;
+        if (!v.reused) {
+            v.reason = "the current state, executed in place, has other verdicts than its region";
+        }
+        result.stats.concreteExecutions = v.executions;
+        result.stats.coverage = stored.stats.coverage;
+        result.stats.complete = v.reused && stored.stats.complete;
+        v.millis = (System.nanoTime() - t0) / 1_000_000;
+        result.stats.totalMillis = v.millis;
+        return result;
+    }
+
     public Mode2Result analyze() throws Exception {
         long t0 = System.nanoTime();
         result.scenario = config.scenario;

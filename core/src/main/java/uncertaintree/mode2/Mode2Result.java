@@ -37,6 +37,22 @@ public final class Mode2Result {
     public List<String> elementsVaryingBetweenRegions = new ArrayList<>();
     /** Per annotated attribute (symbolic or not): what the rules did with it on the explored paths. */
     public List<AnnotationCheck> annotationChecks = new ArrayList<>();
+    /** Set by Mode2Analysis.revalidate: whether the regions of an earlier analysis were reused. */
+    public Revalidation revalidation;
+
+    public static final class Revalidation {
+        /** True if every stored region's representative took the stored path again: regions and extents are the stored ones, verdicts are new. */
+        public boolean reused;
+        /** 1-based index of the first stored region whose path condition changed (0 = none). */
+        public int changedRegion;
+        public String reason;
+        /** Concrete executions spent on the revalidation (one per stored region, plus the current state). */
+        public int executions;
+        public long millis;
+        /** Stored regions whose verdicts differ from the stored ones. */
+        public List<Integer> regionsWithNewVerdicts = new ArrayList<>();
+    }
+
     /** Derived annotations (option derivedAnnotations; docs/derived-uncertainty.md). */
     public List<DerivedAnnotation> derived = new ArrayList<>();
 

@@ -79,6 +79,11 @@ public final class Mode2Engine implements Mode2Backend {
         return analysis.analyze();
     }
 
+    /** Incremental analysis of the incoming changes against a stored analysis, see {@link Mode2Analysis#revalidate}. */
+    public Mode2Result revalidate(Mode2Result stored) throws Exception {
+        return analysis.revalidate(stored);
+    }
+
     // ---------------------------------------------------------------- backend
 
     @Override

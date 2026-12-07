@@ -76,7 +76,30 @@ final class Scenarios {
 
     /** Base scenario of an id: "CPS1", "CPS1C", "CPS3", "CPS1R", or the base of a width scenario W-&lt;base&gt;-... */
     static String base(String scenario) {
-        return scenario.startsWith("W-") ? scenario.split("-")[1] : scenario;
+        String s = scenario.contains("+") ? scenario.substring(0, scenario.indexOf('+')) : scenario;
+        return s.startsWith("W-") ? s.split("-")[1] : s;
+    }
+
+    static final String DISC = "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc";
+
+    /**
+     * Incoming changes of the incremental experiments (experiment J). A scenario id
+     * {@code <scenario>+<step>} is the snapshot of {@code <scenario>} after the step's changes
+     * were committed and propagated, e.g. CPS1+J1, CPS1+J1+J2.
+     * J1: the disc becomes unventilated (unrelated to the diameter).
+     * J2: the caliper box moves outward by 2 mm (origin x 165 to 167): the evaluator compares the
+     * radius derived from the diameter with this value.
+     */
+    static List<Mode2Engine.AttributeChange> change(String step) {
+        switch (step) {
+            case "J1":
+                return List.of(new Mode2Engine.AttributeChange(DISC, "ventilated", "false"));
+            case "J2":
+                return List.of(new Mode2Engine.AttributeChange(
+                        "http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_box_origin_coordinate", "x", "167.0"));
+            default:
+                throw new IllegalArgumentException("unknown step " + step);
+        }
     }
 
     /** Scenarios that take CPS1's model state and constraints with their own annotations. */
@@ -116,6 +139,10 @@ final class Scenarios {
     /** Prepares the nominal VSUM folder of a scenario under target/, like CPS1's setup. */
     static Path prepare(String scenario, String suffix) throws Exception {
         Path vsumState = Path.of("target", "scenario" + scenario + "-" + suffix).toAbsolutePath();
+        int plus = scenario.lastIndexOf('+');
+        if (plus > 0) {
+            return prepareAfterChange(scenario.substring(0, plus), scenario.substring(plus + 1), suffix, vsumState);
+        }
         Path original = caseDir(scenario).resolve("original_model_state").toAbsolutePath();
         Path meta = vsumState.resolve("vsum");
         EnsureTestDirectoryStructureUtils.ensureDirectoryExistsAndClear(vsumState);
@@ -137,6 +164,41 @@ final class Scenarios {
         VitruviusModelsMapUtils.createModelsModelsFile(vsumState);
         UuidUtils.writeUuidFileFromModelDirectory(vsumState, meta.resolve("uuid.uuid"));
         CopyCorrespondencesUtils.copyAndAdjustCorrespondenceFile(original, meta);
+        return vsumState;
+    }
+
+    /** The snapshot of scenario {@code before} after the step's changes were committed and propagated. */
+    private static Path prepareAfterChange(String before, String step, String suffix, Path vsumState) throws Exception {
+        registerPackages();
+        Path pre = prepare(before, suffix + "-pre" + step);
+        Path export = Path.of("target", "snapshot-" + before + "+" + step + "-" + suffix).toAbsolutePath();
+        EnsureTestDirectoryStructureUtils.ensureDirectoryExistsAndClear(export);
+        uncertaintree.vsum.execution.VitruvTestViewDefinition def =
+                new uncertaintree.vsum.execution.VitruvTestViewDefinition(pre, cps(before), rootTypes(before));
+        try (uncertaintree.vsum.execution.VsumViewSession session = new uncertaintree.vsum.execution.CopyingVitruvViewProvider(
+                new uncertaintree.utils.VsumUtils(), new uncertaintree.vsum.execution.IdBasedVsumObjectResolver()).checkoutIsolated(def)) {
+            for (Mode2Engine.AttributeChange c : change(step)) {
+                org.eclipse.emf.ecore.EObject o = session.resolve(c.element);
+                org.eclipse.emf.ecore.EAttribute a = (org.eclipse.emf.ecore.EAttribute) o.eClass().getEStructuralFeature(c.attribute);
+                o.eSet(a, org.eclipse.emf.ecore.util.EcoreUtil.createFromString(a.getEAttributeType(), c.value));
+            }
+            session.commit();
+            Path dir = session.getConcreteViewDirectory();
+            try (var files = Files.list(dir)) {
+                for (Path f : files.filter(Files::isRegularFile).filter(x -> !x.getFileName().toString().endsWith(".marker_vitruv")).toList()) {
+                    Files.copy(f, export.resolve(f.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+            String correspondences = Files.readString(dir.resolve("vsum").resolve("correspondences.correspondence"));
+            Files.writeString(export.resolve("correspondences.correspondence"), correspondences.replace("href=\"../", "href=\""));
+        }
+        Path meta = vsumState.resolve("vsum");
+        EnsureTestDirectoryStructureUtils.ensureDirectoryExistsAndClear(vsumState);
+        EnsureTestDirectoryStructureUtils.copyOriginalStateToVsumRoot(export, vsumState);
+        VitruviusModelsMapUtils.createModelsModelsFile(vsumState);
+        UuidUtils.writeUuidFileFromModelDirectory(vsumState, meta.resolve("uuid.uuid"));
+        CopyCorrespondencesUtils.copyAndAdjustCorrespondenceFile(export, meta);
+        System.out.println("[scenario] " + before + "+" + step + ": snapshot after the committed change " + step);
         return vsumState;
     }
 
