@@ -52,6 +52,8 @@
         <mode2.bounds>search</mode2.bounds>
         <!-- G3 width scenarios (comma-separated, e.g. W-CPS1-50-50,W-CPS1C-10-10-5-5); empty = G3 tests skipped -->
         <mode2.g3></mode2.g3>
+        <!-- "consistent": the CPS-1 family runs on the snapshot with the CAD parameters the CPRs derive (src/test/resources/cps1f); empty = pre-study snapshots -->
+        <mode2.snapshots></mode2.snapshots>
         <!-- Diagnosis: Knarr prints a stack trace for every float/double-to-integer truncation of an expression containing this text; empty = off -->
         <knarr.traceConvert></knarr.traceConvert>
         <!-- uncertaintree/mode2/realization/: the engine's branches on structural decision variables (existence, choices; docs/mode2-concepts.md entry 13) -->
@@ -216,6 +218,7 @@
                         <mode2.dumpQueries>${mode2.dumpQueries}</mode2.dumpQueries>
                         <mode2.bounds>${mode2.bounds}</mode2.bounds>
                         <mode2.g3>${mode2.g3}</mode2.g3>
+                        <mode2.snapshots>${mode2.snapshots}</mode2.snapshots>
                         <knarr.traceConvert>${knarr.traceConvert}</knarr.traceConvert>
                     </systemPropertyVariables>
                     <redirectTestOutputToFile>true</redirectTestOutputToFile>

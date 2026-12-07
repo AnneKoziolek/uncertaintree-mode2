@@ -121,6 +121,12 @@ final class Scenarios {
         EnsureTestDirectoryStructureUtils.ensureDirectoryExistsAndClear(vsumState);
         EnsureTestDirectoryStructureUtils.copyOriginalStateToVsumRoot(original, vsumState);
         String base = base(scenario);
+        Path consistentCad = Path.of("src/test/resources/" + caseDir(scenario).getFileName() + "f/original_model_state/brake_disc_and_caliper.cad");
+        if ("consistent".equals(System.getProperty("mode2.snapshots", "")) && Files.exists(consistentCad)) {
+            // The scenario's CAD model with the parameters the CPRs derive (src/test/resources/cps1f/README.md).
+            Files.copy(consistentCad, vsumState.resolve("brake_disc_and_caliper.cad"), StandardCopyOption.REPLACE_EXISTING);
+            System.out.println("[scenario] " + scenario + ": snapshot consistent with respect to the CPRs (" + consistentCad.getParent().getParent().getFileName() + ")");
+        }
         if (DERIVED_FROM_CPS1.contains(base)) { // own annotations on CPS1's models
             Path annotations = Path.of("src/test/resources/" + base.toLowerCase() + "/uncertainties.uncertainty");
             Files.copy(annotations, vsumState.resolve("uncertainties.uncertainty"), StandardCopyOption.REPLACE_EXISTING);
