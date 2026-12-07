@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 /**
- * Warm worker over HTTP: scenario A sent twice (cold, then warm); checks the regions and
+ * Warm worker over HTTP: scenario CPS-1 sent twice (cold, then warm); checks the regions and
  * reports the latency a demonstrator would see.
  */
 public class Mode2WorkerITCase {
@@ -34,7 +34,7 @@ public class Mode2WorkerITCase {
 
             Mode2Worker.Request req = new Mode2Worker.Request();
             req.scenario = "A-worker";
-            req.vsumState = Scenarios.prepare("A", "worker").toString();
+            req.vsumState = Scenarios.prepare("CPS1", "worker").toString();
             req.oclFile = Scenarios.oclFile().toString();
             req.cps = List.of("mir.reactions.cad2brakesystem.Cad2brakesystemChangePropagationSpecification",
                     "mir.reactions.brakesystem2cad.Brakesystem2cadChangePropagationSpecification");

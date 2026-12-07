@@ -44,19 +44,19 @@ class Mode1BaselineTest {
     }
 
     @Test
-    void scenarioA() throws Exception {
-        baseline("A");
+    void scenarioCps1() throws Exception {
+        baseline("CPS1");
     }
 
     @Test
-    void scenarioB() throws Exception {
-        baseline("B");
+    void scenarioCps1c() throws Exception {
+        baseline("CPS1C");
     }
 
-    /** Scenario C: UncertainTreeDev's CPS3 (1008 states, grouped real-valued caliper shift). */
+    /** Scenario CPS-3: UncertainTreeDev's CPS3 (1008 states, grouped real-valued caliper shift). */
     @Test
-    void scenarioC() throws Exception {
-        baseline("C");
+    void scenarioCps3() throws Exception {
+        baseline("CPS3");
     }
 
     /** CPU time of this JVM (all threads); Mode 1 runs the CPRs and the OCL CLI in-process. */

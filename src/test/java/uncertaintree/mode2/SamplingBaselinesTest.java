@@ -40,7 +40,7 @@ import uncertaintree.vsum.execution.VsumStateExecutor;
  * (sample until a full sample contains no bad point). Requirements merged into "all constraints
  * hold".</li>
  * <li>{@code random}: N uniform samples over the domain; the boundary is estimated per value of
- * the integer variables (scenario C: the caliper shift per diameter).</li>
+ * the integer variables (scenario CPS-3: the caliper shift per diameter).</li>
  * </ul>
  *
  * Run: {@code -Dtest=SamplingBaselinesTest -Dmode2.sampling=C} (or A); writes
@@ -58,8 +58,8 @@ class SamplingBaselinesTest {
     /** Domain and value mapping of a scenario (from its annotations; see Scenarios and concept 11). */
     static List<Dim> dims(String scenario) {
         return switch (scenario) {
-            case "A" -> List.of(new Dim("d", 325, 337, true));
-            case "C" -> List.of(new Dim("d", 328, 335, true), new Dim("c", 164, 169, true),
+            case "CPS1" -> List.of(new Dim("d", 325, 337, true));
+            case "CPS3" -> List.of(new Dim("d", 328, 335, true), new Dim("c", 164, 169, true),
                     new Dim("shift", -5, 5, false));
             default -> throw new IllegalArgumentException(scenario);
         };
@@ -68,7 +68,7 @@ class SamplingBaselinesTest {
     static Map<String, Object> attributeValues(String scenario, double[] p) {
         Map<String, Object> v = new LinkedHashMap<>();
         v.put(DISC + "#diameterInMM", (int) Math.round(p[0]));
-        if ("C".equals(scenario)) {
+        if ("CPS3".equals(scenario)) {
             v.put(DISC + "#centeringDiameterInMM", (int) Math.round(p[1]));
             double[] nominal = {165, 175, 165, 175}; // bridge block x coordinates (concept 11)
             for (int i = 0; i < 4; i++) {

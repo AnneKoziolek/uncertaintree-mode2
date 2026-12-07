@@ -22,8 +22,11 @@ import uncertaintree.mode2.cps1util.VitruviusModelsMapUtils;
 
 /**
  * Scenarios on UncertainTree's brake example, shared by the Mode-1 baseline and Mode 2.
- * A = CPS1 (diameter); B = CPS1's model state plus a centering-diameter annotation
- * (src/test/resources/scenarioB). These are the inputs Mode 1 takes; nothing else.
+ * CPS1 to CPS8 are the scenarios of the UncertainTree pre-study (CPS-1 to CPS-8). Derived from CPS1:
+ * CPS1C = CPS1's model state plus a centering-diameter annotation (src/test/resources/cps1c),
+ * CPS1R = CPS1 plus a radius annotation (dependency check, src/test/resources/cps1r).
+ * Until 2026-12-07 the ids were A (CPS1), B (CPS1C), C (CPS3) and D (CPS1R).
+ * These are the inputs Mode 1 takes; nothing else.
  */
 final class Scenarios {
     static final Path CPS1 = Path.of("src/test/resources/cps1");
@@ -67,27 +70,29 @@ final class Scenarios {
         pkgReg.put(SimuLinkPackage.eNS_URI, SimuLinkPackage.eINSTANCE);
     }
 
-    static final Path CPS3 = Path.of("src/test/resources/cps3");
-
     static Path oclFile() {
         return CPS1.resolve("overlapping.ocl").toAbsolutePath();
     }
 
-    /** Base scenario of an id: "A", "B", "C", "D", or the base of a width scenario W-&lt;base&gt;-... */
+    /** Base scenario of an id: "CPS1", "CPS1C", "CPS3", "CPS1R", or the base of a width scenario W-&lt;base&gt;-... */
     static String base(String scenario) {
         return scenario.startsWith("W-") ? scenario.split("-")[1] : scenario;
     }
 
+    /** Scenarios that take CPS1's model state and constraints with their own annotations. */
+    static final List<String> DERIVED_FROM_CPS1 = List.of("CPS1C", "CPS1R");
+
     /**
-     * Model state and constraints of a scenario: C = UncertainTreeDev's CPS3 (caliper bridge
-     * block on the plate CAD model, grouped real-valued x offset, own constraint); all others CPS1.
+     * Model state and constraints of a scenario: the folder of its base id, e.g. cps3 for CPS3
+     * (caliper bridge block on the plate CAD model, grouped real-valued x offset, own constraint).
+     * CPS1C and CPS1R use CPS1's.
      */
     static Path caseDir(String scenario) {
         String b = base(scenario);
-        if (b.startsWith("CPS")) { // pre-study scenarios copied from UncertainTreeDev (experiment C)
-            return Path.of("src/test/resources/" + b.toLowerCase());
+        if (DERIVED_FROM_CPS1.contains(b)) {
+            return CPS1;
         }
-        return "C".equals(b) ? CPS3 : CPS1;
+        return Path.of("src/test/resources/" + b.toLowerCase()); // copied from UncertainTreeDev
     }
 
     /**
@@ -108,7 +113,7 @@ final class Scenarios {
         return caseDir(scenario).resolve("overlapping.ocl").toAbsolutePath();
     }
 
-    /** Prepares the nominal VSUM folder of a scenario ("A" or "B") under target/, like CPS1's setup. */
+    /** Prepares the nominal VSUM folder of a scenario under target/, like CPS1's setup. */
     static Path prepare(String scenario, String suffix) throws Exception {
         Path vsumState = Path.of("target", "scenario" + scenario + "-" + suffix).toAbsolutePath();
         Path original = caseDir(scenario).resolve("original_model_state").toAbsolutePath();
@@ -116,8 +121,8 @@ final class Scenarios {
         EnsureTestDirectoryStructureUtils.ensureDirectoryExistsAndClear(vsumState);
         EnsureTestDirectoryStructureUtils.copyOriginalStateToVsumRoot(original, vsumState);
         String base = base(scenario);
-        Path annotations = Path.of("src/test/resources/scenario" + base + "/uncertainties.uncertainty");
-        if (!"A".equals(base) && Files.exists(annotations)) { // B, D: own annotations on CPS1's models
+        if (DERIVED_FROM_CPS1.contains(base)) { // own annotations on CPS1's models
+            Path annotations = Path.of("src/test/resources/" + base.toLowerCase() + "/uncertainties.uncertainty");
             Files.copy(annotations, vsumState.resolve("uncertainties.uncertainty"), StandardCopyOption.REPLACE_EXISTING);
         }
         if (scenario.startsWith("W-")) {
@@ -130,9 +135,9 @@ final class Scenarios {
     }
 
     /**
-     * G3 width scenarios: {@code W-<A|B>-<min>-<max>[-<min2>-<max2>]} takes the annotations of
+     * G3 width scenarios: {@code W-<CPS1|CPS1C>-<min>-<max>[-<min2>-<max2>]} takes the annotations of
      * A or B and sets the offsets below and above the nominal value of the first (and second)
-     * ParameterizedDiscreteRange, e.g. W-A-50-50 = diameter 280..380 (101 states).
+     * ParameterizedDiscreteRange, e.g. W-CPS1-50-50 = diameter 280..380 (101 states).
      */
     static void widen(Path annotations, String scenario) throws java.io.IOException {
         String[] p = scenario.split("-");

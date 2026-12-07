@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Scenario B (Mode 2, 2026-11-08): CPS1's model state with a second, genuine int
+<!-- Scenario CPS-1C (Mode 2, 2026-11-08): CPS1's model state with a second, genuine int
      dimension. The first entry is CPS1's; the second follows the centering-diameter
      annotation of UncertainTreeDev's brakeDiscTwoUncertaintiesTest (2/3 around nominal). -->
 <uncertainty:UncertaintyAnnotationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uncertainty="http://vitruv.tools/uncertainty/model">

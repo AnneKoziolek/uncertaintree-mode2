@@ -12,7 +12,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
- * Mode 2 through the generic {@link Mode2Engine} on scenarios A and B, compared point by
+ * Mode 2 through the generic {@link Mode2Engine} on scenarios CPS-1 and CPS-1C, compared point by
  * point with the real Mode 1 (target/mode1-baseline-*.json from Mode1BaselineTest, which
  * runs first in the plain JVM). The test knows only Mode 1's inputs.
  */
@@ -25,8 +25,8 @@ public class Mode2EngineITCase {
     }
 
     @Test
-    void scenarioA() throws Exception {
-        Mode2Result r = run("A");
+    void scenarioCps1() throws Exception {
+        Mode2Result r = run("CPS1");
         // every solver query has a role, and the roles add up to the total
         long byRole = r.stats.solverRoles.values().stream().mapToLong(m -> m.get("queries")).sum();
         Assertions.assertEquals(r.stats.solverQueries, byRole, r.stats.solverRoles.toString());
@@ -40,8 +40,8 @@ public class Mode2EngineITCase {
     }
 
     @Test
-    void scenarioB() throws Exception {
-        run("B");
+    void scenarioCps1c() throws Exception {
+        run("CPS1C");
     }
 
     /**
@@ -51,10 +51,10 @@ public class Mode2EngineITCase {
      * (the implication's conclusion is now true); the caliper check still splits at 330.
      */
     @Test
-    void scenarioAWithIncomingChange() throws Exception {
+    void scenarioCps1WithIncomingChange() throws Exception {
         Mode2Engine.Config c = new Mode2Engine.Config();
         c.scenario = "A+ventilated=false";
-        c.vsumState = Scenarios.prepare("A", "incoming");
+        c.vsumState = Scenarios.prepare("CPS1", "incoming");
         c.cps = Scenarios.cps();
         c.rootTypes = Scenarios.ROOT_TYPES;
         c.oclFile = Scenarios.oclFile();
@@ -62,7 +62,7 @@ public class Mode2EngineITCase {
         c.incomingChanges.add(new Mode2Engine.AttributeChange(
                 "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc", "ventilated", "false"));
         Mode2Result r = new Mode2Engine(c).analyze();
-        JSON.writeValue(Path.of("target", "mode2-result-A-incoming.json").toFile(), r);
+        JSON.writeValue(Path.of("target", "mode2-result-CPS1-incoming.json").toFile(), r);
         for (Mode2Result.Region g : r.regions) {
             System.out.println("[mode2-result] incoming: " + g.extentType + " " + g.intervals.values().stream()
                     .map(iv -> "[" + iv[0] + ", " + iv[1] + "]").toList() + " " + g.verdicts);
@@ -84,22 +84,22 @@ public class Mode2EngineITCase {
     }
 
     /**
-     * Dependency check (concepts 14): scenario D also annotates the CAD cylinder radius, which
+     * Dependency check (concepts 14): scenario CPS-1R also annotates the CAD cylinder radius, which
      * brakesystem2cad computes from the diameter. The radius (EFloat, not symbolic) must be
      * reported as derived from the diameter's variable, the diameter as independent; the regions
-     * are those of scenario A, since the radius annotation is kept nominal and overwritten.
+     * are those of scenario CPS-1, since the radius annotation is kept nominal and overwritten.
      */
     @Test
     void dependentAnnotationIsDetected() throws Exception {
         Mode2Engine.Config c = new Mode2Engine.Config();
-        c.scenario = "D";
-        c.vsumState = Scenarios.prepare("D", "mode2");
+        c.scenario = "CPS1R";
+        c.vsumState = Scenarios.prepare("CPS1R", "mode2");
         c.cps = Scenarios.cps();
         c.rootTypes = Scenarios.ROOT_TYPES;
         c.oclFile = Scenarios.oclFile();
         c.solverPort = Integer.getInteger("mode2.solverPort", 9411) + 7;
         Mode2Result r = new Mode2Engine(c).analyze();
-        JSON.writeValue(Path.of("target", "mode2-result-D.json").toFile(), r);
+        JSON.writeValue(Path.of("target", "mode2-result-CPS1R.json").toFile(), r);
         String d = r.sources.get(0).variable;
         Map<String, Mode2Result.AnnotationCheck> byAttr = new java.util.HashMap<>();
         for (Mode2Result.AnnotationCheck a : r.annotationChecks) {
@@ -126,7 +126,7 @@ public class Mode2EngineITCase {
     void incomingChangeResolvesTheUncertainty() throws Exception {
         Mode2Engine.Config c = new Mode2Engine.Config();
         c.scenario = "A+diameter=333";
-        c.vsumState = Scenarios.prepare("A", "resolve");
+        c.vsumState = Scenarios.prepare("CPS1", "resolve");
         c.cps = Scenarios.cps();
         c.rootTypes = Scenarios.ROOT_TYPES;
         c.oclFile = Scenarios.oclFile();
@@ -134,7 +134,7 @@ public class Mode2EngineITCase {
         c.incomingChanges.add(new Mode2Engine.AttributeChange(
                 "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc", "diameterInMM", "333"));
         Mode2Result r = new Mode2Engine(c).analyze();
-        JSON.writeValue(Path.of("target", "mode2-result-A-resolve.json").toFile(), r);
+        JSON.writeValue(Path.of("target", "mode2-result-CPS1-resolve.json").toFile(), r);
         for (Mode2Result.AnnotationCheck a : r.annotationChecks) {
             System.out.println("[mode2-result] resolve annotation " + a.uncertainty + ": " + a.status + " " + a.paths);
         }
@@ -149,7 +149,7 @@ public class Mode2EngineITCase {
     }
 
     /**
-     * Scenario C (UncertainTreeDev's CPS3): disc diameter and centering diameter (int) and one
+     * Scenario CPS-3 (UncertainTreeDev's CPS3): disc diameter and centering diameter (int) and one
      * annotation that shifts the x coordinate of the four caliper bridge-block points together
      * (real, ±5.0). Constraint: every bridge coordinate x >= diameter / 2. Expected: the exact
      * boundary shift >= d/2 - 165 per diameter value, closed on the consistent side; every one of
@@ -158,17 +158,17 @@ public class Mode2EngineITCase {
      */
     @Test
     @SuppressWarnings("unchecked")
-    void scenarioC() throws Exception {
+    void scenarioCps3() throws Exception {
         Mode2Engine.Config c = new Mode2Engine.Config();
-        c.scenario = "C";
-        c.vsumState = Scenarios.prepare("C", "mode2");
+        c.scenario = "CPS3";
+        c.vsumState = Scenarios.prepare("CPS3", "mode2");
         c.cps = Scenarios.cps();
         c.rootTypes = Scenarios.ROOT_TYPES;
-        c.oclFile = Scenarios.oclFile("C");
+        c.oclFile = Scenarios.oclFile("CPS3");
         c.solverPort = Integer.getInteger("mode2.solverPort", 9411) + 9;
         Mode2Engine engine = new Mode2Engine(c);
         Mode2Result r = engine.analyze();
-        JSON.writeValue(Path.of("target", "mode2-result-C.json").toFile(), r);
+        JSON.writeValue(Path.of("target", "mode2-result-CPS3.json").toFile(), r);
         r.sources.forEach(s -> System.out.println("[mode2-result] C source " + s.variable + " " + s.type
                 + (s.offset ? " shift of " + s.members : "") + " [" + (s.minReal != null ? s.minReal : s.min) + ", "
                 + (s.maxReal != null ? s.maxReal : s.max) + "]"));
@@ -205,7 +205,7 @@ public class Mode2EngineITCase {
         }
 
         // Every Mode-1 grid point in exactly one region (decided from the reported extent).
-        Map<String, Object> baseline = JSON.readValue(Scenarios.baselineFile("C").toFile(), Map.class);
+        Map<String, Object> baseline = JSON.readValue(Scenarios.baselineFile("CPS3").toFile(), Map.class);
         List<Map<String, Object>> rows = (List<Map<String, Object>>) baseline.get("rows");
         Assertions.assertEquals(1008, rows.size());
         int checks = 0;
@@ -235,16 +235,16 @@ public class Mode2EngineITCase {
         }
     }
 
-    /** Diagnosis (2026-11-09): scenario C with a non-integral first shift; run with -Dit.test=...#probeNonIntegralShift. */
+    /** Diagnosis (2026-11-09): scenario CPS-3 with a non-integral first shift; run with -Dit.test=...#probeNonIntegralShift. */
     @Test
     @org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "mode2.probe", matches = "true")
     void probeNonIntegralShift() throws Exception {
         Mode2Engine.Config c = new Mode2Engine.Config();
         c.scenario = "C-probe";
-        c.vsumState = Scenarios.prepare("C", "probe");
+        c.vsumState = Scenarios.prepare("CPS3", "probe");
         c.cps = Scenarios.cps();
         c.rootTypes = Scenarios.ROOT_TYPES;
-        c.oclFile = Scenarios.oclFile("C");
+        c.oclFile = Scenarios.oclFile("CPS3");
         c.solverPort = Integer.getInteger("mode2.solverPort", 9411) + 10;
         c.maxPaths = 1;
         c.firstInput = new java.util.LinkedHashMap<>();
@@ -252,7 +252,7 @@ public class Mode2EngineITCase {
         c.firstInput.put("BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM", 165);
         c.firstInput.put("BrakeCaliperBridgeElementPositionUncertainty_shift", -0.25);
         Mode2Result r = new Mode2Engine(c).analyze();
-        JSON.writeValue(Path.of("target", "mode2-result-C-probe.json").toFile(), r);
+        JSON.writeValue(Path.of("target", "mode2-result-CPS3-probe.json").toFile(), r);
         for (Mode2Result.Region g : r.regions) {
             System.out.println("[mode2-probe] region " + g.verdicts + " repr " + g.representative);
             g.pathCondition.forEach(pcs -> System.out.println("[mode2-probe]   " + pcs));

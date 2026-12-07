@@ -37,7 +37,7 @@ public class AblationITCase {
     void ablation() throws Exception {
         Scenarios.registerPackages();
         String name = System.getProperty("mode2.ablation");
-        List<String> scenarios = List.of(System.getProperty("mode2.ablation.scenarios", "A,C").split(","));
+        List<String> scenarios = List.of(System.getProperty("mode2.ablation.scenarios", "CPS1,CPS3").split(","));
         List<Map<String, Object>> rows = new java.util.ArrayList<>();
         for (String s : scenarios) {
             Map<Integer, Mode2Result.PointRegion> classified = new java.util.HashMap<>();
