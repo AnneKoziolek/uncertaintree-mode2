@@ -819,7 +819,13 @@ public final class Mode2Analysis {
                     af.attribute = a.getName();
                     af.expression = Exprs.brief(e, 8);
                     list.add(af);
-                    whole.put(element + "#" + a.getName(), e);
+                    String stable;
+                    try { // a handle that names the element also without an id (derived annotations)
+                        stable = PathHandles.create(o, backend::handle);
+                    } catch (RuntimeException noHandle) {
+                        stable = element;
+                    }
+                    whole.put(stable + "#" + a.getName(), e);
                 }
             }
         }

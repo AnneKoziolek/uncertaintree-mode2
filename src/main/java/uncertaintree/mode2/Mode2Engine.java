@@ -163,7 +163,7 @@ public final class Mode2Engine implements Mode2Backend {
 
             @Override
             public EObject resolveInVsum(String handle) {
-                return session.resolveInVsum(handle);
+                return PathHandles.resolve(handle, session::resolveInVsum);
             }
 
             @Override
