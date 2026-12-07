@@ -110,6 +110,16 @@ Anne asked why the tags cannot be set when a CPR is triggered. The point is wher
 
 **Diagnosis (designed, not implemented).** If the bootstrap round trip on X yields Y = f(d) with an f that varies on the domain, but a realization of d leaves Y untagged, Mode 2 reports "no CPR restores Y = f(d) after a change of d", a finding for the CPR developers.
 
+## A case in the brake case: the catalogue (CPS-1K, checked in the Reactions on 2026-12-07)
+
+Of the Reactions in `brakecase-v4`, only `updateDiameter`, `createAndRegisterBrakeDisk` (on insertion of a disc), `brakesystem2cadThickness` and `brakesystem2cadCatalogue` read `diameterInMM`. Changes of d trigger all of them except the insertion, so the CPR P of the kind "triggered by X, reads d, writes Y" does not occur. The mirror case does: `selectBrakeDiskThicknessFromCatalogue` computes thickness = f(d, catalogue), but only a change of d triggers it. No reaction reacts to a change of the catalogue's "Minimum Diameter", "Maximum Diameter" or "Thickness". After such a change, the thickness no longer satisfies the relation, with or without uncertainty. By the criterion above, this is a gap in the CPR set (or the catalogue is meant to be read only when the diameter changes).
+
+**Consequence for derived annotations.** The stored expression of the thickness is piecewise over d. Its path conditions compare d with constants that the CPR read from the catalogue (for example d >= 300 and d <= 339). Those constants are concrete inputs of the derived annotation, and nothing records them as such. If an incoming change Δ edits the catalogue, Mode 2 (in place) sees no CPR run and no tagged read, and reuses the stored pieces, which are stale. Two ways to handle it:
+- Record, per piece, the concrete values the CPR read to produce it (its read set), and invalidate the piece when Δ writes one of them.
+- Tag the values a CPR reads with "concrete" tags that name their element and attribute, so that the path condition mentions `catalogue.entry2.MaximumDiameter` instead of 339. Then a change of the catalogue is a change of a value in the expression. This generalizes the derived annotation from "expression over uncertain inputs" to "expression over uncertain inputs and named model values".
+
+Status: hypothesis from reading the Reactions. Not run. A test: CPS-1K, Δ = "Maximum Diameter of an entry := another value", compared with a full analysis of the changed snapshot.
+
 ## Evaluation plan
 
 CPS-1 with a sequence of changes: annotate d, bootstrap by the round trip, then apply Δ1 "ventilated = false", Δ2 "d's caliper cuboid moves", Δ3 a change that touches no tagged value. For each step compare with a full Mode-2 analysis of the same state (today's engine) and with Mode 1. Measure the executions and the time per step. Then CPS-1T (guarded CPR, piecewise expressions) and E2 on the demonstrator.
