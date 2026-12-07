@@ -58,6 +58,17 @@ After each transaction (the analysed one and, in a running environment, every co
 2. Does the round trip restore the current state for CPS-1, CPS-1T and the demonstrator (E2)?
 3. Do Green's serialized expressions read back in a later JVM, and do they evaluate to the stored values?
 
+## Result of experiment 1 (2026-12-07, `DerivedUncertaintyITCase`, commit after 7ec6cbe)
+
+**In-place tagging without a change does not reach the evaluated models.** Analysis of CPS-1 with the incoming change "ventilated := false" on the current state d = 330, d and the radius written with their unchanged values and their tags (the stored expression d/2):
+- Without the stored path condition, the run recorded **no branch decision** (`pathCondition: []`). The evaluator compared untagged values, although it evaluates the caliper constraint on the radius, which a normal path records as `27225 <= (d/2)*(d/2)`.
+- With the stored path condition, the region [330, 335] and its verdicts equal those of a full analysis with the same change. This holds trivially: the change "ventilated := false" does not touch d, and the region comes only from the stored condition.
+- The CAD parameter `NumericParameter#value` could not be tagged: its handle does not resolve (the element has no id). Handles of derived elements need a resolvable form.
+
+**Cause (hypothesis, consistent with the code, not yet verified by inspecting the tag).** The backend checks out a change-recording view (`CopyingVitruvViewProvider`, `withChangeRecordingTrait`). Writing an equal value is an EMF touch. The view records no change, so the VSUM applies nothing to its own models, and the tag stays in the view. The evaluator reads the models after the commit and sees the untagged values. A tag reaches the VSUM's models only through a change that the VSUM applies, that is, through the realization change as in today's Mode 2.
+
+**Consequence for the design.** Section 3, "current realization, no realization change", does not work with change-recording views. Options: (a) tag in the models the VSUM evaluates, after the commit of the incoming change and before the evaluation, which covers the evaluator but not the CPRs of the change; (b) a VSUM hook that tags values when the VSUM loads the models; (c) keep the realization change, as UncertainTree does (Nathan Hagel, 2026-12-07: UncertainTree assumes that no reaction is history-sensitive, and analyses each change from the previous stable state by checking out a view with the uncertain elements and committing the realization). Under that assumption, the realization change re-derives every value whose CPR the change of the annotated value triggers. It misses values that a CPR triggered by another element computed from the annotated value earlier; those violate the assumption.
+
 ## Evaluation plan
 
 CPS-1 with a sequence of changes: annotate d, bootstrap by the round trip, then apply Δ1 "ventilated = false", Δ2 "d's caliper cuboid moves", Δ3 a change that touches no tagged value. For each step compare with a full Mode-2 analysis of the same state (today's engine) and with Mode 1. Measure the executions and the time per step. Then CPS-1T (guarded CPR, piecewise expressions) and E2 on the demonstrator.

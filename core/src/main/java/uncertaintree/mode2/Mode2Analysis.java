@@ -90,6 +90,15 @@ public final class Mode2Analysis {
          * condition, both also as read-back data (docs/derived-uncertainty.md).
          */
         public boolean derivedAnnotations = false;
+        /**
+         * Derived annotations of an earlier analysis of the current state (with
+         * derivedAnnotations). On a path whose input is the current (nominal) realization, every
+         * source and every derived value is written with its unchanged value and its tag (the
+         * variable, or the stored expression of the nominal region), so no CPR runs for the
+         * realization; only the incoming changes trigger CPRs. The stored path condition of
+         * the nominal region is part of the path condition (docs/derived-uncertainty.md, 3).
+         */
+        public Mode2Result derivedFrom;
     }
 
     /** Default bound on the number of concrete executions (two real sources on the brake demonstrator need 41). */
@@ -653,7 +662,8 @@ public final class Mode2Analysis {
                 }
                 any = element;
                 Number v = input.get(src.label);
-                if (v.doubleValue() == src.nominalReal && !config.representatives.writeNominalValues()) {
+                if (v.doubleValue() == src.nominalReal && !config.representatives.writeNominalValues()
+                        && !inPlace(input)) {
                     // EMF touch: no change, no propagation. Leave the value and record x == nominal.
                     fixed.add(new BinaryOperation(Operator.EQ, var(src), constant(src, v)));
                     continue;
@@ -678,6 +688,9 @@ public final class Mode2Analysis {
                             : (Object) Tainter.setTag(value, tag));
                 }
             }
+            if (inPlace(input)) {
+                tagDerivedInPlace(session, fixed);
+            }
             apply(session, config.incomingChanges);
             session.commit();
             phase("path.setAndCommit", tc);
@@ -700,6 +713,69 @@ public final class Mode2Analysis {
         p.millis = (System.nanoTime() - t0) / 1_000_000;
         phase("path.total", t0);
         return p;
+    }
+
+    /** True if this path realizes the current state in place, from stored derived annotations. */
+    private boolean inPlace(Map<String, Number> input) {
+        return config.derivedFrom != null && config.derivedFrom.nominal != null
+                && config.derivedFrom.nominal.region >= 0 && sameValues(input, nominalInput());
+    }
+
+    private static boolean sameValues(Map<String, Number> a, Map<String, Number> b) {
+        if (!a.keySet().equals(b.keySet())) {
+            return false;
+        }
+        for (Map.Entry<String, Number> e : a.entrySet()) {
+            if (e.getValue().doubleValue() != b.get(e.getKey()).doubleValue()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Writes every derived value of the stored nominal region with its current value and its
+     * stored expression as tag (an EMF touch: no change, no CPR), and adds the region's stored
+     * path condition to the path condition.
+     */
+    private void tagDerivedInPlace(Mode2Backend.Session session, List<Expression> fixed) {
+        int region = config.derivedFrom.nominal.region;
+        for (String b : config.derivedFrom.regions.get(region).pathConditionData) {
+            fixed.add(Exprs.read(b));
+        }
+        int tagged = 0;
+        for (Mode2Result.DerivedAnnotation d : config.derivedFrom.derived) {
+            for (Mode2Result.DerivedPiece piece : d.pieces) {
+                if (piece.region != region + 1 || piece.expressionData == null) {
+                    continue;
+                }
+                EObject target = resolveAlive(session, d.element);
+                EStructuralFeature f = target == null ? null : target.eClass().getEStructuralFeature(d.attribute);
+                if (f == null) {
+                    System.out.println("[mode2] derived annotation not found: " + d.element + "#" + d.attribute);
+                    continue;
+                }
+                Tag tag = Tag.of(Exprs.read(piece.expressionData));
+                Object v = target.eGet(f);
+                Object tv;
+                if (v instanceof Integer i) {
+                    tv = Tainter.setTag(i.intValue(), tag);
+                } else if (v instanceof Float x) {
+                    tv = Tainter.setTag(x.floatValue(), tag);
+                } else if (v instanceof Double x) {
+                    tv = Tainter.setTag(x.doubleValue(), tag);
+                } else if (v instanceof Long x) {
+                    tv = Tainter.setTag(x.longValue(), tag);
+                } else {
+                    System.out.println("[mode2] derived annotation of unsupported type: " + d.element + "#" + d.attribute);
+                    continue;
+                }
+                target.eSet(f, tv);
+                tagged++;
+            }
+        }
+        System.out.println("[mode2] in place: " + tagged + " derived values tagged, "
+                + config.derivedFrom.regions.get(region).pathConditionData.size() + " stored branch decisions");
     }
 
     /** Attributes whose current value carries a symbolic expression (dependence on an uncertain variable). */
