@@ -1,0 +1,71 @@
+# Derived uncertainty: stored expressions on derived values (design, branch `derived-uncertainty`)
+
+Started 2026-12-07 by Claude (Claude Code, model Opus 5.5) on Anne's request, after her discussion with Nathan Hagel. Idea and conditions: stack repository, `docs/paper-ideas.md`, section "symbolic annotations on derived values, for incremental Mode 2". This note is the design for the implementation. Status: design, nothing implemented.
+
+## Problem
+
+Mode 2 tags only the annotated attributes. Values that earlier transactions derived from them are stored in other models as plain numbers. In CPS-1 the CAD model stores the radius 165 for d = 330, with no link to d. Today Mode 2 therefore realizes every path by a change. It sets d to a representative that differs from the nominal value, so that the CPRs recompute the derived values from the tagged d. This has three consequences:
+- the representatives must differ from the nominal values (`Mode2Analysis.runPath`, "EMF touch: no change, no propagation");
+- the nominal state needs its own check (fixpoint check, assumption A6);
+- a derived value that a CPR computed in an earlier, unrelated transaction stays untagged unless the realization change happens to trigger that CPR again.
+
+## Design
+
+### 1. Derived annotations
+
+A derived annotation belongs to one attribute of one model element (handle as in `Mode2Backend.handle`). It lists the source annotations and, per region of the analysis that produced it:
+- the path condition of the region (a Green expression over the symbolic inputs),
+- the expression of the attribute on that region (a Green expression over the symbolic inputs).
+
+The pieces come from the analysis as it runs today. After each path, `affected()` lists every attribute whose value carries a tag, with its expression. The current code truncates the expression (`Exprs.brief(e, 8)`). The derived annotation keeps the whole expression.
+
+**Storage.** For the prototype, a JSON sidecar next to the models (`derived-uncertainty.json`). Each expression is stored twice: serialized with Green's `Externalizable` form, in base64, to be read back, and as `Exprs.prefix` text for people and the Python checkers. The prefix text cannot be read back, because it drops the types of constants and the parameters of bit-vector operations. Where the annotations finally live (UncertainTree's uncertainty metamodel, the reporting metamodel, UnCertaGator's propagated annotations) is for Anne and Nathan to decide.
+
+### 2. Bootstrap: a new annotation on a formerly concrete value x
+
+The derived values of x are untagged, and nothing says which path the current value of x takes. One execution with a tagged x has to end in the current state. The **round trip** does this in one transaction:
+1. set x to a value v that differs from its current value c (a real change, so the CPRs run);
+2. set x back to c, tagged with its symbolic input (again a real change, so the CPRs run again and recompute the derived values from the tagged x);
+3. commit, evaluate, and record the path condition and the tagged attributes.
+
+The result is the region of the current value and the expressions of its derived values, computed like every other region. Comparing the end state with the stored current state checks the fixpoint: if a value differs, a CPR depends on history (A5 or A6), and Mode 2 reports it as the fixpoint check does today. The other regions come from the exploration as today. Their representatives are changes anyway.
+
+Open: whether v can be any value of the domain other than c. A guarded CPR (scenario CPS-1T) takes another branch at v, and its effects must be undone by the second step. If they are not undone (for example an element created at v and not deleted at c), the end state differs from the current one, and the round trip reports it.
+
+### 3. Analysis of a later change Δ
+
+Precondition: derived annotations for the current state, and the current realization lies in one of their regions (checked with one solver query per derived annotation; otherwise the annotation is stale, see 4).
+
+**Current realization, no realization change.** In a fresh checkout, Mode 2 writes every annotated attribute and every derived value again, with its current value and its tag (the variable, or the stored expression of the region of the current realization). The value is equal, so Vitruvius records no change and runs no CPR. Mode 2 then applies Δ and commits. Only the CPRs that Δ triggers run, and they and the evaluator read tagged values. The path condition is the conjunction of the stored path condition of the current region and the recorded branch decisions. No representative and no separate nominal check are needed.
+
+**Reuse.** If this execution records no branch decision and Δ writes no tagged value, then Δ does not interact with the uncertainty. The regions stay as they were, with the verdicts re-evaluated on the new state, which needs no further execution if the evaluator recorded no branch.
+
+**Other realizations.** For a representative r in another region, Mode 2 writes the annotated attributes with r and every derived value with its stored expression evaluated at r, all tagged, then applies Δ and commits. These writes are changes, so Vitruvius runs the CPRs they trigger. The values are consistent, so the CPRs write the same values again. This costs as much as today. The gain is correctness for derived values that an earlier, unrelated transaction computed: they are now set for r as well.
+
+### 4. Invalidation
+
+After each transaction (the analysed one and, in a running environment, every committed one), a derived annotation is stale if its attribute was written with a value that carries no tag or a tag over other inputs (the dependency check classifies this today as "resolved" or "derived"). A stale annotation is replaced by the new expression or removed. If an engineer overwrites a derived value by hand, the value no longer depends on the source, and the annotation is removed.
+
+### 5. Limits
+
+- A value that leaves the tracked world cannot carry an expression, for example a number that the Simulink model stores as text (CPS-6). It stays a limitation, as today.
+- Multi-valued attributes and structure (existence, choice) are not covered by this design. `affected()` skips multi-valued attributes today as well.
+- Assumption A1 (recorded control) still applies.
+
+## Questions to settle by experiment before the main implementation
+
+1. Does writing an equal value with a new tag through `eSet` store the tag in EMF, for generated and dynamic EObjects, while Vitruvius records no change? This decides whether "current realization, no realization change" works. Test: CPS-1, tag d and the radius in place, apply the incoming change "ventilated = false", and check that the recorded path condition equals that of today's region of d = 330.
+2. Does the round trip restore the current state for CPS-1, CPS-1T and the demonstrator (E2)?
+3. Do Green's serialized expressions read back in a later JVM, and do they evaluate to the stored values?
+
+## Evaluation plan
+
+CPS-1 with a sequence of changes: annotate d, bootstrap by the round trip, then apply Δ1 "ventilated = false", Δ2 "d's caliper cuboid moves", Δ3 a change that touches no tagged value. For each step compare with a full Mode-2 analysis of the same state (today's engine) and with Mode 1. Measure the executions and the time per step. Then CPS-1T (guarded CPR, piecewise expressions) and E2 on the demonstrator.
+
+## Implementation steps
+
+1. `Exprs`: serialize and read Green expressions (base64 of the `Externalizable` form), unit test.
+2. `Mode2Result`: derived annotations (element, attribute, sources, pieces with path condition and expression), filled from the paths that `affected()` already scans, with whole expressions.
+3. Experiment 1 above, as an integration test on CPS-1.
+4. `Mode2Analysis`: options `bootstrap` (round trip) and `derived` (read derived annotations, tag in place, analyse Δ), the reuse rule, invalidation.
+5. Experiments 2 and 3, then the evaluation plan.
