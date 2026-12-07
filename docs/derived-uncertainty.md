@@ -120,6 +120,22 @@ Of the Reactions in `brakecase-v4`, only `updateDiameter`, `createAndRegisterBra
 
 Status: hypothesis from reading the Reactions. Not run. A test: CPS-1K, Δ = "Maximum Diameter of an entry := another value", compared with a full analysis of the changed snapshot.
 
+## Anne's voice memo (2026-12-07): state of the code and further cases
+
+**Do we diff the result models and store the difference as new annotations?** No, not in Mode 1 and not in Mode 2 on `main` or `vitruv4-migration`.
+- Mode 2 finds affected values from the tags, without a diff: per region, every attribute with a symbolic value and its expression (`Region.affected`, depth-limited), plus elements added or removed against the nominal state (`elementsAdded`, `elementsRemoved`) and the elements that vary between regions. All of it goes into the result JSON only.
+- UncertainTree's Mode 1 (`VSUMStateExplorer`) and the reporting metamodel (`unifiedReporting.ecore`: `ModelState`, `UncertaintyResolution`, `EffectiveValue`) report verdicts per realized state. Nothing writes an `Uncertainty` back into the uncertainty model.
+- The branch `derived-uncertainty` stores derived annotations with whole expressions (option `derivedAnnotations`) and reads them back (`derivedFrom`). They are still in the result JSON, not yet in the uncertainty model.
+- The examples with two CPRs (CPS-1T, the chain on the demonstrator, experiment H) work within one transaction: the first CPR writes a tagged value, the second reads it. They do not need stored annotations.
+
+**Can we handle interaction of uncertainties?** Joint effects, yes: several sources are explored together, and the path conditions relate them. CPS-3: 3 sources, 2 regions with predicate extents, 5 decisions over more than one variable. CPS-4: 2 sources, 6 regions, all predicate extents. Demonstrator, two real sources together (`mode2-combined`): 41 regions, 1270 decisions over both variables. A derived annotation may depend on several sources (`sources`). Dependencies between annotations themselves (one uncertainty restricting the domain of another) are not supported: `uncertainty.ecore` has no reference between `Uncertainty` instances and no joint domain (`docs/paper-ideas.md` of the stack, TOSEM idea).
+
+**Further cases from the memo.**
+- A change that brings an uncertain value into a new derivation, for example a wheel added in a high-level model that uses a catalogue disc whose thickness is annotated, and a CPR that generates the CAD model from it. This is trigger 1: the CPR reads the tagged thickness, and the CAD value gets a derived annotation.
+- Correctness assumption on the CPR set: there is an underlying relation (as in Kramer's mapping languages), and every CPR that touches its elements re-establishes it. This is the condition under which the CPR gap above does not occur.
+- A changed annotation: delete the derived annotations whose `sources` contain it and recompute them. If CPRs go both ways (d to the CAD parameter and back), the round trip shows up as status "rewritten" with `identityOnDomain` for d (CPS-1R); the derived annotation still points from the annotated value to the derived one.
+- A deleted annotation: remove the derived annotations that mention only it. Where a derived annotation also mentions another source (interaction), recompute it with the deleted one concrete.
+
 ## Evaluation plan
 
 CPS-1 with a sequence of changes: annotate d, bootstrap by the round trip, then apply Δ1 "ventilated = false", Δ2 "d's caliper cuboid moves", Δ3 a change that touches no tagged value. For each step compare with a full Mode-2 analysis of the same state (today's engine) and with Mode 1. Measure the executions and the time per step. Then CPS-1T (guarded CPR, piecewise expressions) and E2 on the demonstrator.
