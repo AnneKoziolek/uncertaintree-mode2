@@ -86,6 +86,6 @@ References: `main` a2e7b93, regression results of `experiments/ecmfa2027/C/nomin
 ### Open
 
 - ⬜ G3 width series (`G3Mode2ITCase`) and the B/D ablations not rerun on this branch.
-- ⬜ Licence of the later `uncertaintree-core` changes (`brakecase-v4/README.md`).
+- ✅ Licence of the later `uncertaintree-core` changes: EPL-2.0, confirmed by Nathan Hagel on 2026-12-07 (`brakecase-v4/README.md`).
 - ⬜ The demonstrator backend (`demonstrator-mode2/backend`) still uses the demonstrator's Vitruvius 4.0.0 and VitruvOCL snapshot of 2026-10-29; this branch uses 4.0.2 and VitruvOCL main. Aligning them is a separate step.
 - ⬜ The CPS-3 workaround should go away once VitruvOCL accepts the original text.
