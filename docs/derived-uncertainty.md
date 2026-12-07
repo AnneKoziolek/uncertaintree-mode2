@@ -93,6 +93,23 @@ Anne asked why the tags cannot be set when a CPR is triggered. The point is wher
 
 **Bootstrap extension (design, not implemented).** Trigger P in the bootstrap, so that it reads the tagged d: a round trip on X as well (X to X' and back, with d tagged). P then writes Y with its expression, and Mode 2 stores the annotation. Which X: either statically, from the CPRs whose code reads the annotated attribute and the elements that trigger them, or dynamically, by a round trip on every element type that triggers some CPR. This assumes that P is history-free in X, so that restoring X makes P write the snapshot's Y again, now tagged.
 
+## When Mode 2 runs, and what the derived annotations track (discussion Anne, Nathan Hagel, 2026-12-07)
+
+**Two triggers in the incremental setting.** Assumption: the snapshot is consistent, and every uncertainty is annotated, with derived annotations for the values derived from it.
+1. **An incoming change Δ whose CPRs or evaluation read an uncertain or derived value.** Mode 2 tags the annotated and the derived values in the VSUM's models and analyses Δ in place (section 3, verified on CPS-1). "Read" includes computing without a branch: in CPS-1 the CPR writes radius = d/2 without branching, and the branch comes later in the evaluator. Because Mode 2 tags all values and records every branch, both are covered. If no branch on a tagged value is recorded and Δ writes no tagged value, the regions are reused.
+2. **An engineer adds or changes an annotation.** Bootstrap (section 2 and its extension).
+   - Added: the bootstrap computes the derived annotations.
+   - Range of A changed: the stored expressions stay valid (they are functions of A). Only the region pieces for the new part of the domain have to be explored.
+   - Removed: derived annotations whose expressions mention only A are removed.
+
+**Dependencies from an uncertainty A to a derived uncertainty B.** The derived annotation of B holds its expression over A's variable, and `sources` lists A. Chains collapse: if C is derived from B and B from A, the tag propagation gives C's expression g(f(A)) over A directly. If an engineer also annotates B on its own, the dependency check reports B as "derived" (as the radius in CPS-1R). The two annotations then conflict. Mode 2 reports this and leaves the decision to the engineer.
+
+**A value Y = f(d, X) that no CPR recomputes after a change of d is usually a gap in the CPR set.** A complete CPR set restores a consistency relation after a change of any element it relates. If only changes of X trigger the CPR P that writes Y, the relation breaks with every change of d, independent of uncertainty. Exceptions:
+- f is constant on the domain of d. Then Y is not uncertain. One solver query on the expression (can f(d) differ from f(nominal) on the domain?) decides it, as `identityOnDomain` does today. A diff of end states cannot decide it, because P does not run on the realizations.
+- Y is meant to be one-directional, for example a default that P sets once and the engineer may overwrite. Then Y = f(d) is no consistency relation, and Y gets no derived annotation.
+
+**Diagnosis (designed, not implemented).** If the bootstrap round trip on X yields Y = f(d) with an f that varies on the domain, but a realization of d leaves Y untagged, Mode 2 reports "no CPR restores Y = f(d) after a change of d", a finding for the CPR developers.
+
 ## Evaluation plan
 
 CPS-1 with a sequence of changes: annotate d, bootstrap by the round trip, then apply Δ1 "ventilated = false", Δ2 "d's caliper cuboid moves", Δ3 a change that touches no tagged value. For each step compare with a full Mode-2 analysis of the same state (today's engine) and with Mode 1. Measure the executions and the time per step. Then CPS-1T (guarded CPR, piecewise expressions) and E2 on the demonstrator.
