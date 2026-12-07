@@ -62,6 +62,21 @@ public class CopyingVitruvViewSession implements VsumViewSession {
     }
 
     @Override
+    public EObject resolveInVsum(String objectHandle) {
+        if (!(vsum instanceof tools.vitruv.framework.vsum.internal.InternalVirtualModel internal)) {
+            return null;
+        }
+        List<EObject> allObjects = new ArrayList<>();
+        for (org.eclipse.emf.ecore.resource.Resource r : internal.getViewSourceModels()) {
+            TreeIterator<EObject> iterator = r.getAllContents();
+            while (iterator.hasNext()) {
+                allObjects.add(iterator.next());
+            }
+        }
+        return resolver.resolve(allObjects, objectHandle);
+    }
+
+    @Override
     public void commit() {
         try {
             view.commitChanges();

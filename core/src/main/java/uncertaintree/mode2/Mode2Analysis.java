@@ -656,7 +656,8 @@ public final class Mode2Analysis {
                     any = any != null ? any : resolveAlive(session, src.handle);
                     continue;
                 }
-                EObject element = resolveAlive(session, src.handle);
+                boolean inVsum = inPlace(input);
+                EObject element = inVsum ? session.resolveInVsum(src.handle) : resolveAlive(session, src.handle);
                 if (element == null) {
                     continue; // deleted by an existence decision: the value leaves the path condition
                 }
@@ -675,7 +676,7 @@ public final class Mode2Analysis {
                 }
                 // Real source: every member gets its value with the tag "nominal_i + δ" (shift) or "x".
                 for (UncertaintySource.Member m : src.members) {
-                    EObject target = resolveAlive(session, m.handle);
+                    EObject target = inVsum ? session.resolveInVsum(m.handle) : resolveAlive(session, m.handle);
                     if (target == null) {
                         continue; // member deleted by an existence decision
                     }
@@ -735,8 +736,9 @@ public final class Mode2Analysis {
 
     /**
      * Writes every derived value of the stored nominal region with its current value and its
-     * stored expression as tag (an EMF touch: no change, no CPR), and adds the region's stored
-     * path condition to the path condition.
+     * stored expression as tag, in the VSUM's own models (in the view, an unchanged value is no
+     * change and never reaches the VSUM; experiment 1), and adds the region's stored path
+     * condition to the path condition.
      */
     private void tagDerivedInPlace(Mode2Backend.Session session, List<Expression> fixed) {
         int region = config.derivedFrom.nominal.region;
@@ -749,7 +751,7 @@ public final class Mode2Analysis {
                 if (piece.region != region + 1 || piece.expressionData == null) {
                     continue;
                 }
-                EObject target = resolveAlive(session, d.element);
+                EObject target = session.resolveInVsum(d.element);
                 EStructuralFeature f = target == null ? null : target.eClass().getEStructuralFeature(d.attribute);
                 if (f == null) {
                     System.out.println("[mode2] derived annotation not found: " + d.element + "#" + d.attribute);

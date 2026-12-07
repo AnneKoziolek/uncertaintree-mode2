@@ -77,6 +77,16 @@ public class DerivedUncertaintyITCase {
         Mode2Result probe = new Mode2Engine(c3).analyze();
         JSON.writeValue(Path.of("target", "mode2-result-CPS1-derived-inplace-bare.json").toFile(), probe);
         System.out.println("[derived] recorded in place without stored condition: " + probe.regions.get(0).pathCondition);
+        // The tags written into the VSUM's models reach the evaluator: it records the caliper
+        // comparison on the radius d/2, with the verdicts of the full analysis.
+        Assertions.assertTrue(probe.regions.get(0).pathCondition.stream().anyMatch(b -> b.startsWith("<=(27225.0")),
+                "caliper comparison on the tagged radius recorded: " + probe.regions.get(0).pathCondition);
+        Assertions.assertEquals(full.regions.get(full.nominal.region).verdicts, probe.regions.get(0).verdicts);
+        // The tags written into the VSUM's models reach the evaluator: it records the caliper
+        // comparison on the radius d/2 and the bound on d, with the verdicts of the full analysis.
+        Assertions.assertTrue(probe.regions.get(0).pathCondition.stream().anyMatch(b -> b.startsWith("<=(27225.0")),
+                "caliper comparison on the tagged radius recorded: " + probe.regions.get(0).pathCondition);
+        Assertions.assertEquals(full.regions.get(full.nominal.region).verdicts, probe.regions.get(0).verdicts);
 
         Mode2Result.Region mine = inPlace.regions.get(0);
         Mode2Result.Region reference = full.regions.get(full.nominal.region);

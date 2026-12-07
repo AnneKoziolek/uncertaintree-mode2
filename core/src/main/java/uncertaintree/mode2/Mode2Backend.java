@@ -68,6 +68,15 @@ public interface Mode2Backend {
         /** The element with this handle in the copy (after a commit: the propagated one). */
         EObject resolve(String handle);
 
+        /**
+         * The element with this handle in the VSUM's own models, or null if the backend cannot
+         * reach them. A value written there is not a change: no CPR runs, but the next view and
+         * every CPR read it, with its tag (docs/derived-uncertainty.md, experiment 1).
+         */
+        default EObject resolveInVsum(String handle) {
+            return null;
+        }
+
         /** Propagates the changes made since the checkout (or the last commit) through the CPRs. */
         void commit();
 

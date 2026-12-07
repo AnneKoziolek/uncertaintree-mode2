@@ -13,6 +13,15 @@ public interface VsumViewSession extends AutoCloseable {
     EObject resolve(String objectHandle);
 
     /**
+     * Resolves an EObject by stable handle in the VSUM's own models (not the view), or null.
+     * Writing there bypasses change recording: nothing propagates, but the value (and a Galette
+     * tag on it) is what the next view and every CPR read.
+     */
+    default EObject resolveInVsum(String objectHandle) {
+        return null;
+    }
+
+    /**
      * Commits the current working copy so consistency preservation is triggered.
      */
     void commit();
