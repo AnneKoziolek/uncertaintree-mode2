@@ -4,6 +4,7 @@ import edu.gmu.swe.knarr.runtime.OverflowMonitor;
 import edu.gmu.swe.knarr.runtime.PathConstraintListener;
 import edu.gmu.swe.knarr.runtime.PathUtils;
 import edu.gmu.swe.knarr.runtime.Symbolicator;
+import edu.neu.ccs.prl.galette.internal.runtime.mask.BigDecimalSymbolicMasks;
 import edu.neu.ccs.prl.galette.internal.runtime.symbolic.SymbolicListener;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -179,6 +180,11 @@ public final class Mode2Analysis {
         long millis;
         int overflows;
         String overflow;
+        /** Exceptions swallowed in Galette's listener hooks on this path (GAPS.md D3). */
+        int hookFailures;
+        String hookFailure;
+        /** BigDecimal tags lost from Galette's identity table on this path (GAPS.md D6). */
+        int bigDecimalEvictions;
 
         PathRun(Map<String, Number> input) {
             this.input = input;
@@ -443,8 +449,11 @@ public final class Mode2Analysis {
             // outside the explored regions. A flip that ended UNKNOWN can only hide a path whose
             // realizations this query would then find, so UNKNOWN flips do not make the result
             // incomplete; they are reported per role (solverRoles, unknownRecords).
+            // A divergence (a flip's input ran a path outside the flip's region) shows that the
+            // recorded path conditions are incomplete or imprecise somewhere, so the regions need
+            // not partition the domain as claimed (GAPS.md D5, 2026-12-07).
             result.stats.complete = "UNSAT".equals(result.stats.coverage) && result.stats.coverageGaps == 0
-                    && !result.stats.pathBoundReached;
+                    && !result.stats.pathBoundReached && result.stats.divergences == 0;
             solver.unknownReasons.forEach((reason, n) -> {
                 int d = n - reasons0.getOrDefault(reason, 0);
                 if (d > 0) {
@@ -740,6 +749,8 @@ public final class Mode2Analysis {
         try (Mode2Backend.Session session = backend.checkout()) {
             phase("path.checkout", tc);
             tc = System.nanoTime();
+            SymbolicListener.resetFailures();
+            BigDecimalSymbolicMasks.reset();
             Set<String> roundTripped = roundTrip(session, input);
             SymbolicListener.setListener(new PathConstraintListener());
             List<Expression> fixed = new ArrayList<>();
@@ -804,6 +815,10 @@ public final class Mode2Analysis {
             phase("path.tagScan", tt);
             p.overflows = OverflowMonitor.count();
             p.overflow = OverflowMonitor.first();
+            p.hookFailures = SymbolicListener.failures();
+            Throwable failure = SymbolicListener.firstFailure();
+            p.hookFailure = failure == null ? null : String.valueOf(failure);
+            p.bigDecimalEvictions = BigDecimalSymbolicMasks.evictions();
         } finally {
             SymbolicListener.setListener(null);
             Symbolicator.reset();
@@ -859,6 +874,8 @@ public final class Mode2Analysis {
             }
         }
         session.commit();
+        SymbolicListener.resetFailures(); // the plain commit is not part of the recorded path
+        BigDecimalSymbolicMasks.reset();
         SymbolicListener.setListener(new PathConstraintListener());
         for (UncertaintySource src : sources) { // commit 2: back, with the tag
             if (!labels.contains(src.label)) {
@@ -1296,10 +1313,7 @@ public final class Mode2Analysis {
         r.affected.addAll(p.affected);
         if (!config.extents) {
             r.extentType = "none";
-            if (p.overflows > 0) {
-                r.approximate = true;
-                r.approximateReason = p.overflows + " overflow(s) on symbolic values, first: " + p.overflow;
-            }
+            markApproximate(r, p);
             return r;
         }
         Expression pc = and(domain(), pc(p));
@@ -1349,11 +1363,30 @@ public final class Mode2Analysis {
             solver.role = "region.slice";
             slices(r, pc, p);
         }
-        if (p.overflows > 0) {
-            r.approximate = true;
-            r.approximateReason = p.overflows + " overflow(s) on symbolic values, first: " + p.overflow;
-        }
+        markApproximate(r, p);
         return r;
+    }
+
+    /**
+     * Marks the region approximate if its path condition may be incomplete or imprecise: an
+     * overflow on a symbolic value, an exception swallowed in a listener hook (GAPS.md D3), or a
+     * BigDecimal tag lost from Galette's identity table (GAPS.md D6).
+     */
+    private static void markApproximate(Mode2Result.Region r, PathRun p) {
+        List<String> reasons = new ArrayList<>();
+        if (p.overflows > 0) {
+            reasons.add(p.overflows + " overflow(s) on symbolic values, first: " + p.overflow);
+        }
+        if (p.hookFailures > 0) {
+            reasons.add(p.hookFailures + " exception(s) in listener hooks, first: " + p.hookFailure);
+        }
+        if (p.bigDecimalEvictions > 0) {
+            reasons.add(p.bigDecimalEvictions + " BigDecimal tag(s) evicted from Galette's table");
+        }
+        if (!reasons.isEmpty()) {
+            r.approximate = true;
+            r.approximateReason = String.join("; ", reasons);
+        }
     }
 
     /**

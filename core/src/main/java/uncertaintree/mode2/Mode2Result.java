@@ -340,8 +340,8 @@ public final class Mode2Result {
         public boolean pathBoundReached;
         /**
          * True if the final coverage query was proved unsatisfiable (no realization of the domain
-         * outside the explored regions, {@link #coverage} = UNSAT), no coverage gap occurred and the
-         * path bound was not reached: then the regions cover the domain. Solver checks that ended
+         * outside the explored regions, {@link #coverage} = UNSAT), no coverage gap occurred, the
+         * path bound was not reached and no divergence was seen: then the regions cover the domain. Solver checks that ended
          * UNKNOWN elsewhere (flips, bounds) do not affect this; see {@link #solverRoles}. A coverage
          * gap is assumed to be a sliver at a boundary of real values; the exploration does not check
          * this assumption.
