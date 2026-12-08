@@ -104,9 +104,10 @@ public final class Mode2Analysis {
          * Round trip (docs/nominal-state-problem.md in the stack repository): a source whose
          * representative equals its current value is first set to another value (plain, commit),
          * then back with its tag (commit), so that the CPRs recompute the derived values with
-         * tags. The models after the round trip are compared with those before.
+         * tags. The models after the round trip are compared with those before. On by default
+         * (-Dmode2.roundTrip=false switches it off).
          */
-        public boolean roundTrip = Boolean.getBoolean("mode2.roundTrip");
+        public boolean roundTrip = !"false".equals(System.getProperty("mode2.roundTrip"));
     }
 
     /** Default bound on the number of concrete executions (two real sources on the brake demonstrator need 41). */

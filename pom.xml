@@ -54,7 +54,7 @@
         <mode2.g3></mode2.g3>
         <!-- "consistent": the CPS-1 family runs on the snapshot with the CAD parameters the CPRs derive (src/test/resources/cps1f); empty = pre-study snapshots -->
         <mode2.snapshots></mode2.snapshots>
-    <mode2.roundTrip>false</mode2.roundTrip>
+    <mode2.roundTrip>true</mode2.roundTrip>
         <!-- Diagnosis: Knarr prints a stack trace for every float/double-to-integer truncation of an expression containing this text; empty = off -->
         <knarr.traceConvert></knarr.traceConvert>
         <!-- uncertaintree/mode2/realization/: the engine's branches on structural decision variables (existence, choices; docs/mode2-concepts.md entry 13) -->
