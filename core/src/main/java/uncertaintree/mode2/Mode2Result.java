@@ -103,6 +103,8 @@ public final class Mode2Result {
      * regions themselves stay one per executed path.
      */
     public List<MergedRegion> mergedRegions = new ArrayList<>();
+    /** Solver checks of the merge: queries, proved equal, not proved (with the first notes). */
+    public RegionMerge.Stats mergeChecks;
 
     public static final class MergedRegion {
         public Map<String, Boolean> verdicts = new LinkedHashMap<>();
