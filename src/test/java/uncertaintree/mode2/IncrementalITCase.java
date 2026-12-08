@@ -128,6 +128,24 @@ public class IncrementalITCase {
         }
     }
 
+    /** Region.contains, and for a region that is a box without the nominal point: in the box and not that point. */
+    private static boolean inside(Mode2Result.Region g, Map<String, Number> point, List<UncertaintySource> sources) {
+        Boolean c = g.contains(point);
+        if (c != null || !g.excludesNominal) {
+            return Boolean.TRUE.equals(c);
+        }
+        boolean nominal = true;
+        for (UncertaintySource s : sources) {
+            int[] iv = g.intervals.get(s.label);
+            int x = point.get(s.label).intValue();
+            if (s.real || iv == null || x < iv[0] || x > iv[1]) {
+                return false;
+            }
+            nominal &= x == s.nominal;
+        }
+        return !nominal;
+    }
+
     /** States of Mode 1 whose verdicts equal (0) or differ from (1) those of the one box region that contains them. */
     @SuppressWarnings("unchecked")
     private static int[] agreement(Mode2Result r, Map<String, Object> baseline, List<UncertaintySource> sources) {
@@ -135,7 +153,7 @@ public class IncrementalITCase {
         for (Map<String, Object> row : (List<Map<String, Object>>) baseline.get("rows")) {
             Map<String, Object> values = (Map<String, Object>) row.get("values");
             Map<String, Number> point = Mode1Rows.point(sources, values);
-            List<Mode2Result.Region> covering = r.regions.stream().filter(g -> Boolean.TRUE.equals(g.contains(point))).toList();
+            List<Mode2Result.Region> covering = r.regions.stream().filter(g -> inside(g, point, sources)).toList();
             boolean ok = covering.size() == 1 && row.get("consistent").equals(covering.get(0).consistent);
             if (ok) {
                 for (Map.Entry<String, Boolean> e : ((Map<String, Boolean>) row.get("constraints")).entrySet()) {
