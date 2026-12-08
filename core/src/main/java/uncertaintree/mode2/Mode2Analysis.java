@@ -185,6 +185,12 @@ public final class Mode2Analysis {
         /** Expressions behind "rewritten" states, for the identity check. */
         final Map<Integer, Expression> annotationExprs = new LinkedHashMap<>();
         Map<String, Integer> structure = Map.of();
+        /** Digest of every attribute value without a symbolic expression after the path (for mergedRegions). */
+        String plainState = "";
+        /** Text attributes that contain a number (model#element#attribute to text), compared pairwise by mergedRegions. */
+        Map<String, String> texts = Map.of();
+        /** Value of each tagged attribute after the path, with its expression (the smallest in text order). */
+        Map<Double, String> taggedValues = Map.of();
         long millis;
         int overflows;
         String overflow;
@@ -445,6 +451,7 @@ public final class Mode2Analysis {
                 derivedAnnotations(paths);
             }
             verdictClasses();
+            mergedRegions(paths);
             long tp = System.nanoTime();
             solver.role = "classify";
             classify(paths);
@@ -844,7 +851,13 @@ public final class Mode2Analysis {
             p.branches.addAll(fixed);
             p.branches.addAll(PathUtils.getCurPC().branchConstraints);
             long tt = System.nanoTime();
-            p.affected.addAll(affected(resources, p.derived));
+            List<String> plain = new ArrayList<>();
+            Map<String, String> textsOfPath = new java.util.HashMap<>();
+            Map<Double, String> taggedOfPath = new java.util.HashMap<>();
+            p.affected.addAll(affected(resources, p.derived, plain, textsOfPath, taggedOfPath));
+            p.plainState = digest(plain);
+            p.texts = textsOfPath;
+            p.taggedValues = taggedOfPath;
             checkAnnotations(p, session);
             p.structure = structure(resources);
             phase("path.tagScan", tt);
@@ -1061,6 +1074,17 @@ public final class Mode2Analysis {
 
     /** Attributes whose current value carries a symbolic expression (dependence on an uncertain variable). */
     private List<Mode2Result.Affected> affected(Collection<Resource> resources, Map<String, Expression> whole) {
+        return affected(resources, whole, null, null, null);
+    }
+
+    /**
+     * As above. If plain is given, it receives "model#element#attribute=value" for every
+     * single-valued attribute without an expression, except text attributes that contain a
+     * number: those go to texts, and tagged receives the value and expression of every tagged
+     * attribute (both for the pairwise comparison in mergedRegions).
+     */
+    private List<Mode2Result.Affected> affected(Collection<Resource> resources, Map<String, Expression> whole,
+            List<String> plain, Map<String, String> texts, Map<Double, String> tagged) {
         List<Mode2Result.Affected> list = new ArrayList<>();
         Set<String> sourceKeys = new HashSet<>();
         for (UncertaintySource s : sources) {
@@ -1087,7 +1111,19 @@ public final class Mode2Analysis {
                         e = Symbolicator.getExpression(((Long) v).longValue());
                     }
                     if (e == null) {
+                        if (plain != null && !a.isDerived() && !a.isTransient()) {
+                            String key = r.getURI().lastSegment() + "#" + r.getURIFragment(o) + "#" + a.getName();
+                            if (v instanceof String && NUMBER.matcher((String) v).find()) {
+                                texts.put(key, (String) v);
+                            } else {
+                                plain.add(key + "=" + (v instanceof Number
+                                        ? Double.toString(((Number) v).doubleValue()) : String.valueOf(v)));
+                            }
+                        }
                         continue;
+                    }
+                    if (plain != null) {
+                        tagged.merge(((Number) v).doubleValue(), Exprs.prefix(e), (x, y) -> x.compareTo(y) <= 0 ? x : y);
                     }
                     String element = safeHandle(o);
                     if (sourceKeys.contains(element + "#" + a.getName())) {
@@ -1802,6 +1838,111 @@ public final class Mode2Analysis {
     }
 
     /** Regions grouped by identical verdicts, in order of first occurrence (for display). */
+    /** A decimal number inside a text, not directly after a letter, digit, dot or underscore (so not inside an identifier). */
+    private static final java.util.regex.Pattern NUMBER = java.util.regex.Pattern.compile(
+            "(?<![\\w.])[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?(?![\\w.])");
+
+    private static String digest(List<String> lines) {
+        java.util.Collections.sort(lines);
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            for (String l : lines) {
+                md.update(l.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                md.update((byte) 0);
+            }
+            return java.util.HexFormat.of().formatHex(md.digest());
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /**
+     * Regions that map every realization to the target models in the same way: equal verdicts,
+     * equal expressions of the affected attributes, equal values of all other attributes and equal
+     * structure. Their path conditions differ only in branches without an effect on the models,
+     * for example the branch of a CPR that writes a value only if it differs from the stored one.
+     * The comparison of the expressions is textual, so equal mappings written differently stay apart.
+     */
+    private void mergedRegions(List<PathRun> paths) {
+        int n = result.regions.size();
+        int[] group = new int[n];
+        String[] key = new String[n];
+        for (int i = 0; i < n; i++) {
+            group[i] = i;
+            if (i < paths.size()) {
+                PathRun p = paths.get(i);
+                List<String> parts = new ArrayList<>();
+                for (Map.Entry<String, Expression> e : p.derived.entrySet()) {
+                    parts.add(e.getKey() + "=" + Exprs.prefix(e.getValue()));
+                }
+                java.util.Collections.sort(parts);
+                key[i] = new java.util.TreeMap<>(result.regions.get(i).verdicts) + "|" + parts + "|" + p.plainState + "|"
+                        + new java.util.TreeMap<>(p.structure);
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (group[j] == j && key[i] != null && key[i].equals(key[j]) && sameTexts(paths.get(i), paths.get(j))) {
+                    group[i] = j; // j is the first member of its group
+                    break;
+                }
+            }
+        }
+        Map<Integer, Mode2Result.MergedRegion> merged = new LinkedHashMap<>();
+        for (int i = 0; i < n; i++) {
+            Mode2Result.Region r = result.regions.get(i);
+            Mode2Result.MergedRegion m = merged.computeIfAbsent(group[i], k -> {
+                Mode2Result.MergedRegion fresh = new Mode2Result.MergedRegion();
+                fresh.verdicts.putAll(r.verdicts);
+                fresh.consistent = r.consistent;
+                return fresh;
+            });
+            m.regions.add(i);
+            if (m.probability != null || m.regions.size() == 1) {
+                m.probability = r.probability == null ? null : (m.probability == null ? 0 : m.probability) + r.probability;
+            }
+        }
+        result.mergedRegions.addAll(merged.values());
+    }
+
+    /**
+     * Text attributes of two paths: equal, or different only in numbers that show the value of
+     * a tagged attribute with the same expression in both paths (a number stored as text, for
+     * example a Simulink parameter "0.15" or a label "Radius: 0.15"). Matched by value, and only
+     * where the texts differ, so that a constant that happens to equal a tagged value of one
+     * path does not count.
+     */
+    private static boolean sameTexts(PathRun p, PathRun q) {
+        if (!p.texts.keySet().equals(q.texts.keySet())) {
+            return false;
+        }
+        for (Map.Entry<String, String> e : p.texts.entrySet()) {
+            String other = q.texts.get(e.getKey());
+            if (!e.getValue().equals(other)
+                    && !template(e.getValue(), p.taggedValues).equals(template(other, q.taggedValues))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static String template(String text, Map<Double, String> tagged) {
+        java.util.regex.Matcher m = NUMBER.matcher(text);
+        StringBuilder template = new StringBuilder();
+        while (m.find()) {
+            String expression = null;
+            try {
+                expression = tagged.get(Double.valueOf(m.group()));
+            } catch (NumberFormatException notANumber) {
+                // keep the text
+            }
+            m.appendReplacement(template, java.util.regex.Matcher.quoteReplacement(
+                    expression != null ? "<" + expression + ">" : m.group()));
+        }
+        m.appendTail(template);
+        return template.toString();
+    }
+
     private void verdictClasses() {
         Map<Map<String, Boolean>, Mode2Result.VerdictClass> classes = new LinkedHashMap<>();
         for (int i = 0; i < result.regions.size(); i++) {

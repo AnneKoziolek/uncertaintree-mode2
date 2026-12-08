@@ -96,6 +96,23 @@ public final class Mode2Result {
     public List<VerdictClass> verdictClasses = new ArrayList<>();
 
     /** Regions with identical verdicts; probability is their sum where every region has one. */
+    /**
+     * The regions grouped by their mapping to the target models (Mode2Analysis.mergedRegions):
+     * the members of a group have equal verdicts, equal expressions of the affected attributes
+     * and equal other attribute values. This is the partition reported to the engineer. The
+     * regions themselves stay one per executed path.
+     */
+    public List<MergedRegion> mergedRegions = new ArrayList<>();
+
+    public static final class MergedRegion {
+        public Map<String, Boolean> verdicts = new LinkedHashMap<>();
+        public boolean consistent;
+        /** Indices into regions. The extent is the union of their path conditions. */
+        public List<Integer> regions = new ArrayList<>();
+        /** Sum of the members' probabilities, null if one of them has none. */
+        public Double probability;
+    }
+
     public static final class VerdictClass {
         public Map<String, Boolean> verdicts = new LinkedHashMap<>();
         public boolean consistent;
