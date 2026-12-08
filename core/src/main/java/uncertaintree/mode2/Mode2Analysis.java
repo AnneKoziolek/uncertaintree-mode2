@@ -99,6 +99,13 @@ public final class Mode2Analysis {
          * the nominal region is part of the path condition (docs/derived-uncertainty.md, 3).
          */
         public Mode2Result derivedFrom;
+        /**
+         * Round trip (docs/nominal-state-problem.md in the stack repository): a source whose
+         * representative equals its current value is first set to another value (plain, commit),
+         * then back with its tag (commit), so that the CPRs recompute the derived values with
+         * tags. The models after the round trip are compared with those before.
+         */
+        public boolean roundTrip = Boolean.getBoolean("mode2.roundTrip");
     }
 
     /** Default bound on the number of concrete executions (two real sources on the brake demonstrator need 41). */
@@ -733,6 +740,7 @@ public final class Mode2Analysis {
         try (Mode2Backend.Session session = backend.checkout()) {
             phase("path.checkout", tc);
             tc = System.nanoTime();
+            Set<String> roundTripped = roundTrip(session, input);
             SymbolicListener.setListener(new PathConstraintListener());
             List<Expression> fixed = new ArrayList<>();
             EObject any = null;
@@ -749,6 +757,9 @@ public final class Mode2Analysis {
                 }
                 any = element;
                 Number v = input.get(src.label);
+                if (roundTripped.contains(src.label)) {
+                    continue; // at its current value, with its tag, since the round trip
+                }
                 if (v.doubleValue() == src.nominalReal && !config.representatives.writeNominalValues()
                         && !inPlace(input)) {
                     // EMF touch: no change, no propagation. Leave the value and record x == nominal.
@@ -800,6 +811,133 @@ public final class Mode2Analysis {
         p.millis = (System.nanoTime() - t0) / 1_000_000;
         phase("path.total", t0);
         return p;
+    }
+
+    /**
+     * Round trip for the sources whose representative equals their current value (option
+     * roundTrip): commit 1 sets them to another value without a tag and without recording,
+     * commit 2 sets them back with their tag, recorded. Returns the labels of these sources.
+     * The models after commit 2 are compared with the models before (the assumption that the
+     * round trip restores the given state); differences go to result.roundTrip.
+     */
+    private Set<String> roundTrip(Mode2Backend.Session session, Map<String, Number> input) {
+        Set<String> labels = new java.util.LinkedHashSet<>();
+        if (!config.roundTrip || inPlace(input)) {
+            return labels;
+        }
+        for (UncertaintySource src : sources) {
+            if (!src.structural() && input.get(src.label).doubleValue() == src.nominalReal
+                    && resolveAlive(session, src.handle) != null) {
+                labels.add(src.label);
+            }
+        }
+        if (labels.isEmpty()) {
+            return labels;
+        }
+        long t = System.nanoTime();
+        if (result.roundTrip == null) {
+            result.roundTrip = new Mode2Result.RoundTrip();
+        }
+        List<String> before = values(session.resources());
+        SymbolicListener.setListener(null);
+        for (UncertaintySource src : sources) { // commit 1: away, plain
+            if (!labels.contains(src.label)) {
+                continue;
+            }
+            double away = src.real ? (src.minReal != src.nominalReal ? src.minReal : src.maxReal)
+                    : (src.min != src.nominal ? src.min : src.max != src.nominal ? src.max : src.nominal + 1);
+            for (UncertaintySource.Member m : src.members) {
+                EObject target = resolveAlive(session, m.handle);
+                if (target == null) {
+                    continue;
+                }
+                EStructuralFeature f = target.eClass().getEStructuralFeature(m.attribute);
+                Class<?> type = f.getEType().getInstanceClass();
+                double value = src.real ? src.memberValue(m, away) : away;
+                target.eSet(f, type == float.class || type == Float.class ? (Object) (float) value
+                        : type == double.class || type == Double.class ? (Object) value : (Object) (int) value);
+            }
+        }
+        session.commit();
+        SymbolicListener.setListener(new PathConstraintListener());
+        for (UncertaintySource src : sources) { // commit 2: back, with the tag
+            if (!labels.contains(src.label)) {
+                continue;
+            }
+            Number v = input.get(src.label);
+            if (!src.real) {
+                EObject element = resolveAlive(session, src.handle);
+                EStructuralFeature f = element.eClass().getEStructuralFeature(src.attribute);
+                element.eSet(f, Symbolicator.symbolicInRange(src.label, v.intValue(), src.min, src.max));
+                continue;
+            }
+            for (UncertaintySource.Member m : src.members) {
+                EObject target = resolveAlive(session, m.handle);
+                if (target == null) {
+                    continue;
+                }
+                EStructuralFeature f = target.eClass().getEStructuralFeature(m.attribute);
+                double value = src.memberValue(m, v.doubleValue());
+                Tag tag = Tag.of(memberExpression(src, m));
+                Class<?> type = f.getEType().getInstanceClass();
+                target.eSet(f, type == float.class || type == Float.class
+                        ? (Object) Tainter.setTag((float) value, tag)
+                        : (Object) Tainter.setTag(value, tag));
+            }
+        }
+        session.commit();
+        SymbolicListener.setListener(null); // the comparison reads tagged values and records nothing
+        List<String> after = values(session.resources());
+        result.roundTrip.paths++;
+        if (!before.equals(after)) {
+            result.roundTrip.restores = false;
+            List<String> gone = new ArrayList<>(before);
+            for (String a : after) {
+                gone.remove(a);
+            }
+            List<String> added = new ArrayList<>(after);
+            for (String b : before) {
+                added.remove(b);
+            }
+            for (String g : gone) {
+                if (result.roundTrip.differences.size() < 20) {
+                    result.roundTrip.differences.add("before only: " + g);
+                }
+            }
+            for (String a : added) {
+                if (result.roundTrip.differences.size() < 20) {
+                    result.roundTrip.differences.add("after only: " + a);
+                }
+            }
+        }
+        phase("path.roundTrip", t);
+        return labels;
+    }
+
+    /** Every single-valued attribute value of the models, as sorted "element#attribute=value" (numbers as doubles). */
+    private List<String> values(Collection<Resource> resources) {
+        List<String> list = new ArrayList<>();
+        for (Resource r : resources) {
+            for (TreeIterator<EObject> it = r.getAllContents(); it.hasNext(); ) {
+                EObject o = it.next();
+                String element;
+                try {
+                    element = PathHandles.create(o, backend::handle);
+                } catch (RuntimeException noHandle) {
+                    element = safeHandle(o);
+                }
+                for (EAttribute a : o.eClass().getEAllAttributes()) {
+                    if (a.isMany() || a.isDerived() || a.isTransient()) {
+                        continue;
+                    }
+                    Object v = o.eGet(a);
+                    String text = v instanceof Number ? Double.toString(((Number) v).doubleValue()) : String.valueOf(v);
+                    list.add(element + "#" + a.getName() + "=" + text);
+                }
+            }
+        }
+        java.util.Collections.sort(list);
+        return list;
     }
 
     /** True if this path realizes the current state in place, from stored derived annotations. */

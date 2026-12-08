@@ -37,6 +37,18 @@ public final class Mode2Result {
     public List<String> elementsVaryingBetweenRegions = new ArrayList<>();
     /** Per annotated attribute (symbolic or not): what the rules did with it on the explored paths. */
     public List<AnnotationCheck> annotationChecks = new ArrayList<>();
+    /** Set when option roundTrip executed a representative at a current value. */
+    public RoundTrip roundTrip;
+
+    public static final class RoundTrip {
+        /** Paths that used a round trip. */
+        public int paths;
+        /** False if the models after a round trip differed from the models before it. */
+        public boolean restores = true;
+        /** Up to 20 differences ("before only: ..." / "after only: ..."). */
+        public List<String> differences = new ArrayList<>();
+    }
+
     /** Set by Mode2Analysis.revalidate: whether the regions of an earlier analysis were reused. */
     public Revalidation revalidation;
 
