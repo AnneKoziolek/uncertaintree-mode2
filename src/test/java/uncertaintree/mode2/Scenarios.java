@@ -97,6 +97,8 @@ final class Scenarios {
             case "J2":
                 return List.of(new Mode2Engine.AttributeChange(
                         "http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_box_origin_coordinate", "x", "167.0"));
+            case "J7": // triggers a CPR that does not read the diameter (thickness 23 to 25)
+                return List.of(new Mode2Engine.AttributeChange(DISC, "brakeDiskThicknessInMM", "25"));
             default:
                 throw new IllegalArgumentException("unknown step " + step);
         }
@@ -148,11 +150,15 @@ final class Scenarios {
         EnsureTestDirectoryStructureUtils.ensureDirectoryExistsAndClear(vsumState);
         EnsureTestDirectoryStructureUtils.copyOriginalStateToVsumRoot(original, vsumState);
         String base = base(scenario);
-        Path consistentCad = Path.of("src/test/resources/" + caseDir(scenario).getFileName() + "f/original_model_state/brake_disc_and_caliper.cad");
-        if ("consistent".equals(System.getProperty("mode2.snapshots", "")) && Files.exists(consistentCad)) {
+        Path consistentDir = Path.of("src/test/resources/" + caseDir(scenario).getFileName() + "f/original_model_state");
+        if ("consistent".equals(System.getProperty("mode2.snapshots", "")) && Files.isDirectory(consistentDir)) {
             // The scenario's CAD model with the parameters the CPRs derive (src/test/resources/cps1f/README.md).
-            Files.copy(consistentCad, vsumState.resolve("brake_disc_and_caliper.cad"), StandardCopyOption.REPLACE_EXISTING);
-            System.out.println("[scenario] " + scenario + ": snapshot consistent with respect to the CPRs (" + consistentCad.getParent().getParent().getFileName() + ")");
+            try (var files = Files.list(consistentDir)) {
+                for (Path f : files.filter(x -> x.getFileName().toString().endsWith(".cad")).toList()) {
+                    Files.copy(f, vsumState.resolve(f.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+            System.out.println("[scenario] " + scenario + ": snapshot consistent with respect to the CPRs (" + consistentDir.getParent().getFileName() + ")");
         }
         if (DERIVED_FROM_CPS1.contains(base)) { // own annotations on CPS1's models
             Path annotations = Path.of("src/test/resources/" + base.toLowerCase() + "/uncertainties.uncertainty");

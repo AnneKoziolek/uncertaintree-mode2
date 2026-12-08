@@ -134,19 +134,8 @@ public class IncrementalITCase {
         int[] n = new int[2];
         for (Map<String, Object> row : (List<Map<String, Object>>) baseline.get("rows")) {
             Map<String, Object> values = (Map<String, Object>) row.get("values");
-            List<Mode2Result.Region> covering = new ArrayList<>();
-            for (Mode2Result.Region g : r.regions) {
-                boolean inside = "box".equals(g.extentType);
-                for (UncertaintySource s : sources) {
-                    Object v = values.get(s.handle + "#" + s.attribute);
-                    int x = v == null ? s.nominal : ((Number) v).intValue();
-                    int[] iv = g.intervals.get(s.label);
-                    inside &= iv != null && iv[0] <= x && x <= iv[1];
-                }
-                if (inside) {
-                    covering.add(g);
-                }
-            }
+            Map<String, Number> point = Mode1Rows.point(sources, values);
+            List<Mode2Result.Region> covering = r.regions.stream().filter(g -> Boolean.TRUE.equals(g.contains(point))).toList();
             boolean ok = covering.size() == 1 && row.get("consistent").equals(covering.get(0).consistent);
             if (ok) {
                 for (Map.Entry<String, Boolean> e : ((Map<String, Boolean>) row.get("constraints")).entrySet()) {
