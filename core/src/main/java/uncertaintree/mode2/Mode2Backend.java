@@ -80,6 +80,15 @@ public interface Mode2Backend {
         /** Propagates the changes made since the checkout (or the last commit) through the CPRs. */
         void commit();
 
+        /**
+         * Like {@link #commit()}, and afterwards {@link #resolve} again returns elements whose
+         * edits a later commit propagates (used by the round trip). The default suits backends
+         * whose commit already allows further edits.
+         */
+        default void commitAndContinue() {
+            commit();
+        }
+
         /** The copy's model resources after the last commit. */
         Collection<Resource> resources();
 

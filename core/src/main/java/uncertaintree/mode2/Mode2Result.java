@@ -45,6 +45,8 @@ public final class Mode2Result {
         public int paths;
         /** False if the models after a round trip differed from the models before it. */
         public boolean restores = true;
+        /** Paths executed again without a round trip, because the round trip did not restore the models. */
+        public int fallbacks;
         /** Up to 20 differences ("before only: ..." / "after only: ..."). */
         public List<String> differences = new ArrayList<>();
     }

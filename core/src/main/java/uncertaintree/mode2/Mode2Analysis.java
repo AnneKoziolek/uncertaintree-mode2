@@ -108,6 +108,13 @@ public final class Mode2Analysis {
          * (-Dmode2.roundTrip=false switches it off).
          */
         public boolean roundTrip = !"false".equals(System.getProperty("mode2.roundTrip"));
+        /**
+         * False (default): a path that used a round trip gets the condition "source = current
+         * value" for each round-tripped source. True (-Dmode2.roundTripRegion=full): the region is
+         * the one the tagged run records, which can overlap the region of a path that changed the
+         * source directly (seen on the brake demonstrator, 2026-12-08).
+         */
+        public boolean roundTripFullRegion = "full".equals(System.getProperty("mode2.roundTripRegion"));
     }
 
     /** Default bound on the number of concrete executions (two real sources on the brake demonstrator need 41). */
@@ -743,7 +750,27 @@ public final class Mode2Analysis {
 
     // ---------------------------------------------------------------- one path
 
+    /** Thrown when the models after a round trip differ from the models before it. */
+    private static final class RoundTripFailed extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+    }
+
+    /** False once a round trip did not restore the given state: later paths keep the current values untagged. */
+    private boolean roundTripUsable = true;
+
     private PathRun runPath(Map<String, Number> input) {
+        try {
+            return runPathOnce(input);
+        } catch (RoundTripFailed e) {
+            // The round trip is not justified for this state: execute the path again on a fresh
+            // copy, with the sources at their current values left unchanged (condition x == current).
+            roundTripUsable = false;
+            result.roundTrip.fallbacks++;
+            return runPathOnce(input);
+        }
+    }
+
+    private PathRun runPathOnce(Map<String, Number> input) {
         PathRun p = new PathRun(input);
         long t0 = System.nanoTime();
         long tc = System.nanoTime();
@@ -770,7 +797,14 @@ public final class Mode2Analysis {
                 any = element;
                 Number v = input.get(src.label);
                 if (roundTripped.contains(src.label)) {
-                    continue; // at its current value, with its tag, since the round trip
+                    // At its current value, with its tag, since the round trip. The recorded
+                    // conditions describe changes from the away value, so the path is limited to
+                    // the current value unless roundTripRegion is "full" (needs history ignorance
+                    // of the execution, see docs/nominal-state-problem.md in the stack repository).
+                    if (!config.roundTripFullRegion) {
+                        fixed.add(new BinaryOperation(Operator.EQ, var(src), constant(src, v)));
+                    }
+                    continue;
                 }
                 if (v.doubleValue() == src.nominalReal && !config.representatives.writeNominalValues()
                         && !inPlace(input)) {
@@ -838,7 +872,7 @@ public final class Mode2Analysis {
      */
     private Set<String> roundTrip(Mode2Backend.Session session, Map<String, Number> input) {
         Set<String> labels = new java.util.LinkedHashSet<>();
-        if (!config.roundTrip || inPlace(input)) {
+        if (!config.roundTrip || !roundTripUsable || inPlace(input)) {
             return labels;
         }
         for (UncertaintySource src : sources) {
@@ -874,7 +908,7 @@ public final class Mode2Analysis {
                         : type == double.class || type == Double.class ? (Object) value : (Object) (int) value);
             }
         }
-        session.commit();
+        session.commitAndContinue();
         SymbolicListener.resetFailures(); // the plain commit is not part of the recorded path
         BigDecimalSymbolicMasks.reset();
         SymbolicListener.setListener(new PathConstraintListener());
@@ -903,7 +937,7 @@ public final class Mode2Analysis {
                         : (Object) Tainter.setTag(value, tag));
             }
         }
-        session.commit();
+        session.commitAndContinue();
         SymbolicListener.setListener(null); // the comparison reads tagged values and records nothing
         List<String> after = values(session.resources());
         result.roundTrip.paths++;
@@ -929,6 +963,9 @@ public final class Mode2Analysis {
             }
         }
         phase("path.roundTrip", t);
+        if (!result.roundTrip.restores) {
+            throw new RoundTripFailed();
+        }
         return labels;
     }
 
