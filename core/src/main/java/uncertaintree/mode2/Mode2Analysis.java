@@ -380,10 +380,11 @@ public final class Mode2Analysis {
                     }
                     result.stats.coverage = "SAT";
                     if (covered(paths, uncovered)) {
-                        // The solver's point outside every region, with its reals as truncated
-                        // decimals, lies inside an explored region: what is left uncovered is a
-                        // sliver at a boundary, which this exploration cannot hit. Without this
-                        // check the same query repeated forever (2.4 million queries, 2026-11-11).
+                        // The solver's point outside every region lies inside an explored region.
+                        // This can happen when its reals, as decimals with ten digits, round into a
+                        // region at a boundary (not observed in any run so far). The 2.4 million
+                        // repeated queries of 2026-11-11 came from an empty path condition, fixed in
+                        // uncoveredPoint (todo C14 in the stack repository).
                         result.stats.coverageGaps++;
                         break;
                     }
@@ -1097,17 +1098,19 @@ public final class Mode2Analysis {
                     if (sourceKeys.contains(element + "#" + a.getName())) {
                         continue;
                     }
-                    Mode2Result.Affected af = new Mode2Result.Affected();
-                    af.element = element;
-                    af.attribute = a.getName();
-                    af.expression = Exprs.brief(e, 8);
-                    list.add(af);
                     String stable;
                     try { // a handle that names the element also without an id (derived annotations)
                         stable = PathHandles.create(o, backend::handle);
                     } catch (RuntimeException noHandle) {
                         stable = element;
                     }
+                    Mode2Result.Affected af = new Mode2Result.Affected();
+                    // The path handle is unique: an element without an id attribute was reported
+                    // by its class name only before (todo C15 in the stack repository).
+                    af.element = stable;
+                    af.attribute = a.getName();
+                    af.expression = Exprs.brief(e, 8);
+                    list.add(af);
                     whole.put(stable + "#" + a.getName(), e);
                 }
             }
@@ -1703,7 +1706,15 @@ public final class Mode2Analysis {
     private Map<String, Number> uncoveredPoint(List<PathRun> paths) throws Exception {
         Expression outside = domain();
         for (PathRun p : paths) {
-            outside = and(outside, not(pc(p)));
+            Expression c = pc(p);
+            if (c == null) {
+                // A path without branch decisions has the path condition "true", so its region is
+                // the whole domain. not(null) stays null, which made the query ask only for the
+                // domain and count its answer as a coverage gap (todo C14 in the stack repository).
+                lastProvedUnsat = true;
+                return null;
+            }
+            outside = and(outside, not(c));
         }
         rolePrefix = "coverage";
         solver.context = "paths=" + paths.size();
