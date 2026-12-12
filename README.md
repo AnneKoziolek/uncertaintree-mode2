@@ -4,14 +4,24 @@ Mode 2 of UncertainTree: symbolic execution of consistency preservation with CoC
 
 **Conceptual insights** (what is tainted and why, representative versus nominal value, fixpoint check, filters, library semantics, extents) are recorded in the stack repository's [`docs/mode2-concepts.md`](https://gitlab.kit.edu/anne.koziolek/uncertaintree-stack/-/blob/main/docs/mode2-concepts.md) (KIT GitLab, access on request). Overview and links to all commits: issue #1. Sessions working here add new insights there; paper-writing sessions start from it. Steps and measurements: `docs/mode2-log.md` in the same repository.
 
-**Branch `vitruv4-migration`:** the UncertainTree backend on Vitruvius 4.0.2 and VitruvOCL instead of 3.1.2 and MultiModelOCL, with the brake case and UncertainTree's core built from a copy in `brakecase-v4/`, Maven repository `/workspace/.m2-v4`. What changed and the comparison with `main`: `docs/vitruv4-migration.md`. The table below describes `main`.
+**ConCón and the ECMFA 2027 paper.** Mode 2 is called ConCón in the ECMFA 2027 submission "ConCón – Concolic Consistency Analysis under Uncertainty". Since 2026-12-12, `main` holds the evaluated engine on Vitruvius 4.0.2 and VitruvOCL, together with the property-based and metamorphic tests.
+
+| Branch or package | Content |
+|---|---|
+| `derived-uncertainty` @ `9e1f685` | the engine of the paper's final rerun |
+| `final-fix-c14-c15` @ `6ed4569` | `9e1f685` plus two fixes that the paper's results use: the coverage query on a path without branch decisions and unique names of affected elements |
+| `vitruv4-migration` | the earlier runs on Vitruvius 4. What changed against Vitruvius 3.1.2 and MultiModelOCL: [`docs/vitruv4-migration.md`](docs/vitruv4-migration.md) |
+| [concon-ecmfa-2027-tool](https://gitlab.kit.edu/anne.koziolek/concon-ecmfa-2027-tool) | the sources of this engine and of the Galette, Knarr and Green forks at the commits of the paper, with a build script |
+| [concon-ecmfa-2027-replication](https://gitlab.kit.edu/anne.koziolek/concon-ecmfa-2027-replication) | the experiments, raw results, baselines and the scripts that recompute the paper's tables |
+
+The table below was written for the Vitruvius 3.1.2 version. Where it names MultiModelOCL, `main` now uses VitruvOCL.
 
 ## Contents
 
 | Path | Role |
 |---|---|
 | `core/` | **The Mode-2 core, independent of the Vitruvius version and of the OCL evaluator** (since 2026-11-10): `Mode2Analysis` (exploration, symbolic realization, regions, nominal check, classification of requested points, verdict classes; options: `extents` off for classification only, `maxPaths`; solver limits `mode2.checkTimeoutMs`, `mode2.bisectTimeoutMs`, `mode2.bisectTolerance`, a hard wall-clock limit per Z3 call), `Mode2Backend` (what a VSUM framework supplies: annotations, isolated checkouts, commit, verdicts per invariant), `Mode2Result`, `UncertaintySource`, `Exprs`, `Mode2Solver`, `Mode2SolverServer`. Its own Maven project; `scripts/mvn.sh` installs it first. A second backend, for the brake demonstrator (Vitruvius 4, VitruvOCL), lives with the demonstrator integration in the stack repository (`demonstrator-mode2/`) |
-| `src/main/java/uncertaintree/mode2/Mode2Engine.java` | The UncertainTree backend (Vitruvius 3.1.2, MultiModelOCL): Mode 2 on Mode 1's inputs (VSUM folder, CPRs, root types, OCL file); sources from the uncertainty annotations; API unchanged (`Config`, `AttributeChange`, `analyze()`) |
+| `src/main/java/uncertaintree/mode2/Mode2Engine.java` | The UncertainTree backend (Vitruvius 4.0.2, VitruvOCL): Mode 2 on Mode 1's inputs (VSUM folder, CPRs, root types, OCL file); sources from the uncertainty annotations; API unchanged (`Config`, `AttributeChange`, `analyze()`) |
 | `core/.../Mode2Result.java` | JSON result: regions with verdicts, extents, probability (uniform prior, box regions) and elements added or removed against the nominal model; affected attributes; dependency check per annotated attribute (independent, rewritten, derived, resolved, untouched); elements varying between regions; nominal/fixpoint check; statistics |
 | `core/.../Mode2SolverServer.java`, `Mode2Solver.java` | Z3 in a separate plain JVM; one connection and one incremental Z3 Solver per analysis (`Mode2Solver.endAnalysis`), `TCP_NODELAY`; the worker keeps one solver process for its lifetime; diagnosis properties `mode2.dumpQueries` (every request, for offline replay) and `mode2.dumpSlowQueries` (SMT-LIB); `mode2.bounds` = `search` (default) or `optimize` for region bounds |
 | `OclPipeline.java` | MultiModelOCL's stages (parse, symbol table, type check, evaluation) with the parse tree cached per invariant text; timing per stage in `phaseMillis` |
@@ -28,7 +38,9 @@ Mode 2 of UncertainTree: symbolic execution of consistency preservation with CoC
 
 ## Build and run
 
-Requires the stack's Bell builds (Green, Galette, Knarr) in the separate Maven repository `/workspace/.m2-bell`, UncertainTreeDev's brake case installed there, and Knarr's instrumented JDK (`/workspace/knarr-bell/knarr/target/galette/java`). The stack's `scripts/build-mode2-stack.sh` builds all of it (the stack's devcontainer post-create runs it); manual commands: `docs/mode2-log.md`, section "Reproduce".
+The simplest way to build the engine of the paper from scratch is `build.sh` in the tool package [concon-ecmfa-2027-tool](https://gitlab.kit.edu/anne.koziolek/concon-ecmfa-2027-tool). In the development container:
+
+Requires the stack's Bell builds (Green, Galette, Knarr) in the separate Maven repository `/workspace/.m2-v4` (a copy of the stack's `.m2-bell` plus Vitruvius 4.0.2 and VitruvOCL), UncertainTreeDev's brake case installed there, and Knarr's instrumented JDK (`/workspace/knarr-bell/knarr/target/galette/java`). The stack's `scripts/build-mode2-stack.sh` builds all of it (the stack's devcontainer post-create runs it); manual commands: `docs/mode2-log.md`, section "Reproduce".
 
 ```
 scripts/mvn.sh verify
