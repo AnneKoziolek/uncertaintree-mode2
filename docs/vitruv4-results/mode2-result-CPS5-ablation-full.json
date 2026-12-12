@@ -1,0 +1,612 @@
+{
+  "scenario" : "CPS5-full",
+  "sources" : [ {
+    "variable" : "BrakeDiscDiameterUncertainty_diameterInMM",
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "min" : 325,
+    "max" : 337,
+    "nominal" : 330,
+    "type" : "int",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc#diameterInMM" ],
+    "choices" : [ ]
+  }, {
+    "variable" : "CADSensorExistenceUncertainty_exists",
+    "uncertainty" : "CADSensorExistenceUncertainty",
+    "element" : "http://vitruv.tools/cad/model::Box::pad_wear_sensor_box",
+    "attribute" : "__uncertaintree_exists__",
+    "min" : 0,
+    "max" : 1,
+    "nominal" : 1,
+    "type" : "existence",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/cad/model::Box::pad_wear_sensor_box#__uncertaintree_exists__" ],
+    "choices" : [ ]
+  } ],
+  "unsupported" : [ ],
+  "regions" : [ {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 325, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "!(!=(CADSensorExistenceUncertainty_exists, 0))", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.19230769230769232,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 325, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(10625.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.19230769230769232,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 335 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "!(!=(CADSensorExistenceUncertainty_exists, 0))", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.23076923076923078,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 335 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.23076923076923078,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 336, 337 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "!(!=(CADSensorExistenceUncertainty_exists, 0))", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "!(<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0))" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : false
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.07692307692307693,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 336, 337 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "!(<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0))" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : false
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.07692307692307693,
+    "elementsAdded" : [ "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  } ],
+  "nominal" : {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "fixpointConfirmed" : true,
+    "region" : 3,
+    "structureDiffers" : true,
+    "outsideDomain" : false
+  },
+  "probabilityModel" : "uniform over each source's integer domain, sources independent",
+  "elementsVaryingBetweenRegions" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D" ],
+  "annotationChecks" : [ {
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "symbolic" : true,
+    "status" : "rewritten",
+    "dependsOn" : [ "BrakeDiscDiameterUncertainty_diameterInMM" ],
+    "expression" : "R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))",
+    "identityOnDomain" : true,
+    "paths" : {
+      "rewritten" : 6
+    }
+  }, {
+    "uncertainty" : "CADSensorExistenceUncertainty",
+    "element" : "http://vitruv.tools/cad/model::Box::pad_wear_sensor_box",
+    "attribute" : "__uncertaintree_exists__",
+    "symbolic" : true,
+    "status" : "untouched",
+    "dependsOn" : [ ],
+    "expression" : null,
+    "identityOnDomain" : null,
+    "paths" : { }
+  } ],
+  "verdictClasses" : [ {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "consistent" : true,
+    "regions" : [ 0, 1 ],
+    "probability" : 0.38461538461538464
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "regions" : [ 2, 3 ],
+    "probability" : 0.46153846153846156
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : false
+    },
+    "consistent" : false,
+    "regions" : [ 4, 5 ],
+    "probability" : 0.15384615384615385
+  } ],
+  "points" : [ {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 326,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 327,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 328,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 3,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 2,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 3,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 2,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 3,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 2,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 3,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 333,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 2,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 3,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 334,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 2,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 3,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 335,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 2,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 5,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 336,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "CADSensorExistenceUncertainty_exists" : 1
+    },
+    "region" : 5,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 337,
+      "CADSensorExistenceUncertainty_exists" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  } ],
+  "stats" : {
+    "concreteExecutions" : 6,
+    "divergences" : 0,
+    "solverQueries" : 287,
+    "coverageGaps" : 0,
+    "solverUnknowns" : 0,
+    "pathBoundReached" : false,
+    "complete" : true,
+    "solverUnknownReasons" : { },
+    "solverMillis" : 3731,
+    "totalMillis" : 7986,
+    "pathMillis" : [ 632, 571, 558, 528, 571, 551 ],
+    "phaseMillis" : {
+      "discoverSources" : 121,
+      "solverStart" : 457,
+      "path.checkout" : 825,
+      "path.setAndCommit" : 1200,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 97,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 257,
+      "path.ocl.BoxnoIntersectWithBoxDifferentNamespace" : 357,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 87,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 59,
+      "path.ocl.CylinderNoIntersectWithBoxDifferentNamespace" : 153,
+      "ocl.ventilated.symbolsAndTypes" : 1,
+      "ocl.ventilated.evaluate" : 0,
+      "path.ocl.ventilated" : 6,
+      "path.tagScan" : 25,
+      "path.total" : 3411,
+      "regions" : 1930,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 10,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 31,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 8,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 3,
+      "ocl.nominal.ventilated.symbolsAndTypes" : 0,
+      "ocl.nominal.ventilated.evaluate" : 0,
+      "nominalCheck" : 177,
+      "classify" : 296,
+      "solver.write" : 336,
+      "solver.readReply" : 86,
+      "analyze.total" : 7986
+    }
+  }
+}

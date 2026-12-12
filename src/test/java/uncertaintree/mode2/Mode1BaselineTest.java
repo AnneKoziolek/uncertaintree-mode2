@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import tools.vitruv.framework.views.View;
 import tools.vitruv.framework.vsum.VirtualModel;
 import uncertainty.UncertaintyAnnotationRepository;
-import uncertaintree.ocl.CliOclEvaluator;
 import uncertaintree.ocl.OclConstraintResult;
 import uncertaintree.ocl.OclEvaluationResult;
 import uncertaintree.stateextraction.DefaultEObjectStateSpaceExplorer;
@@ -30,13 +29,14 @@ import uncertaintree.vsum.execution.VsumStateExecutor;
 
 /**
  * Mode-1 baseline (plain JVM, surefire): UncertainTree's real Mode 1, called as in
- * UncertainTreeDev's CPS1 test (state explorer, isolated execution, CLI OCL evaluator),
+ * UncertainTreeDev's CPS1 test (state explorer, isolated execution), with VitruvOCL on the committed
+ * files instead of MultiModelOCL's CLI (branch vitruv4-migration, {@link VitruvOclFileEvaluator}),
  * writes every explored state with its verdicts to target/mode1-baseline-&lt;scenario&gt;.json.
  * Mode2EngineITCase compares Mode 2's regions against it point by point.
  */
 class Mode1BaselineTest {
     static final Path ECORE_DIR = Path.of(System.getProperty("ut.ecoreDir",
-            "/workspace/UncertainTreeDev/BrakeCaseStudy/Maven_Project/model/src/main/ecore"));
+            "brakecase-v4/model/src/main/ecore")).toAbsolutePath();
 
     @BeforeAll
     static void packages() {
@@ -99,7 +99,7 @@ class Mode1BaselineTest {
 
         Path results = Path.of("target", "mode1-results-" + scenario).toAbsolutePath();
         Files.createDirectories(results);
-        CliOclEvaluator ocl = new CliOclEvaluator(Scenarios.oclFile(scenario), results);
+        VitruvOclFileEvaluator ocl = new VitruvOclFileEvaluator(Scenarios.oclFile(scenario));
         VsumStateExecutor<VitruvTestViewDefinition> executor =
                 new VsumStateExecutor<>(new CopyingVitruvViewProvider(util, new IdBasedVsumObjectResolver()));
         VitruvTestViewDefinition def = new VitruvTestViewDefinition(vsumState, Scenarios.cps(scenario), rootTypes);

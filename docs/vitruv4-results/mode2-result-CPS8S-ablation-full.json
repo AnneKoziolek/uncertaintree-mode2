@@ -1,0 +1,4261 @@
+{
+  "scenario" : "CPS8S-full",
+  "sources" : [ {
+    "variable" : "BrakeDiscDiameterUncertainty_diameterInMM",
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "min" : 329,
+    "max" : 332,
+    "nominal" : 330,
+    "type" : "int",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc#diameterInMM" ],
+    "choices" : [ ]
+  }, {
+    "variable" : "CADSensorExistenceUncertainty_exists",
+    "uncertainty" : "CADSensorExistenceUncertainty",
+    "element" : "http://vitruv.tools/cad/model::Box::pad_wear_sensor_box",
+    "attribute" : "__uncertaintree_exists__",
+    "min" : 0,
+    "max" : 1,
+    "nominal" : 1,
+    "type" : "existence",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/cad/model::Box::pad_wear_sensor_box#__uncertaintree_exists__" ],
+    "choices" : [ ]
+  }, {
+    "variable" : "BrakeDiscIsVentilatedUncertainty_ventilated",
+    "uncertainty" : "BrakeDiscIsVentilatedUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "ventilated",
+    "min" : 0,
+    "max" : 1,
+    "nominal" : 1,
+    "type" : "choice",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc#ventilated" ],
+    "choices" : [ "false", "true" ]
+  }, {
+    "variable" : "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM",
+    "uncertainty" : "BrakeDiscCenteringDiameterDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "centeringDiameterInMM",
+    "min" : 1,
+    "max" : 1,
+    "nominal" : 166,
+    "type" : "int",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc#centeringDiameterInMM" ],
+    "choices" : [ ]
+  }, {
+    "variable" : "BrakePadOEMNumberStringUncertainty_OEM_number",
+    "uncertainty" : "BrakePadOEMNumberStringUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakePad::id3_front_brake_pad",
+    "attribute" : "OEM_number",
+    "min" : 0,
+    "max" : 1,
+    "nominal" : 1,
+    "type" : "choice",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/brakesystem/model::BrakePad::id3_front_brake_pad#OEM_number" ],
+    "choices" : [ "OE 1EA698151 — VW / CUPRA", "OE 1EA698151L — VW / CUPRA" ]
+  } ],
+  "unsupported" : [ "SimulinkParameterBlockPistonDiameterContinousUncertainty on Parameter: type class java.lang.String not yet symbolic (kept nominal)" ],
+  "regions" : [ {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 329, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 0, 0 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "!(!=(CADSensorExistenceUncertainty_exists, 0))", "!(!=(BrakeDiscIsVentilatedUncertainty_ventilated, 0))", "!(!=(BrakePadOEMNumberStringUncertainty_OEM_number, 0))", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.03125,
+    "elementsAdded" : [ "BooleanParameter", "NumericParameter", "NumericParameter", "StringParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 329, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 0, 0 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "!(!=(BrakeDiscIsVentilatedUncertainty_ventilated, 0))", "!(!=(BrakePadOEMNumberStringUncertainty_OEM_number, 0))", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(10625.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.03125,
+    "elementsAdded" : [ "BooleanParameter", "NumericParameter", "NumericParameter", "StringParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 329, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 1, 1 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(BrakeDiscIsVentilatedUncertainty_ventilated, 1)", "!(!=(CADSensorExistenceUncertainty_exists, 0))", "!(!=(BrakePadOEMNumberStringUncertainty_OEM_number, 0))", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.03125,
+    "elementsAdded" : [ "NumericParameter", "NumericParameter", "StringParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 329, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 0, 0 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(BrakePadOEMNumberStringUncertainty_OEM_number, 1)", "!(!=(CADSensorExistenceUncertainty_exists, 0))", "!(!=(BrakeDiscIsVentilatedUncertainty_ventilated, 0))", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.03125,
+    "elementsAdded" : [ "BooleanParameter", "NumericParameter", "NumericParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 332 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 0, 0 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "!(!=(CADSensorExistenceUncertainty_exists, 0))", "!(!=(BrakeDiscIsVentilatedUncertainty_ventilated, 0))", "!(!=(BrakePadOEMNumberStringUncertainty_OEM_number, 0))", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.09375,
+    "elementsAdded" : [ "BooleanParameter", "NumericParameter", "NumericParameter", "StringParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 329, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 1, 1 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "==(BrakeDiscIsVentilatedUncertainty_ventilated, 1)", "!(!=(BrakePadOEMNumberStringUncertainty_OEM_number, 0))", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(10625.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.03125,
+    "elementsAdded" : [ "NumericParameter", "NumericParameter", "StringParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 329, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 0, 0 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "==(BrakePadOEMNumberStringUncertainty_OEM_number, 1)", "!(!=(BrakeDiscIsVentilatedUncertainty_ventilated, 0))", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(10625.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.03125,
+    "elementsAdded" : [ "BooleanParameter", "NumericParameter", "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 332 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 0, 0 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "!(!=(BrakeDiscIsVentilatedUncertainty_ventilated, 0))", "!(!=(BrakePadOEMNumberStringUncertainty_OEM_number, 0))", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.09375,
+    "elementsAdded" : [ "BooleanParameter", "NumericParameter", "NumericParameter", "StringParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 329, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 1, 1 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(BrakeDiscIsVentilatedUncertainty_ventilated, 1)", "==(BrakePadOEMNumberStringUncertainty_OEM_number, 1)", "!(!=(CADSensorExistenceUncertainty_exists, 0))", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.03125,
+    "elementsAdded" : [ "NumericParameter", "NumericParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 332 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 1, 1 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(BrakeDiscIsVentilatedUncertainty_ventilated, 1)", "!(!=(CADSensorExistenceUncertainty_exists, 0))", "!(!=(BrakePadOEMNumberStringUncertainty_OEM_number, 0))", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.09375,
+    "elementsAdded" : [ "NumericParameter", "NumericParameter", "StringParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 332 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 0, 0 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(BrakePadOEMNumberStringUncertainty_OEM_number, 1)", "!(!=(CADSensorExistenceUncertainty_exists, 0))", "!(!=(BrakeDiscIsVentilatedUncertainty_ventilated, 0))", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.09375,
+    "elementsAdded" : [ "BooleanParameter", "NumericParameter", "NumericParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 329, 329 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 1, 1 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "==(BrakeDiscIsVentilatedUncertainty_ventilated, 1)", "==(BrakePadOEMNumberStringUncertainty_OEM_number, 1)", "!(<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0))))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(9025.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<=(10625.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : true,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.03125,
+    "elementsAdded" : [ "NumericParameter", "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 332 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 1, 1 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 0, 0 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "==(BrakeDiscIsVentilatedUncertainty_ventilated, 1)", "!(!=(BrakePadOEMNumberStringUncertainty_OEM_number, 0))", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.09375,
+    "elementsAdded" : [ "NumericParameter", "NumericParameter", "StringParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 332 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 0, 0 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "==(BrakePadOEMNumberStringUncertainty_OEM_number, 1)", "!(!=(BrakeDiscIsVentilatedUncertainty_ventilated, 0))", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.09375,
+    "elementsAdded" : [ "BooleanParameter", "NumericParameter", "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 332 ],
+      "CADSensorExistenceUncertainty_exists" : [ 0, 0 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 1, 1 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(BrakeDiscIsVentilatedUncertainty_ventilated, 1)", "==(BrakePadOEMNumberStringUncertainty_OEM_number, 1)", "!(!=(CADSensorExistenceUncertainty_exists, 0))", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.09375,
+    "elementsAdded" : [ "NumericParameter", "NumericParameter" ],
+    "elementsRemoved" : [ "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "Vector3D", "Vector3D", "Vector3D" ]
+  }, {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 330, 332 ],
+      "CADSensorExistenceUncertainty_exists" : [ 1, 1 ],
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : [ 1, 1 ],
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : [ 1, 1 ],
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : [ 1, 1 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ "==(CADSensorExistenceUncertainty_exists, 1)", "==(BrakeDiscIsVentilatedUncertainty_ventilated, 1)", "==(BrakePadOEMNumberStringUncertainty_OEM_number, 1)", "<=(27225.0, *(/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0), /(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)))", "<(BV2R(R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))), 336.0)" ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))"
+    }, {
+      "element" : "NumericParameter",
+      "attribute" : "value",
+      "expression" : "BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))"
+    }, {
+      "element" : "http://vitruv.tools/cad/model::Cylinder::id3_front_brake_disc_cylinder",
+      "attribute" : "radius",
+      "expression" : "/(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM))), 2.0)"
+    } ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 0.09375,
+    "elementsAdded" : [ "NumericParameter", "NumericParameter" ],
+    "elementsRemoved" : [ ]
+  } ],
+  "nominal" : {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 166,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "fixpointConfirmed" : false,
+    "region" : -1,
+    "structureDiffers" : false,
+    "outsideDomain" : true
+  },
+  "probabilityModel" : "uniform over each source's integer domain, sources independent",
+  "elementsVaryingBetweenRegions" : [ "BooleanParameter", "Box http://vitruv.tools/cad/model::Box::pad_wear_sensor_box", "Coordinate http://vitruv.tools/cad/model::Coordinate::id3_front_left_caliper_pad_wear_sensor_box_origin_coordinate", "StringParameter", "Vector3D" ],
+  "annotationChecks" : [ {
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "symbolic" : true,
+    "status" : "rewritten",
+    "dependsOn" : [ "BrakeDiscDiameterUncertainty_diameterInMM" ],
+    "expression" : "R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscDiameterUncertainty_diameterInMM)))))",
+    "identityOnDomain" : true,
+    "paths" : {
+      "rewritten" : 16
+    }
+  }, {
+    "uncertainty" : "CADSensorExistenceUncertainty",
+    "element" : "http://vitruv.tools/cad/model::Box::pad_wear_sensor_box",
+    "attribute" : "__uncertaintree_exists__",
+    "symbolic" : true,
+    "status" : "untouched",
+    "dependsOn" : [ ],
+    "expression" : null,
+    "identityOnDomain" : null,
+    "paths" : { }
+  }, {
+    "uncertainty" : "BrakeDiscIsVentilatedUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "ventilated",
+    "symbolic" : true,
+    "status" : "untouched",
+    "dependsOn" : [ ],
+    "expression" : null,
+    "identityOnDomain" : null,
+    "paths" : { }
+  }, {
+    "uncertainty" : "BrakeDiscCenteringDiameterDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "centeringDiameterInMM",
+    "symbolic" : true,
+    "status" : "rewritten",
+    "dependsOn" : [ "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" ],
+    "expression" : "R2BV(ROUND(BV2R(EXTRACT(SIGN_EXTEND(BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM)))))",
+    "identityOnDomain" : true,
+    "paths" : {
+      "rewritten" : 16
+    }
+  }, {
+    "uncertainty" : "BrakePadOEMNumberStringUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakePad::id3_front_brake_pad",
+    "attribute" : "OEM_number",
+    "symbolic" : true,
+    "status" : "untouched",
+    "dependsOn" : [ ],
+    "expression" : null,
+    "identityOnDomain" : null,
+    "paths" : { }
+  }, {
+    "uncertainty" : "SimulinkParameterBlockPistonDiameterContinousUncertainty",
+    "element" : "Parameter",
+    "attribute" : "value",
+    "symbolic" : false,
+    "status" : "untouched",
+    "dependsOn" : [ ],
+    "expression" : null,
+    "identityOnDomain" : null,
+    "paths" : { }
+  } ],
+  "verdictClasses" : [ {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : true,
+      "ventilated" : true
+    },
+    "consistent" : true,
+    "regions" : [ 0, 1, 2, 3, 5, 6, 8, 11 ],
+    "probability" : 0.25
+  }, {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "regions" : [ 4, 7, 9, 10, 12, 13, 14, 15 ],
+    "probability" : 0.75
+  } ],
+  "points" : [ {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 1,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 6,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 6,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 6,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 6,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 6,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 6,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 6,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 6,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 5,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 5,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 5,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 5,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 5,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 5,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 5,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 5,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 11,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 11,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 11,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 11,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 11,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 11,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 11,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 11,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 0,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 3,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 2,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 2,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 2,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 2,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 2,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 2,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 2,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 2,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 8,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 8,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 8,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 8,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 8,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 8,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 8,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 329,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 8,
+    "consistent" : true,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 331,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 7,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 13,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 12,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 1,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 15,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 4,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 0,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 10,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 0
+    },
+    "region" : 9,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  }, {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 332,
+      "CADSensorExistenceUncertainty_exists" : 0,
+      "BrakeDiscIsVentilatedUncertainty_ventilated" : 1,
+      "BrakeDiscCenteringDiameterDiameterUncertainty_centeringDiameterInMM" : 1,
+      "BrakePadOEMNumberStringUncertainty_OEM_number" : 1
+    },
+    "region" : 14,
+    "consistent" : false,
+    "unexplored" : false,
+    "undecided" : false,
+    "ignored" : [ ]
+  } ],
+  "stats" : {
+    "concreteExecutions" : 16,
+    "divergences" : 0,
+    "solverQueries" : 3730,
+    "coverageGaps" : 0,
+    "solverUnknowns" : 0,
+    "pathBoundReached" : false,
+    "complete" : true,
+    "solverUnknownReasons" : { },
+    "solverMillis" : 18575,
+    "totalMillis" : 28349,
+    "pathMillis" : [ 547, 489, 643, 586, 719, 480, 467, 476, 576, 604, 605, 466, 481, 480, 558, 501 ],
+    "phaseMillis" : {
+      "discoverSources" : 147,
+      "solverStart" : 487,
+      "path.checkout" : 1778,
+      "path.setAndCommit" : 3268,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 211,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 493,
+      "path.ocl.BoxnoIntersectWithBoxDifferentNamespace" : 717,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 189,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 159,
+      "path.ocl.CylinderNoIntersectWithBoxDifferentNamespace" : 363,
+      "ocl.ventilated.symbolsAndTypes" : 1,
+      "ocl.ventilated.evaluate" : 1,
+      "path.ocl.ventilated" : 17,
+      "path.tagScan" : 308,
+      "path.total" : 8678,
+      "regions" : 6825,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 8,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 27,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 8,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 4,
+      "ocl.nominal.ventilated.symbolsAndTypes" : 0,
+      "ocl.nominal.ventilated.evaluate" : 0,
+      "nominalCheck" : 232,
+      "classify" : 7098,
+      "solver.write" : 5508,
+      "solver.readReply" : 338,
+      "analyze.total" : 28349
+    }
+  }
+}

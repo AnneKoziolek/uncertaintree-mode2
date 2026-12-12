@@ -37,6 +37,13 @@ public class Mode2EngineITCase {
         Assertions.assertFalse(r.stats.solverRoles.containsKey("other"), "a query without role: " + r.stats.solverRoles);
         Assertions.assertEquals("UNSAT", r.stats.coverage, "the final coverage query proves that the regions cover the domain");
         Assertions.assertTrue(r.stats.unknownRecords.isEmpty(), r.stats.unknownRecords.toString());
+        // todo C15: an affected element is named uniquely, also when it has no id attribute
+        for (Mode2Result.Region g : r.regions) {
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            for (Mode2Result.Affected a : g.affected) {
+                Assertions.assertTrue(seen.add(a.element + "#" + a.attribute), "duplicate affected element " + a.element + "#" + a.attribute);
+            }
+        }
     }
 
     @Test
@@ -146,6 +153,9 @@ public class Mode2EngineITCase {
         Assertions.assertEquals(1, r.regions.size(), "the change makes every input take the same path");
         Assertions.assertEquals(1.0, r.regions.get(0).probability, 1e-9);
         Assertions.assertFalse(r.regions.get(0).consistent, "d = 333 violates the caliper check");
+        // todo C14: the single path has no branch decision, its region is the whole domain
+        Assertions.assertEquals(0, r.stats.coverageGaps, "an empty path condition covers the domain");
+        Assertions.assertTrue(r.stats.complete, "complete: " + r.stats.coverage);
     }
 
     /**

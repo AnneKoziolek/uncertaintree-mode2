@@ -19,8 +19,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import tools.vitruv.framework.views.View;
 import tools.vitruv.framework.vsum.VirtualModel;
-import tools.vitruv.multimodelocl.evaluator.Value;
-import tools.vitruv.multimodelocl.pipeline.OCLCompiler;
+import tools.vitruv.dsls.vitruvocl.evaluator.Value;
+import tools.vitruv.dsls.vitruvocl.pipeline.VitruvOCLCompiler;
 import uncertaintree.utils.VsumUtils;
 import uncertaintree.vsum.IdAttributeHandleStrategy;
 import uncertaintree.vsum.execution.CopyingVitruvViewProvider;
@@ -32,9 +32,9 @@ import za.ac.sun.cs.green.expr.Expression;
 /**
  * Mode-2 probe 2: observed evaluation of CPS1's OCL constraints.
  *
- * <p>After the symbolic commit of probe 1, MultiModelOCL (unchanged) evaluates each
+ * <p>After the symbolic commit of probe 1, VitruvOCL (unchanged; MultiModelOCL on main) evaluates each
  * invariant of {@code overlapping.ocl} on the live, tagged model in the same JVM.
- * With {@code tools.vitruv.multimodelocl.} among the recording prefixes, its
+ * With {@code tools.vitruv.dsls.vitruvocl.} among the recording prefixes, its
  * comparisons on tagged values become path constraints: the verdict as a constraint
  * over the diameter (NIER Sec. 4.3, "evaluators expose their verdict as a constraint").
  */
@@ -95,13 +95,13 @@ public class Cps1ObservedOclITCase {
                 String name = inv.substring(0, inv.indexOf(':') + 1).replaceAll("\\s+", " ");
                 int before = PathUtils.getCurPC().branchConstraints.size();
                 long t1 = System.nanoTime();
-                OCLCompiler compiler = new OCLCompiler(wrapper, null);
+                VitruvOCLCompiler compiler = new VitruvOCLCompiler(wrapper, null);
                 Value v = compiler.compile(inv);
                 long ms = (System.nanoTime() - t1) / 1_000_000;
                 List<Expression> added = new ArrayList<>(
                         PathUtils.getCurPC().branchConstraints.subList(before,
                                 PathUtils.getCurPC().branchConstraints.size()));
-                System.out.println("[mode2-ocl] " + name + " -> " + (v == null ? "null" : v.getValue())
+                System.out.println("[mode2-ocl] " + name + " -> " + (v == null ? "null" : v.toString())
                         + " errors=" + compiler.hasErrors() + " (" + ms + " ms), new constraints: " + added.size());
                 for (int k = 0; k < Math.min(added.size(), 12); k++) {
                     System.out.println("[mode2-ocl]     " + added.get(k));

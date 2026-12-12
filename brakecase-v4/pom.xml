@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  UncertainTree's brake case study on Vitruvius 4 (branch vitruv4-migration of uncertaintree-mode2).
+
+  Copied from UncertainTreeDev master @ 7b067a6 (github.com/Yabbies/UncertainTreeDev):
+    model/        <- BrakeCaseStudy/Maven_Project/model        (metamodels incl. uncertainty.ecore, unchanged)
+    consistency/  <- BrakeCaseStudy/Maven_Project/consistency  (Reactions, unchanged)
+    uncertaintree-core/ <- shared/uncertaintree-core           (UncertainTree's Mode 1 core, unchanged sources)
+  Only the build changed: Vitruvius 4.0.2 instead of 3.1.2, own Maven coordinates
+  (uncertaintree.mode2.brakecase) so nothing collides with the Methodologist-template coordinates.
+  Licence: see brakecase-v4/README.md.
+
+  Build: scripts/mvn.sh installs it (MODE2_REPO=/workspace/.m2-v4).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>tools.vitruv</groupId>
+        <artifactId>parent</artifactId>
+        <version>4.0.2</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>uncertaintree.mode2.brakecase</groupId>
+    <artifactId>brakecase-v4</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>model</module>
+        <module>consistency</module>
+        <module>uncertaintree-core</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <vitruv.version>4.0.2</vitruv.version>
+        <checkstyle.skip>true</checkstyle.skip>
+        <spotless.check.skip>true</spotless.check.skip>
+        <jacoco.skip>true</jacoco.skip>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.change.atomic</artifactId><version>${vitruv.version}</version></dependency>
+            <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.change.composite</artifactId><version>${vitruv.version}</version></dependency>
+            <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.change.interaction</artifactId><version>${vitruv.version}</version></dependency>
+            <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.change.propagation</artifactId><version>${vitruv.version}</version></dependency>
+            <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.change.testutils.integration</artifactId><version>${vitruv.version}</version></dependency>
+            <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.dsls.reactions.runtime</artifactId><version>${vitruv.version}</version></dependency>
+            <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.framework.views</artifactId><version>${vitruv.version}</version></dependency>
+            <dependency><groupId>tools.vitruv</groupId><artifactId>tools.vitruv.framework.vsum</artifactId><version>${vitruv.version}</version></dependency>
+            <!-- EMF as Vitruvius 4.0.2 uses it (tools.vitruv:tools.vitruv.change:4.0.2) -->
+            <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.common</artifactId><version>2.46.0</version></dependency>
+            <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.ecore</artifactId><version>2.43.0</version></dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

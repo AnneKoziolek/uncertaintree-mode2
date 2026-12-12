@@ -1,0 +1,84 @@
+import java.io.File;
+
+
+
+import "http://vitruv.tools/methodologisttemplate/simulink" as simulink
+import "http://vitruv.tools/methodologisttemplate/autosar" as autosar
+
+reactions: simulink2autosar
+in reaction to changes in simulink
+execute actions in autosar
+
+
+// Root Reactions
+reaction SimulinkModelInsertedAsRoot {
+    after element simulink::SimulinkModel inserted as root
+    call createAndRegisterRoot(newValue)
+}
+
+routine createAndRegisterRoot(simulink::SimulinkModel model) {
+    match {
+        require absence of autosar::AUTOSAR corresponding to model
+    }
+    create {
+        val mAutosar = new autosar::AUTOSAR
+    }
+    update {
+        persistProjectRelative(model, mAutosar, new File("").toString() + "autosar.xml")
+        addCorrespondenceBetween(model, mAutosar)
+    }
+}
+
+reaction SimulinkModelDeletedAsRoot {
+    after element simulink::SimulinkModel deleted
+    call deleteAndUnregisterRoot(affectedEObject)
+}
+
+routine deleteAndUnregisterRoot(simulink::SimulinkModel model) {
+    match {
+       val mAutosar = retrieve autosar::AUTOSAR corresponding to model 
+    }
+    update {
+        removeCorrespondenceBetween(model, mAutosar)
+        removeObject(mAutosar)
+    }
+}
+
+// Block Reactions
+reaction SimulinkBlockInserted {
+    after element simulink::Block inserted in simulink::SimulinkModel[contains]
+    call createCorrespondingAutoSarComponent(newValue)
+}
+
+routine createCorrespondingAutoSarComponent(simulink::Block block) {
+    match {
+        val mAutosarModel = retrieve autosar::AUTOSAR corresponding to block.eContainer()
+    }
+    create {
+        val mComponent = new autosar::AtomicSwComponentType
+        
+        
+    }
+    update {
+        if (mAutosarModel.arpackage.size == 0) {
+            createDefaultARPackageIfNotExists(mAutosarModel)
+        }
+        val mARPackage = mAutosarModel.arpackage.get(0)
+        mComponent.setShortName(block.name)
+        mARPackage.elements.add(mComponent)
+        addCorrespondenceBetween(block, mComponent)
+        
+        
+    }
+}
+
+
+routine createDefaultARPackageIfNotExists(autosar::AUTOSAR mAutosarModel) {
+    create{
+        val newPackage = new autosar::ARPackage
+    }
+    update {   
+        newPackage.setShortName("DefaultPackage")    
+        mAutosarModel.arpackage.add(newPackage)
+    }
+}

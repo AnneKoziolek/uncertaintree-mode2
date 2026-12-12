@@ -37,6 +37,57 @@ public final class Mode2Result {
     public List<String> elementsVaryingBetweenRegions = new ArrayList<>();
     /** Per annotated attribute (symbolic or not): what the rules did with it on the explored paths. */
     public List<AnnotationCheck> annotationChecks = new ArrayList<>();
+    /** Set when option roundTrip executed a representative at a current value. */
+    public RoundTrip roundTrip;
+
+    public static final class RoundTrip {
+        /** Paths that used a round trip. */
+        public int paths;
+        /** False if the models after a round trip differed from the models before it. */
+        public boolean restores = true;
+        /** Paths executed again without a round trip, because the round trip did not restore the models. */
+        public int fallbacks;
+        /** Up to 20 differences ("before only: ..." / "after only: ..."). */
+        public List<String> differences = new ArrayList<>();
+    }
+
+    /** Set by Mode2Analysis.revalidate: whether the regions of an earlier analysis were reused. */
+    public Revalidation revalidation;
+
+    public static final class Revalidation {
+        /** True if every stored region's representative took the stored path again: regions and extents are the stored ones, verdicts are new. */
+        public boolean reused;
+        /** 1-based index of the first stored region whose path condition changed (0 = none). */
+        public int changedRegion;
+        public String reason;
+        /** Concrete executions spent on the revalidation (one per stored region, plus the current state). */
+        public int executions;
+        public long millis;
+        /** Stored regions whose verdicts differ from the stored ones. */
+        public List<Integer> regionsWithNewVerdicts = new ArrayList<>();
+    }
+
+    /** Derived annotations (option derivedAnnotations; docs/derived-uncertainty.md). */
+    public List<DerivedAnnotation> derived = new ArrayList<>();
+
+    /** An attribute whose value depends on symbolic inputs, with its expression per region. */
+    public static final class DerivedAnnotation {
+        public String element;
+        public String attribute;
+        /** The symbolic inputs its expressions mention. */
+        public java.util.Set<String> sources = new java.util.TreeSet<>();
+        /** One piece per region in which the attribute carries an expression. */
+        public List<DerivedPiece> pieces = new ArrayList<>();
+    }
+
+    public static final class DerivedPiece {
+        /** 1-based index into regions; the region's pathConditionData holds its condition. */
+        public int region;
+        /** The whole expression in prefix form, for reading. */
+        public String expression;
+        /** The expression as read-back data (Exprs.write), or null if too deep to serialize. */
+        public String expressionData;
+    }
     /**
      * Regions with identical verdicts, merged for display: paths often differ by branches that
      * change no verdict (a rounding guard, a part the invariants exempt), so several regions can
@@ -45,6 +96,25 @@ public final class Mode2Result {
     public List<VerdictClass> verdictClasses = new ArrayList<>();
 
     /** Regions with identical verdicts; probability is their sum where every region has one. */
+    /**
+     * The regions grouped by their mapping to the target models (Mode2Analysis.mergedRegions):
+     * the members of a group have equal verdicts, equal expressions of the affected attributes
+     * and equal other attribute values. This is the partition reported to the engineer. The
+     * regions themselves stay one per executed path.
+     */
+    public List<MergedRegion> mergedRegions = new ArrayList<>();
+    /** Solver checks of the merge: queries, proved equal, not proved (with the first notes). */
+    public RegionMerge.Stats mergeChecks;
+
+    public static final class MergedRegion {
+        public Map<String, Boolean> verdicts = new LinkedHashMap<>();
+        public boolean consistent;
+        /** Indices into regions. The extent is the union of their path conditions. */
+        public List<Integer> regions = new ArrayList<>();
+        /** Sum of the members' probabilities, null if one of them has none. */
+        public Double probability;
+    }
+
     public static final class VerdictClass {
         public Map<String, Boolean> verdicts = new LinkedHashMap<>();
         public boolean consistent;
@@ -174,6 +244,8 @@ public final class Mode2Result {
         public List<String> pathCondition = new ArrayList<>();
         /** The same conjuncts unabbreviated (pathCondition cuts nested terms at depth 10 for display), for independent checks. */
         public List<String> pathConditionFull = new ArrayList<>();
+        /** The branch decisions of the path condition as read-back data (Exprs.write), only with derived annotations. */
+        public List<String> pathConditionData = new ArrayList<>();
         public boolean consistent;
         public Map<String, Boolean> verdicts = new LinkedHashMap<>();
         /** Model attributes whose value depends on uncertain variables, with their expression. */
@@ -289,8 +361,8 @@ public final class Mode2Result {
         public boolean pathBoundReached;
         /**
          * True if the final coverage query was proved unsatisfiable (no realization of the domain
-         * outside the explored regions, {@link #coverage} = UNSAT), no coverage gap occurred and the
-         * path bound was not reached: then the regions cover the domain. Solver checks that ended
+         * outside the explored regions, {@link #coverage} = UNSAT), no coverage gap occurred, the
+         * path bound was not reached and no divergence was seen: then the regions cover the domain. Solver checks that ended
          * UNKNOWN elsewhere (flips, bounds) do not affect this; see {@link #solverRoles}. A coverage
          * gap is assumed to be a sliver at a boundary of real values; the exploration does not check
          * this assumption.

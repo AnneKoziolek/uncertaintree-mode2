@@ -1,0 +1,281 @@
+import java.io.File;
+import tools.vitruv.change.interaction.UserInteractionOptions.WindowModality
+import java.util.Arrays
+
+import brakesystem.Brakesystem;
+import brakesystem.BrakeComponent;
+import brakesystem.ABSSensor;
+import brakesystem.BrakeCaliper;
+import brakesystem.BrakeHose;
+import brakesystem.BrakeDisk;
+
+import cad.StringParameter;
+import cad.NumericParameter;
+import cad.BooleanParameter;
+
+import "http://vitruv.tools/brakesystem/model" as brakesystem
+import "http://vitruv.tools/cad/model" as cad
+
+reactions: cad2brakesystem
+in reaction to changes in cad
+execute actions in brakesystem
+
+reaction CAD_ModelInsertedAsRoot {
+    after element cad::CAD_Model inserted as root
+    call createAndRegisterRoot(newValue)
+}
+
+routine createAndRegisterRoot(cad::CAD_Model model) {
+    match {
+        require absence of brakesystem::Brakesystem corresponding to model
+    }
+    create {
+        val mBrake = new brakesystem::Brakesystem
+    }
+    update {
+        persistProjectRelative(model, mBrake, new File("").toString() + "example.brakesystem")
+        addCorrespondenceBetween(model, mBrake)
+    }
+}
+
+
+reaction NameSpaceInserted {
+    after element cad::Namespace inserted in cad::CAD_Model[namespaces]
+    call createAndRegisterNamespace(newValue)
+}
+
+routine createAndRegisterNamespace(cad::Namespace namespace) {
+    match {
+        val mBrake = retrieve brakesystem::Brakesystem corresponding to namespace.eContainer()
+        require absence of brakesystem::BrakeComponent corresponding to namespace
+    }
+    update {
+        val componentType = userInteractor.singleSelectionDialogBuilder.message(
+    			"What brake component do you want to add to be correspondent to this namespace?").choices(
+    			Arrays.asList("ABSSensor","BrakeCaliper","BrakeHose","BrakeDisk")).windowModality(WindowModality.MODAL).
+    			startInteraction
+    		switch (componentType) {
+    			case 0:
+    				createABSSensor(namespace, mBrake)
+    			case 1:
+    				createBrakeCaliper(namespace, mBrake)
+    			case 2:
+                    createBrakeHose(namespace, mBrake)
+                case 3:
+                    createBrakeDisk(namespace, mBrake)
+    			default:
+    				return // do nothing
+    		}
+
+    }
+}
+
+routine createABSSensor(cad::Namespace namespace, brakesystem::Brakesystem mBrake) {
+    create {
+        val component = new brakesystem::ABSSensor
+    }
+    update {
+        addCorrespondenceBetween(namespace, component);
+        // we cannot use the BrakeComponents syntax because there is no setter I think, so we
+        // have to use the explicit getter syntax
+        mBrake.getBrakeComponents.add(component);
+    }
+}
+
+routine createBrakeCaliper(cad::Namespace namespace, brakesystem::Brakesystem mBrake) {
+    create {
+        val component = new brakesystem::BrakeCaliper
+    }
+    update {
+        addCorrespondenceBetween(namespace, component);
+        mBrake.getBrakeComponents.add(component);
+    }
+}
+
+routine createBrakeHose(cad::Namespace namespace, brakesystem::Brakesystem mBrake) {
+    create {
+        val component = new brakesystem::BrakeHose
+    }
+    update {
+        addCorrespondenceBetween(namespace, component);
+        mBrake.getBrakeComponents.add(component);
+    }
+}
+
+routine createBrakeDisk(cad::Namespace namespace, brakesystem::Brakesystem mBrake) {
+    create {
+        val component = new brakesystem::BrakeDisk
+    }
+    update {
+        addCorrespondenceBetween(namespace, component);
+        mBrake.getBrakeComponents.add(component);
+    }
+}
+
+// TODO Reaction for chaning the id of namespace
+
+// TODO: maybe avoid if this reaction is called by propagation of the attribute change (only for efficiency)
+reaction ParameterInserted {
+    after element cad::Parameter inserted in cad::Namespace[parameters]
+    call updateCorrespondingAttribute(newValue)
+}
+
+reaction ParameterValueChanged {
+    after attribute replaced at cad::StringParameter[value]
+    call updateCorrespondingAttribute(affectedEObject)
+}
+
+routine updateCorrespondingAttribute(cad::Parameter parameter) {
+    match {
+        val mBrakeComponent = retrieve brakesystem::BrakeComponent corresponding to parameter.eContainer()
+    }
+    update {
+        val name = parameter.name
+        if (name == "Specification Type" || name == "OEM Number" || name == "Fitting Position") {
+            updateBrakeComponent(parameter)
+            return
+        } 
+
+        // System.out.println("Updating BrakeComponent" + mBrakeComponent)
+
+        if (mBrakeComponent instanceof ABSSensor) {
+            updateABSSensor(parameter)
+        } else if (mBrakeComponent instanceof BrakeCaliper) {
+            updateBrakeCaliper(parameter)
+        } else if (mBrakeComponent instanceof BrakeHose) {
+            updateBrakeHose(parameter)
+        } else if (mBrakeComponent instanceof BrakeDisk) {
+            updateBrakeDisk(parameter)
+        } 
+    }
+}
+
+routine updateBrakeComponent(cad::Parameter parameter) {
+    match {
+        val mBrakeComponent = retrieve brakesystem::BrakeComponent corresponding to parameter.eContainer()
+    }
+    update {
+        val stringParam = parameter as StringParameter
+        switch (parameter.name) {
+            case "Specification Type":
+                mBrakeComponent.setSpecificationType(stringParam.value)
+            case "OEM Number":
+                mBrakeComponent.setOEM_number(stringParam.value)
+            case "Fitting Position":
+                mBrakeComponent.setFittingPosition(stringParam.value)
+            default:
+                return // Do nothing for unhandled parameters
+        }
+    }
+}
+
+routine updateABSSensor(cad::Parameter parameter) {
+    match {
+        val absSensor = retrieve brakesystem::ABSSensor corresponding to parameter.eContainer()
+    }
+    update {
+        if (parameter instanceof StringParameter && parameter.name == "Sensor Type") {
+            val stringParam = parameter as StringParameter
+            absSensor.setSensorType(stringParam.value)
+            return
+        }
+        if (parameter instanceof NumericParameter) {
+            val numericParam = parameter as NumericParameter
+            switch (numericParam.name) {
+                case "Fitting Depth":
+                    absSensor.setFittingDepth(Math.round(numericParam.value))
+                case "Number of Pins":
+                    absSensor.setNumberOfPins(Math.round(numericParam.value)) 
+                case "Length":
+                    absSensor.setLengthInMM(Math.round(numericParam.value))
+                default:
+                    return // Do nothing for unhandled numeric parameters
+            }
+            return
+        }
+    }
+}
+
+routine updateBrakeCaliper(cad::Parameter parameter) {
+    match {
+        val brakeCaliper = retrieve brakesystem::BrakeCaliper corresponding to parameter.eContainer()
+    }
+    update {
+        if (parameter instanceof NumericParameter) {
+            val numericParam = parameter as NumericParameter
+            switch (numericParam.name) {
+                case "Piston Diameter":
+                    brakeCaliper.setPistonDiameterInMM(Math.round(numericParam.value))
+                case "Brake Disk Thickness":
+                    brakeCaliper.setBrakeDiskThickness(Math.round(numericParam.value))
+                default:
+                    return // Do nothing for unhandled numeric parameters
+            }
+            return
+        }
+    }
+}
+
+routine updateBrakeHose(cad::Parameter parameter) {
+    match {
+        val brakeHose = retrieve brakesystem::BrakeHose corresponding to parameter.eContainer()
+    }
+    update {
+        if (parameter instanceof StringParameter ) {
+            val stringParam = parameter as StringParameter
+            switch (parameter.name) {
+                case "Thread 1":
+                    brakeHose.setThreadSize1(stringParam.value)
+                case "Thread 2":
+                    brakeHose.setThreadSize2(stringParam.value)
+                default:
+                    return // Do nothing for unhandled string parameters
+            }
+            return
+        }
+        if (parameter instanceof NumericParameter) {
+            val numericParam = parameter as NumericParameter
+            if (numericParam.name == "Length") {
+                brakeHose.setLengthInMM(Math.round(numericParam.value))
+            } 
+            return
+        }
+    }
+}
+
+routine updateBrakeDisk(cad::Parameter parameter) {
+    match {
+        val brakeDisk = retrieve brakesystem::BrakeDisk corresponding to parameter.eContainer()
+    }
+    update {
+        if (parameter instanceof NumericParameter) {
+            val numericParam = parameter as NumericParameter
+            switch (numericParam.name) {
+                case "Diameter":
+                    brakeDisk.setDiameterInMM(Math.round(numericParam.value))
+                case "Centering Diameter":
+                    brakeDisk.setCenteringDiameterInMM(Math.round(numericParam.value))
+                case "Rim Hole Number":
+                    brakeDisk.setRimHoleNumber(Math.round(numericParam.value))
+                case "Hole Arrangement Number":
+                    brakeDisk.setHoleArrangementNumber(Math.round(numericParam.value))
+                case "Bolt Hole Circle":
+                    brakeDisk.setBoltHoleCircleInMM(Math.round(numericParam.value))
+                case "Brake Disk Thickness":
+                    brakeDisk.setBrakeDiskThicknessInMM(Math.round(numericParam.value))
+                case "Minimum Thickness":
+                    brakeDisk.setMinimumThicknessInMM(Math.round(numericParam.value))
+                default:
+                    return // Do nothing for unhandled numeric parameters
+            }
+            return
+        }
+        if (parameter instanceof BooleanParameter) {
+            val booleanParam = parameter as BooleanParameter
+            if (booleanParam.name == "Ventilated") {
+                brakeDisk.setVentilated(booleanParam.value)
+            } 
+            return
+        }
+    }
+}

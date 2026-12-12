@@ -4,6 +4,8 @@ Mode 2 of UncertainTree: symbolic execution of consistency preservation with CoC
 
 **Conceptual insights** (what is tainted and why, representative versus nominal value, fixpoint check, filters, library semantics, extents) are recorded in the stack repository's [`docs/mode2-concepts.md`](https://gitlab.kit.edu/anne.koziolek/uncertaintree-stack/-/blob/main/docs/mode2-concepts.md) (KIT GitLab, access on request). Overview and links to all commits: issue #1. Sessions working here add new insights there; paper-writing sessions start from it. Steps and measurements: `docs/mode2-log.md` in the same repository.
 
+**Branch `vitruv4-migration`:** the UncertainTree backend on Vitruvius 4.0.2 and VitruvOCL instead of 3.1.2 and MultiModelOCL, with the brake case and UncertainTree's core built from a copy in `brakecase-v4/`, Maven repository `/workspace/.m2-v4`. What changed and the comparison with `main`: `docs/vitruv4-migration.md`. The table below describes `main`.
+
 ## Contents
 
 | Path | Role |

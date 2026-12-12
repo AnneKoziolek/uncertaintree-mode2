@@ -1,0 +1,128 @@
+{
+  "scenario" : "A+diameter=333",
+  "sources" : [ {
+    "variable" : "BrakeDiscDiameterUncertainty_diameterInMM",
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "min" : 325,
+    "max" : 337,
+    "nominal" : 330,
+    "type" : "int",
+    "minReal" : null,
+    "maxReal" : null,
+    "nominalReal" : null,
+    "offset" : false,
+    "members" : [ "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc#diameterInMM" ],
+    "choices" : [ ]
+  } ],
+  "unsupported" : [ ],
+  "regions" : [ {
+    "extentType" : "box",
+    "intervals" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : [ 325, 337 ]
+    },
+    "realIntervals" : { },
+    "slices" : [ ],
+    "pathCondition" : [ ],
+    "consistent" : false,
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "affected" : [ ],
+    "representative" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 325
+    },
+    "approximate" : false,
+    "approximateReason" : null,
+    "excludesNominal" : false,
+    "probability" : 1.0,
+    "elementsAdded" : [ ],
+    "elementsRemoved" : [ ]
+  } ],
+  "nominal" : {
+    "values" : {
+      "BrakeDiscDiameterUncertainty_diameterInMM" : 330
+    },
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "fixpointConfirmed" : true,
+    "region" : 0,
+    "structureDiffers" : false,
+    "outsideDomain" : false
+  },
+  "probabilityModel" : "uniform over each source's integer domain, sources independent",
+  "elementsVaryingBetweenRegions" : [ ],
+  "annotationChecks" : [ {
+    "uncertainty" : "BrakeDiscDiameterUncertainty",
+    "element" : "http://vitruv.tools/brakesystem/model::BrakeDisk::id3_front_brake_disc",
+    "attribute" : "diameterInMM",
+    "symbolic" : true,
+    "status" : "resolved",
+    "dependsOn" : [ ],
+    "expression" : null,
+    "identityOnDomain" : null,
+    "paths" : {
+      "resolved" : 1
+    }
+  } ],
+  "verdictClasses" : [ {
+    "verdicts" : {
+      "BoxnoIntersectWithBoxDifferentNamespace" : true,
+      "CylinderNoIntersectWithBoxDifferentNamespace" : false,
+      "ventilated" : true
+    },
+    "consistent" : false,
+    "regions" : [ 0 ],
+    "probability" : 1.0
+  } ],
+  "points" : [ ],
+  "stats" : {
+    "concreteExecutions" : 1,
+    "divergences" : 0,
+    "solverQueries" : 14,
+    "coverageGaps" : 1,
+    "solverUnknowns" : 0,
+    "pathBoundReached" : false,
+    "complete" : false,
+    "solverUnknownReasons" : { },
+    "solverMillis" : 137,
+    "totalMillis" : 1332,
+    "pathMillis" : [ 428 ],
+    "phaseMillis" : {
+      "discoverSources" : 94,
+      "solverStart" : 377,
+      "path.checkout" : 103,
+      "path.setAndCommit" : 125,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 13,
+      "ocl.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 49,
+      "path.ocl.BoxnoIntersectWithBoxDifferentNamespace" : 63,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 11,
+      "ocl.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 5,
+      "path.ocl.CylinderNoIntersectWithBoxDifferentNamespace" : 17,
+      "ocl.ventilated.symbolsAndTypes" : 0,
+      "ocl.ventilated.evaluate" : 0,
+      "path.ocl.ventilated" : 1,
+      "path.tagScan" : 4,
+      "path.total" : 428,
+      "regions" : 45,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 13,
+      "ocl.nominal.BoxnoIntersectWithBoxDifferentNamespace.evaluate" : 50,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.symbolsAndTypes" : 9,
+      "ocl.nominal.CylinderNoIntersectWithBoxDifferentNamespace.evaluate" : 5,
+      "ocl.nominal.ventilated.symbolsAndTypes" : 0,
+      "ocl.nominal.ventilated.evaluate" : 0,
+      "nominalCheck" : 270,
+      "classify" : 0,
+      "solver.write" : 9,
+      "solver.readReply" : 19,
+      "analyze.total" : 1332
+    }
+  }
+}

@@ -4,6 +4,7 @@ import edu.gmu.swe.knarr.runtime.OverflowMonitor;
 import edu.gmu.swe.knarr.runtime.PathConstraintListener;
 import edu.gmu.swe.knarr.runtime.PathUtils;
 import edu.gmu.swe.knarr.runtime.Symbolicator;
+import edu.neu.ccs.prl.galette.internal.runtime.mask.BigDecimalSymbolicMasks;
 import edu.neu.ccs.prl.galette.internal.runtime.symbolic.SymbolicListener;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -84,6 +85,36 @@ public final class Mode2Analysis {
          * bounds can take hours (demonstrator, 2026-11-11).
          */
         public boolean extents = true;
+        /**
+         * Whether the result lists derived annotations: for every attribute that some path left
+         * with a symbolic value, its whole expression per region, with the region's path
+         * condition, both also as read-back data (docs/derived-uncertainty.md).
+         */
+        public boolean derivedAnnotations = false;
+        /**
+         * Derived annotations of an earlier analysis of the current state (with
+         * derivedAnnotations). On a path whose input is the current (nominal) realization, every
+         * source and every derived value is written with its unchanged value and its tag (the
+         * variable, or the stored expression of the nominal region), so no CPR runs for the
+         * realization; only the incoming changes trigger CPRs. The stored path condition of
+         * the nominal region is part of the path condition (docs/derived-uncertainty.md, 3).
+         */
+        public Mode2Result derivedFrom;
+        /**
+         * Round trip (docs/nominal-state-problem.md in the stack repository): a source whose
+         * representative equals its current value is first set to another value (plain, commit),
+         * then back with its tag (commit), so that the CPRs recompute the derived values with
+         * tags. The models after the round trip are compared with those before. On by default
+         * (-Dmode2.roundTrip=false switches it off).
+         */
+        public boolean roundTrip = !"false".equals(System.getProperty("mode2.roundTrip"));
+        /**
+         * False (default): a path that used a round trip gets the condition "source = current
+         * value" for each round-tripped source. True (-Dmode2.roundTripRegion=full): the region is
+         * the one the tagged run records, which can overlap the region of a path that changed the
+         * source directly (seen on the brake demonstrator, 2026-12-08).
+         */
+        public boolean roundTripFullRegion = "full".equals(System.getProperty("mode2.roundTripRegion"));
     }
 
     /** Default bound on the number of concrete executions (two real sources on the brake demonstrator need 41). */
@@ -147,14 +178,23 @@ public final class Mode2Analysis {
         final List<Expression> branches = new ArrayList<>();
         final Map<String, Boolean> verdicts = new LinkedHashMap<>();
         final List<Mode2Result.Affected> affected = new ArrayList<>();
+        /** Whole expressions of the affected attributes (element#attribute), for derived annotations. */
+        final Map<String, Expression> derived = new LinkedHashMap<>();
         /** Per annotated attribute (index into annotated): status and expression after propagation. */
         final Map<Integer, String[]> annotationStates = new LinkedHashMap<>();
         /** Expressions behind "rewritten" states, for the identity check. */
         final Map<Integer, Expression> annotationExprs = new LinkedHashMap<>();
         Map<String, Integer> structure = Map.of();
+        /** What mergedRegions compares of this path. */
+        RegionMerge.PathState state;
         long millis;
         int overflows;
         String overflow;
+        /** Exceptions swallowed in Galette's listener hooks on this path (GAPS.md D3). */
+        int hookFailures;
+        String hookFailure;
+        /** BigDecimal tags lost from Galette's identity table on this path (GAPS.md D6). */
+        int bigDecimalEvictions;
 
         PathRun(Map<String, Number> input) {
             this.input = input;
@@ -215,6 +255,92 @@ public final class Mode2Analysis {
         return sources;
     }
 
+    /**
+     * Incremental analysis of the incoming changes on a snapshot with a stored analysis
+     * (docs/derived-uncertainty.md): every stored region's representative is executed again with
+     * the incoming changes. If each takes its stored path, the stored regions (path conditions,
+     * extents, coverage) still partition the domain, and only the verdicts are new: no solver
+     * query is needed. The current state is executed in place (tags from the stored derived
+     * annotations, no realization change). Otherwise {@code revalidation.reused} is false and
+     * the caller runs {@link #analyze()}. Reuse without execution would be unsound: an incoming
+     * change can alter the verdict of a region whose path condition it leaves unchanged.
+     */
+    public Mode2Result revalidate(Mode2Result stored) throws Exception {
+        long t0 = System.nanoTime();
+        result.scenario = config.scenario;
+        discoverSources();
+        if (config.derivedFrom == null) {
+            config.derivedFrom = stored;
+        }
+        Mode2Result.Revalidation v = new Mode2Result.Revalidation();
+        result.revalidation = v;
+        if (stored.nominal.region < 0 || !stored.nominal.fixpointConfirmed || !stored.stats.complete) {
+            v.reason = "the stored analysis is incomplete or its nominal state is not a fixpoint";
+            return result;
+        }
+        for (int i = 0; i < stored.regions.size(); i++) {
+            Mode2Result.Region old = stored.regions.get(i);
+            Map<String, Number> input = new LinkedHashMap<>();
+            for (UncertaintySource s : sources) {
+                Number n = old.representative.get(s.label);
+                if (n == null) {
+                    v.reason = "stored region " + (i + 1) + " has no representative for " + s.label;
+                    return result;
+                }
+                input.put(s.label, s.real ? (Number) n.doubleValue() : (Number) n.intValue());
+            }
+            if (inPlace(input)) {
+                v.reason = "the representative of stored region " + (i + 1) + " is the current state";
+                return result;
+            }
+            PathRun p = runPath(input);
+            v.executions++;
+            List<String> pc = new ArrayList<>();
+            for (Expression b : p.branches) {
+                pc.add(Exprs.prefix(b));
+            }
+            System.out.println("[mode2] revalidate region " + (i + 1) + " " + input + ": " + p.millis + " ms, "
+                    + p.branches.size() + " branches, " + (pc.equals(old.pathConditionFull) ? "same path" : "other path"));
+            if (!pc.equals(old.pathConditionFull)) {
+                v.changedRegion = i + 1;
+                v.reason = "the representative of stored region " + (i + 1) + " takes another path";
+                v.millis = (System.nanoTime() - t0) / 1_000_000;
+                result.regions.clear();
+                return result;
+            }
+            Mode2Result.Region r = new Mode2Result.Region();
+            for (java.lang.reflect.Field f : Mode2Result.Region.class.getFields()) {
+                f.set(r, f.get(old)); // the stored region; verdicts and affected values are replaced below
+            }
+            r.verdicts = new LinkedHashMap<>(p.verdicts);
+            r.consistent = p.verdicts.values().stream().allMatch(Boolean::booleanValue);
+            r.affected = new ArrayList<>(p.affected);
+            if (!r.verdicts.equals(old.verdicts)) {
+                v.regionsWithNewVerdicts.add(i + 1);
+            }
+            result.regions.add(r);
+        }
+        // The current state, in place: tags from the stored derived annotations, only the incoming changes committed.
+        PathRun current = runPath(nominalInput());
+        v.executions++;
+        Mode2Result.Nominal n = result.nominal;
+        n.values.putAll(nominalInput());
+        n.verdicts.putAll(current.verdicts);
+        n.consistent = current.verdicts.values().stream().allMatch(Boolean::booleanValue);
+        n.region = stored.nominal.region;
+        n.fixpointConfirmed = result.regions.get(n.region).verdicts.equals(current.verdicts);
+        v.reused = n.fixpointConfirmed;
+        if (!v.reused) {
+            v.reason = "the current state, executed in place, has other verdicts than its region";
+        }
+        result.stats.concreteExecutions = v.executions;
+        result.stats.coverage = stored.stats.coverage;
+        result.stats.complete = v.reused && stored.stats.complete;
+        v.millis = (System.nanoTime() - t0) / 1_000_000;
+        result.stats.totalMillis = v.millis;
+        return result;
+    }
+
     public Mode2Result analyze() throws Exception {
         long t0 = System.nanoTime();
         result.scenario = config.scenario;
@@ -254,10 +380,11 @@ public final class Mode2Analysis {
                     }
                     result.stats.coverage = "SAT";
                     if (covered(paths, uncovered)) {
-                        // The solver's point outside every region, with its reals as truncated
-                        // decimals, lies inside an explored region: what is left uncovered is a
-                        // sliver at a boundary, which this exploration cannot hit. Without this
-                        // check the same query repeated forever (2.4 million queries, 2026-11-11).
+                        // The solver's point outside every region lies inside an explored region.
+                        // This can happen when its reals, as decimals with ten digits, round into a
+                        // region at a boundary (not observed in any run so far). The 2.4 million
+                        // repeated queries of 2026-11-11 came from an empty path condition, fixed in
+                        // uncoveredPoint (todo C14 in the stack repository).
                         result.stats.coverageGaps++;
                         break;
                     }
@@ -317,7 +444,11 @@ public final class Mode2Analysis {
             varyingStructure(paths);
             solver.role = "dependency";
             summarizeAnnotations(paths);
+            if (config.derivedAnnotations) {
+                derivedAnnotations(paths);
+            }
             verdictClasses();
+            mergedRegions(paths);
             long tp = System.nanoTime();
             solver.role = "classify";
             classify(paths);
@@ -330,8 +461,11 @@ public final class Mode2Analysis {
             // outside the explored regions. A flip that ended UNKNOWN can only hide a path whose
             // realizations this query would then find, so UNKNOWN flips do not make the result
             // incomplete; they are reported per role (solverRoles, unknownRecords).
+            // A divergence (a flip's input ran a path outside the flip's region) shows that the
+            // recorded path conditions are incomplete or imprecise somewhere, so the regions need
+            // not partition the domain as claimed (GAPS.md D5, 2026-12-07).
             result.stats.complete = "UNSAT".equals(result.stats.coverage) && result.stats.coverageGaps == 0
-                    && !result.stats.pathBoundReached;
+                    && !result.stats.pathBoundReached && result.stats.divergences == 0;
             solver.unknownReasons.forEach((reason, n) -> {
                 int d = n - reasons0.getOrDefault(reason, 0);
                 if (d > 0) {
@@ -620,13 +754,36 @@ public final class Mode2Analysis {
 
     // ---------------------------------------------------------------- one path
 
+    /** Thrown when the models after a round trip differ from the models before it. */
+    private static final class RoundTripFailed extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+    }
+
+    /** False once a round trip did not restore the given state: later paths keep the current values untagged. */
+    private boolean roundTripUsable = true;
+
     private PathRun runPath(Map<String, Number> input) {
+        try {
+            return runPathOnce(input);
+        } catch (RoundTripFailed e) {
+            // The round trip is not justified for this state: execute the path again on a fresh
+            // copy, with the sources at their current values left unchanged (condition x == current).
+            roundTripUsable = false;
+            result.roundTrip.fallbacks++;
+            return runPathOnce(input);
+        }
+    }
+
+    private PathRun runPathOnce(Map<String, Number> input) {
         PathRun p = new PathRun(input);
         long t0 = System.nanoTime();
         long tc = System.nanoTime();
         try (Mode2Backend.Session session = backend.checkout()) {
             phase("path.checkout", tc);
             tc = System.nanoTime();
+            SymbolicListener.resetFailures();
+            BigDecimalSymbolicMasks.reset();
+            Set<String> roundTripped = roundTrip(session, input);
             SymbolicListener.setListener(new PathConstraintListener());
             List<Expression> fixed = new ArrayList<>();
             EObject any = null;
@@ -636,13 +793,25 @@ public final class Mode2Analysis {
                     any = any != null ? any : resolveAlive(session, src.handle);
                     continue;
                 }
-                EObject element = resolveAlive(session, src.handle);
+                boolean inVsum = inPlace(input);
+                EObject element = inVsum ? session.resolveInVsum(src.handle) : resolveAlive(session, src.handle);
                 if (element == null) {
                     continue; // deleted by an existence decision: the value leaves the path condition
                 }
                 any = element;
                 Number v = input.get(src.label);
-                if (v.doubleValue() == src.nominalReal && !config.representatives.writeNominalValues()) {
+                if (roundTripped.contains(src.label)) {
+                    // At its current value, with its tag, since the round trip. The recorded
+                    // conditions describe changes from the away value, so the path is limited to
+                    // the current value unless roundTripRegion is "full" (needs history ignorance
+                    // of the execution, see docs/nominal-state-problem.md in the stack repository).
+                    if (!config.roundTripFullRegion) {
+                        fixed.add(new BinaryOperation(Operator.EQ, var(src), constant(src, v)));
+                    }
+                    continue;
+                }
+                if (v.doubleValue() == src.nominalReal && !config.representatives.writeNominalValues()
+                        && !inPlace(input)) {
                     // EMF touch: no change, no propagation. Leave the value and record x == nominal.
                     fixed.add(new BinaryOperation(Operator.EQ, var(src), constant(src, v)));
                     continue;
@@ -654,7 +823,7 @@ public final class Mode2Analysis {
                 }
                 // Real source: every member gets its value with the tag "nominal_i + δ" (shift) or "x".
                 for (UncertaintySource.Member m : src.members) {
-                    EObject target = resolveAlive(session, m.handle);
+                    EObject target = inVsum ? session.resolveInVsum(m.handle) : resolveAlive(session, m.handle);
                     if (target == null) {
                         continue; // member deleted by an existence decision
                     }
@@ -667,6 +836,9 @@ public final class Mode2Analysis {
                             : (Object) Tainter.setTag(value, tag));
                 }
             }
+            if (inPlace(input)) {
+                tagDerivedInPlace(session, fixed);
+            }
             apply(session, config.incomingChanges);
             session.commit();
             phase("path.setAndCommit", tc);
@@ -676,12 +848,17 @@ public final class Mode2Analysis {
             p.branches.addAll(fixed);
             p.branches.addAll(PathUtils.getCurPC().branchConstraints);
             long tt = System.nanoTime();
-            p.affected.addAll(affected(resources));
+            p.affected.addAll(affected(resources, p.derived));
             checkAnnotations(p, session);
             p.structure = structure(resources);
+            p.state = pathState(resources, p);
             phase("path.tagScan", tt);
             p.overflows = OverflowMonitor.count();
             p.overflow = OverflowMonitor.first();
+            p.hookFailures = SymbolicListener.failures();
+            Throwable failure = SymbolicListener.firstFailure();
+            p.hookFailure = failure == null ? null : String.valueOf(failure);
+            p.bigDecimalEvictions = BigDecimalSymbolicMasks.evictions();
         } finally {
             SymbolicListener.setListener(null);
             Symbolicator.reset();
@@ -691,8 +868,204 @@ public final class Mode2Analysis {
         return p;
     }
 
+    /**
+     * Round trip for the sources whose representative equals their current value (option
+     * roundTrip): commit 1 sets them to another value without a tag and without recording,
+     * commit 2 sets them back with their tag, recorded. Returns the labels of these sources.
+     * The models after commit 2 are compared with the models before (the assumption that the
+     * round trip restores the given state); differences go to result.roundTrip.
+     */
+    private Set<String> roundTrip(Mode2Backend.Session session, Map<String, Number> input) {
+        Set<String> labels = new java.util.LinkedHashSet<>();
+        if (!config.roundTrip || !roundTripUsable || inPlace(input)) {
+            return labels;
+        }
+        for (UncertaintySource src : sources) {
+            if (!src.structural() && input.get(src.label).doubleValue() == src.nominalReal
+                    && resolveAlive(session, src.handle) != null) {
+                labels.add(src.label);
+            }
+        }
+        if (labels.isEmpty()) {
+            return labels;
+        }
+        long t = System.nanoTime();
+        if (result.roundTrip == null) {
+            result.roundTrip = new Mode2Result.RoundTrip();
+        }
+        List<String> before = values(session.resources());
+        SymbolicListener.setListener(null);
+        for (UncertaintySource src : sources) { // commit 1: away, plain
+            if (!labels.contains(src.label)) {
+                continue;
+            }
+            double away = src.real ? (src.minReal != src.nominalReal ? src.minReal : src.maxReal)
+                    : (src.min != src.nominal ? src.min : src.max != src.nominal ? src.max : src.nominal + 1);
+            for (UncertaintySource.Member m : src.members) {
+                EObject target = resolveAlive(session, m.handle);
+                if (target == null) {
+                    continue;
+                }
+                EStructuralFeature f = target.eClass().getEStructuralFeature(m.attribute);
+                Class<?> type = f.getEType().getInstanceClass();
+                double value = src.real ? src.memberValue(m, away) : away;
+                target.eSet(f, type == float.class || type == Float.class ? (Object) (float) value
+                        : type == double.class || type == Double.class ? (Object) value : (Object) (int) value);
+            }
+        }
+        session.commitAndContinue();
+        SymbolicListener.resetFailures(); // the plain commit is not part of the recorded path
+        BigDecimalSymbolicMasks.reset();
+        SymbolicListener.setListener(new PathConstraintListener());
+        for (UncertaintySource src : sources) { // commit 2: back, with the tag
+            if (!labels.contains(src.label)) {
+                continue;
+            }
+            Number v = input.get(src.label);
+            if (!src.real) {
+                EObject element = resolveAlive(session, src.handle);
+                EStructuralFeature f = element.eClass().getEStructuralFeature(src.attribute);
+                element.eSet(f, Symbolicator.symbolicInRange(src.label, v.intValue(), src.min, src.max));
+                continue;
+            }
+            for (UncertaintySource.Member m : src.members) {
+                EObject target = resolveAlive(session, m.handle);
+                if (target == null) {
+                    continue;
+                }
+                EStructuralFeature f = target.eClass().getEStructuralFeature(m.attribute);
+                double value = src.memberValue(m, v.doubleValue());
+                Tag tag = Tag.of(memberExpression(src, m));
+                Class<?> type = f.getEType().getInstanceClass();
+                target.eSet(f, type == float.class || type == Float.class
+                        ? (Object) Tainter.setTag((float) value, tag)
+                        : (Object) Tainter.setTag(value, tag));
+            }
+        }
+        session.commitAndContinue();
+        SymbolicListener.setListener(null); // the comparison reads tagged values and records nothing
+        List<String> after = values(session.resources());
+        result.roundTrip.paths++;
+        if (!before.equals(after)) {
+            result.roundTrip.restores = false;
+            List<String> gone = new ArrayList<>(before);
+            for (String a : after) {
+                gone.remove(a);
+            }
+            List<String> added = new ArrayList<>(after);
+            for (String b : before) {
+                added.remove(b);
+            }
+            for (String g : gone) {
+                if (result.roundTrip.differences.size() < 20) {
+                    result.roundTrip.differences.add("before only: " + g);
+                }
+            }
+            for (String a : added) {
+                if (result.roundTrip.differences.size() < 20) {
+                    result.roundTrip.differences.add("after only: " + a);
+                }
+            }
+        }
+        phase("path.roundTrip", t);
+        if (!result.roundTrip.restores) {
+            throw new RoundTripFailed();
+        }
+        return labels;
+    }
+
+    /** Every single-valued attribute value of the models, as sorted "element#attribute=value" (numbers as doubles). */
+    private List<String> values(Collection<Resource> resources) {
+        List<String> list = new ArrayList<>();
+        for (Resource r : resources) {
+            for (TreeIterator<EObject> it = r.getAllContents(); it.hasNext(); ) {
+                EObject o = it.next();
+                String element;
+                try {
+                    element = PathHandles.create(o, backend::handle);
+                } catch (RuntimeException noHandle) {
+                    element = safeHandle(o);
+                }
+                for (EAttribute a : o.eClass().getEAllAttributes()) {
+                    if (a.isMany() || a.isDerived() || a.isTransient()) {
+                        continue;
+                    }
+                    Object v = o.eGet(a);
+                    String text = v instanceof Number ? Double.toString(((Number) v).doubleValue()) : String.valueOf(v);
+                    list.add(element + "#" + a.getName() + "=" + text);
+                }
+            }
+        }
+        java.util.Collections.sort(list);
+        return list;
+    }
+
+    /** True if this path realizes the current state in place, from stored derived annotations. */
+    private boolean inPlace(Map<String, Number> input) {
+        return config.derivedFrom != null && config.derivedFrom.nominal != null
+                && config.derivedFrom.nominal.region >= 0 && sameValues(input, nominalInput());
+    }
+
+    private static boolean sameValues(Map<String, Number> a, Map<String, Number> b) {
+        if (!a.keySet().equals(b.keySet())) {
+            return false;
+        }
+        for (Map.Entry<String, Number> e : a.entrySet()) {
+            if (e.getValue().doubleValue() != b.get(e.getKey()).doubleValue()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Writes every derived value of the stored nominal region with its current value and its
+     * stored expression as tag, in the VSUM's own models (in the view, an unchanged value is no
+     * change and never reaches the VSUM; experiment 1), and adds the region's stored path
+     * condition to the path condition.
+     */
+    private void tagDerivedInPlace(Mode2Backend.Session session, List<Expression> fixed) {
+        int region = config.derivedFrom.nominal.region;
+        for (String b : config.derivedFrom.regions.get(region).pathConditionData) {
+            fixed.add(Exprs.read(b));
+        }
+        int tagged = 0;
+        for (Mode2Result.DerivedAnnotation d : config.derivedFrom.derived) {
+            for (Mode2Result.DerivedPiece piece : d.pieces) {
+                if (piece.region != region + 1 || piece.expressionData == null) {
+                    continue;
+                }
+                EObject target = session.resolveInVsum(d.element);
+                EStructuralFeature f = target == null ? null : target.eClass().getEStructuralFeature(d.attribute);
+                if (f == null) {
+                    System.out.println("[mode2] derived annotation not found: " + d.element + "#" + d.attribute);
+                    continue;
+                }
+                Tag tag = Tag.of(Exprs.read(piece.expressionData));
+                Object v = target.eGet(f);
+                Object tv;
+                if (v instanceof Integer i) {
+                    tv = Tainter.setTag(i.intValue(), tag);
+                } else if (v instanceof Float x) {
+                    tv = Tainter.setTag(x.floatValue(), tag);
+                } else if (v instanceof Double x) {
+                    tv = Tainter.setTag(x.doubleValue(), tag);
+                } else if (v instanceof Long x) {
+                    tv = Tainter.setTag(x.longValue(), tag);
+                } else {
+                    System.out.println("[mode2] derived annotation of unsupported type: " + d.element + "#" + d.attribute);
+                    continue;
+                }
+                target.eSet(f, tv);
+                tagged++;
+            }
+        }
+        System.out.println("[mode2] in place: " + tagged + " derived values tagged, "
+                + config.derivedFrom.regions.get(region).pathConditionData.size() + " stored branch decisions");
+    }
+
     /** Attributes whose current value carries a symbolic expression (dependence on an uncertain variable). */
-    private List<Mode2Result.Affected> affected(Collection<Resource> resources) {
+    private List<Mode2Result.Affected> affected(Collection<Resource> resources, Map<String, Expression> whole) {
         List<Mode2Result.Affected> list = new ArrayList<>();
         Set<String> sourceKeys = new HashSet<>();
         for (UncertaintySource s : sources) {
@@ -725,11 +1098,20 @@ public final class Mode2Analysis {
                     if (sourceKeys.contains(element + "#" + a.getName())) {
                         continue;
                     }
+                    String stable;
+                    try { // a handle that names the element also without an id (derived annotations)
+                        stable = PathHandles.create(o, backend::handle);
+                    } catch (RuntimeException noHandle) {
+                        stable = element;
+                    }
                     Mode2Result.Affected af = new Mode2Result.Affected();
-                    af.element = element;
+                    // The path handle is unique: an element without an id attribute was reported
+                    // by its class name only before (todo C15 in the stack repository).
+                    af.element = stable;
                     af.attribute = a.getName();
                     af.expression = Exprs.brief(e, 8);
                     list.add(af);
+                    whole.put(stable + "#" + a.getName(), e);
                 }
             }
         }
@@ -810,6 +1192,49 @@ public final class Mode2Analysis {
                 c.identityOnDomain = identity;
             }
             result.annotationChecks.add(c);
+        }
+    }
+
+    /**
+     * Derived annotations: one per attribute with a symbolic value on some path, with one piece
+     * per such path (= region, same index). The region's branch decisions are stored one by one
+     * (each shallow; their conjunction can be too deep for recursive serialization).
+     */
+    private void derivedAnnotations(List<PathRun> paths) {
+        Map<String, Mode2Result.DerivedAnnotation> byKey = new LinkedHashMap<>();
+        for (int i = 0; i < paths.size(); i++) {
+            PathRun p = paths.get(i);
+            Mode2Result.Region r = result.regions.get(i);
+            if (!p.derived.isEmpty() && r.pathConditionData.isEmpty()) {
+                for (Expression b : p.branches) {
+                    r.pathConditionData.add(writeOrNull(b));
+                }
+            }
+            for (Map.Entry<String, Expression> e : p.derived.entrySet()) {
+                Mode2Result.DerivedAnnotation d = byKey.computeIfAbsent(e.getKey(), k -> {
+                    Mode2Result.DerivedAnnotation n = new Mode2Result.DerivedAnnotation();
+                    int h = k.lastIndexOf('#');
+                    n.element = k.substring(0, h);
+                    n.attribute = k.substring(h + 1);
+                    return n;
+                });
+                Mode2Result.DerivedPiece piece = new Mode2Result.DerivedPiece();
+                piece.region = i + 1;
+                piece.expression = Exprs.prefix(e.getValue());
+                piece.expressionData = writeOrNull(e.getValue());
+                d.sources.addAll(Exprs.variables(e.getValue()));
+                d.pieces.add(piece);
+            }
+        }
+        result.derived.addAll(byKey.values());
+    }
+
+    /** Serialized form, or null if the expression is too deep for Java serialization. */
+    private static String writeOrNull(Expression e) {
+        try {
+            return Exprs.write(e);
+        } catch (StackOverflowError deep) {
+            return null;
         }
     }
 
@@ -933,10 +1358,7 @@ public final class Mode2Analysis {
         r.affected.addAll(p.affected);
         if (!config.extents) {
             r.extentType = "none";
-            if (p.overflows > 0) {
-                r.approximate = true;
-                r.approximateReason = p.overflows + " overflow(s) on symbolic values, first: " + p.overflow;
-            }
+            markApproximate(r, p);
             return r;
         }
         Expression pc = and(domain(), pc(p));
@@ -986,11 +1408,30 @@ public final class Mode2Analysis {
             solver.role = "region.slice";
             slices(r, pc, p);
         }
-        if (p.overflows > 0) {
-            r.approximate = true;
-            r.approximateReason = p.overflows + " overflow(s) on symbolic values, first: " + p.overflow;
-        }
+        markApproximate(r, p);
         return r;
+    }
+
+    /**
+     * Marks the region approximate if its path condition may be incomplete or imprecise: an
+     * overflow on a symbolic value, an exception swallowed in a listener hook (GAPS.md D3), or a
+     * BigDecimal tag lost from Galette's identity table (GAPS.md D6).
+     */
+    private static void markApproximate(Mode2Result.Region r, PathRun p) {
+        List<String> reasons = new ArrayList<>();
+        if (p.overflows > 0) {
+            reasons.add(p.overflows + " overflow(s) on symbolic values, first: " + p.overflow);
+        }
+        if (p.hookFailures > 0) {
+            reasons.add(p.hookFailures + " exception(s) in listener hooks, first: " + p.hookFailure);
+        }
+        if (p.bigDecimalEvictions > 0) {
+            reasons.add(p.bigDecimalEvictions + " BigDecimal tag(s) evicted from Galette's table");
+        }
+        if (!reasons.isEmpty()) {
+            r.approximate = true;
+            r.approximateReason = String.join("; ", reasons);
+        }
     }
 
     /**
@@ -1265,7 +1706,15 @@ public final class Mode2Analysis {
     private Map<String, Number> uncoveredPoint(List<PathRun> paths) throws Exception {
         Expression outside = domain();
         for (PathRun p : paths) {
-            outside = and(outside, not(pc(p)));
+            Expression c = pc(p);
+            if (c == null) {
+                // A path without branch decisions has the path condition "true", so its region is
+                // the whole domain. not(null) stays null, which made the query ask only for the
+                // domain and count its answer as a coverage gap (todo C14 in the stack repository).
+                lastProvedUnsat = true;
+                return null;
+            }
+            outside = and(outside, not(c));
         }
         rolePrefix = "coverage";
         solver.context = "paths=" + paths.size();
@@ -1365,6 +1814,131 @@ public final class Mode2Analysis {
             }
         }
         return in;
+    }
+
+    /**
+     * What {@link RegionMerge} compares of a path: numeric attributes with their expression or
+     * value, texts that contain a number, and a digest of everything else (other attribute
+     * values, multi-valued attributes, reference targets by resource and position).
+     */
+    private RegionMerge.PathState pathState(Collection<Resource> resources, PathRun p) {
+        RegionMerge.PathState st = new RegionMerge.PathState();
+        st.verdicts.putAll(p.verdicts);
+        st.structure.putAll(p.structure);
+        List<String> other = new ArrayList<>();
+        for (Resource r : resources) {
+            String model = r.getURI().lastSegment();
+            for (TreeIterator<EObject> it = r.getAllContents(); it.hasNext(); ) {
+                EObject o = it.next();
+                String element = model + "#" + r.getURIFragment(o) + "#";
+                for (EStructuralFeature f : o.eClass().getEAllStructuralFeatures()) {
+                    if (f.isDerived() || f.isTransient()) {
+                        continue;
+                    }
+                    String key = element + f.getName();
+                    if (f instanceof org.eclipse.emf.ecore.EReference ref) {
+                        if (ref.isContainer()) {
+                            continue;
+                        }
+                        Object target = o.eGet(ref, false);
+                        StringBuilder sb = new StringBuilder(key).append("->");
+                        if (target instanceof Collection<?> c) {
+                            for (Object x : c) {
+                                sb.append(position((EObject) x)).append(' ');
+                            }
+                        } else if (target != null) {
+                            sb.append(position((EObject) target));
+                        }
+                        other.add(sb.toString());
+                        continue;
+                    }
+                    Object v = o.eGet(f);
+                    if (f.isMany()) {
+                        other.add(key + "=" + v);
+                        continue;
+                    }
+                    boolean integer = v instanceof Integer || v instanceof Long || v instanceof Short || v instanceof Byte;
+                    if (integer || v instanceof Double || v instanceof Float) {
+                        Expression e = expressionOf(v);
+                        if (e != null) {
+                            RegionMerge.Tagged t = new RegionMerge.Tagged(e, integer);
+                            st.numbers.put(key, t);
+                            st.tagged.merge(((Number) v).doubleValue(), t, (x, y) -> x.text.compareTo(y.text) <= 0 ? x : y);
+                        } else {
+                            st.numbers.put(key, integer ? (Object) ((Number) v).longValue() : (Object) ((Number) v).doubleValue());
+                        }
+                    } else if (v instanceof String text && RegionMerge.NUMBER.matcher(text).find()) {
+                        st.texts.put(key, text);
+                    } else {
+                        other.add(key + "=" + v);
+                    }
+                }
+            }
+        }
+        st.other = digest(other);
+        st.region = and(domain(), pc(p));
+        return st;
+    }
+
+    /** An element by resource and position, equal for the same element in the model copies of two paths. */
+    private static String position(EObject o) {
+        Resource r = o.eResource();
+        if (r == null) {
+            return o.eIsProxy() ? String.valueOf(((org.eclipse.emf.ecore.InternalEObject) o).eProxyURI()) : "?" + o.eClass().getName();
+        }
+        return r.getURI().lastSegment() + "#" + r.getURIFragment(o);
+    }
+
+    private static String digest(List<String> lines) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            for (String line : lines) {
+                md.update(line.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                md.update((byte) 10);
+            }
+            return java.util.HexFormat.of().formatHex(md.digest());
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Merged regions: see {@link RegionMerge}. The regions themselves stay one per path. */
+    private void mergedRegions(List<PathRun> paths) throws Exception {
+        int n = result.regions.size();
+        List<RegionMerge.PathState> states = new ArrayList<>();
+        for (int i = 0; i < n && i < paths.size(); i++) {
+            states.add(paths.get(i).state);
+        }
+        String dump = System.getenv("MODE2_DUMP_MERGE");
+        if (dump != null && !dump.isBlank()) { // to replay the merge without executing the paths again
+            java.nio.file.Files.createDirectories(java.nio.file.Path.of(dump));
+            RegionMerge.write(states, java.nio.file.Path.of(dump, result.scenario + ".paths"));
+        }
+        RegionMerge.Stats stats = new RegionMerge.Stats();
+        String role = solver.role;
+        solver.role = "merge";
+        int[] first;
+        try {
+            first = RegionMerge.merge(states, e -> solver.check(e).status, stats);
+        } finally {
+            solver.role = role;
+        }
+        Map<Integer, Mode2Result.MergedRegion> merged = new LinkedHashMap<>();
+        for (int i = 0; i < n; i++) {
+            Mode2Result.Region r = result.regions.get(i);
+            Mode2Result.MergedRegion m = merged.computeIfAbsent(i < first.length ? first[i] : i, k -> {
+                Mode2Result.MergedRegion fresh = new Mode2Result.MergedRegion();
+                fresh.verdicts.putAll(r.verdicts);
+                fresh.consistent = r.consistent;
+                return fresh;
+            });
+            m.regions.add(i);
+            if (m.probability != null || m.regions.size() == 1) {
+                m.probability = r.probability == null ? null : (m.probability == null ? 0 : m.probability) + r.probability;
+            }
+        }
+        result.mergedRegions.addAll(merged.values());
+        result.mergeChecks = stats;
     }
 
     /** Regions grouped by identical verdicts, in order of first occurrence (for display). */

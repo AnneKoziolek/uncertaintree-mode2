@@ -1,0 +1,69 @@
+import cad.CAD_Model;
+import cad.NumericParameter;
+import cad.Cylinder;
+import cad.Unit;
+
+import "http://vitruv.tools/brakesystem/model" as brakesystem
+import "http://vitruv.tools/cad/model" as cad
+
+// ECMFA 2027 evaluation, scenario "thickness class from a catalogue" (experiment I, step 2).
+// As brakesystem2cadThickness, but the thickness classes are data: the rule looks up the
+// available discs in a catalogue model (a CAD model with id "disc_catalogue"; one namespace per
+// available disc with the numeric parameters "Minimum Diameter", "Maximum Diameter" and
+// "Thickness") and takes the first disc whose diameter range contains the disc's diameter.
+// Without a matching disc the thickness stays unchanged. The catalogue's values are illustrative.
+// The segment imports all reactions of brakesystem2cad (one change propagation specification per
+// metamodel pair), so a scenario registers it in place of brakesystem2cad.
+
+reactions: brakesystem2cadCatalogue
+in reaction to changes in brakesystem
+execute actions in cad
+import brakesystem2cad
+
+reaction DiameterChangedLooksUpThickness {
+    after attribute replaced at brakesystem::BrakeDisk[diameterInMM]
+    call selectBrakeDiskThicknessFromCatalogue(affectedEObject)
+}
+
+routine selectBrakeDiskThicknessFromCatalogue(brakesystem::BrakeDisk disk) {
+    match {
+        val namespace = retrieve cad::Namespace corresponding to disk
+    }
+    create {
+        val numericParameter = new cad::NumericParameter
+    }
+    update {
+        val catalogue = disk.eResource.resourceSet.resources.map[contents].flatten
+            .filter(CAD_Model).findFirst[m | m.id == "disc_catalogue"]
+        if (catalogue === null) {
+            return
+        }
+        var int thickness = -1
+        for (entry : catalogue.namespaces) {
+            val minDiameter = (entry.parameters.findFirst[p | p.name == "Minimum Diameter"] as NumericParameter).value
+            val maxDiameter = (entry.parameters.findFirst[p | p.name == "Maximum Diameter"] as NumericParameter).value
+            val entryThickness = (entry.parameters.findFirst[p | p.name == "Thickness"] as NumericParameter).value
+            if (thickness < 0 && disk.diameterInMM >= minDiameter && disk.diameterInMM <= maxDiameter) {
+                thickness = Math.round(entryThickness)
+            }
+        }
+        if (thickness < 0) {
+            return
+        }
+        disk.setBrakeDiskThicknessInMM(thickness)
+
+        var pBrakeDiskThickness = namespace.parameters.findFirst[p | p.name == "Brake Disk Thickness"] as NumericParameter
+        if (pBrakeDiskThickness === null) {
+            pBrakeDiskThickness = numericParameter
+            pBrakeDiskThickness.name = "Brake Disk Thickness"
+            pBrakeDiskThickness.unit = Unit.MM
+            namespace.parameters.add(pBrakeDiskThickness)
+        }
+        pBrakeDiskThickness.setValue(thickness)
+
+        val brakeDiscCylinder = namespace.shapes.findFirst[s | s instanceof Cylinder] as Cylinder
+        if (brakeDiscCylinder !== null) {
+            brakeDiscCylinder.topCenter.setZ(brakeDiscCylinder.bottomCenter.z + thickness)
+        }
+    }
+}
