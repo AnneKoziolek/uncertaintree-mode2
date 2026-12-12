@@ -100,6 +100,9 @@ final class Scenarios {
             case "J7": // triggers a CPR that does not read the diameter (thickness 23 to 25)
                 return List.of(new Mode2Engine.AttributeChange(DISC, "brakeDiskThicknessInMM", "25"));
             default:
+                if (step.matches("D\\d+")) { // MR10 (docs/mode2-test-plan.md): the snapshot propagated to another diameter
+                    return List.of(new Mode2Engine.AttributeChange(DISC, "diameterInMM", step.substring(1)));
+                }
                 throw new IllegalArgumentException("unknown step " + step);
         }
     }
